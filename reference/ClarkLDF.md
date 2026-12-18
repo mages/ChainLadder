@@ -239,7 +239,7 @@ origin-level amounts; all-lower-case represent observation-level
 
 Clark, David R., "LDF Curve-Fitting and Stochastic Reserving: A Maximum
 Likelihood Approach", *Casualty Actuarial Society Forum*, Fall, 2003
-<https://www.casact.org/sites/default/files/database/forum_03fforum_03ff041.pdf>
+[https://www.casact.org/sites/default/files/database/forum_03fforum_03ff041.pdf](NA)
 
 ## Author
 

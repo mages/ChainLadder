@@ -11,7 +11,7 @@ CRAN release: 2026-02-18
 - Fixed operator precedence bug in PaidIncurredChain() that inflated
   reserves by ~2.9%
 - Improved code quality: renamed variables shadowing base R,
-  pre-allocate vectors, used idiomatic R, removed dead code
+  pre-allocated vectors, used idiomatic R, removed dead code
 - Added regression test
 
 ## ChainLadder 0.2.20
@@ -24,7 +24,7 @@ CRAN release: 2025-02-06
 
 CRAN release: 2024-07-21
 
-- Fixed links in documentation that had references to a functions from
+- Fixed links in documentation that had references to functions from
   different R packages, as reported by CRAN checks
 
 ## ChainLadder 0.2.18
@@ -47,7 +47,7 @@ CRAN release: 2023-01-12
 
 CRAN release: 2022-08-23
 
-- New weights argument for MuinchChainLadder
+- New weights argument for MunichChainLadder
 - Fixed typo checking for weight argument in glmReserve. Thanks to
   Kennedy Mwavu for reporting this issue
 - Fixed weights in CDR.MackChainLadder. Thanks to Giorgia Chieruzzi for
@@ -59,7 +59,7 @@ CRAN release: 2022-01-09
 
 - Started using pkgdown to create package website
 - Added ChainLadder hexagon graphic
-- Moved vignettes/NEWS.Rmd to NEW.md to autogenerate changelog with
+- Moved vignettes/NEWS.Rmd to NEWS.md to autogenerate changelog with
   pkgdown
 - Clarified how to extract MackChainLadder objects in package vignette
 
@@ -127,7 +127,7 @@ CRAN release: 2018-11-12
 
 CRAN release: 2018-10-16
 
-- New quantile method for ‘MackChainLadder’ andv function QuantileIFRS17
+- New quantile method for ‘MackChainLadder’ and function QuantileIFRS17
   to estimate the IFRS 17 Risk Adjustment. Thanks to Eric Dal Moro and
   Yuriy Krvavych
 
@@ -182,13 +182,13 @@ convertible to numeric. For example, suppose you have a table of claim
 detail at various evaluation dates. Invariably, such a table will have a
 Date field holding the date of loss. It would be nice to be able to
 summarize that data by accident year “cuts”. It turns out there’s a
-builtin function in R that will get you most of the way there. It’s
+built-in function in R that will get you most of the way there. It’s
 called ‘cut’.
 
 Here we take the GenIns data in long format and generate 50 claims per
 accident period. We assign each claim a random date within the year. The
 incurred (or paid) “value” given is a random perturbation of
-one-fiftieth of `GenInsLong$value.`
+one-fiftieth of `GenInsLong$value`.
 
 We accumulate the detail into an accident year triangle using
 ChainLadder’s `as.triangle` method. The summarized triangle displayed at
@@ -199,7 +199,7 @@ the end is very similar to `GenIns`, and has informative row labels.
     y <- x[0,]
     names(y)[1] <- "lossdate"
     set.seed(1234)
-    n = 50 # number of simulated claims per accident perior
+    n = 50 # number of simulated claims per accident period
     for (i in 1:nrow(x)) {
       y <- rbind(y,
                  data.frame(
@@ -216,7 +216,7 @@ the end is very similar to `GenIns`, and has informative row labels.
     # this summarized triangle is very similar to GenIns
     as.triangle(y, origin = "ay", dev = "devyear", value = "incurred.claims")
 
-The user is encouraged to experiment with other cut’s – e.g.,
+The user is encouraged to experiment with other cuts – e.g.,
 `breaks = "quarters"` will generate accident quarter triangles.
 
 #### New as.LongTriangle function
@@ -291,7 +291,7 @@ enhancements
 
 Contributors of new contributions to those R files are encouraged to
 utilize those runit scripts for testing, and, of course, add other runit
-scripts as warrantted.
+scripts as warranted.
 
 #### Clarified warnings issued by MackChainLadder
 
@@ -340,21 +340,19 @@ Fixed tail extrapolation in Vignette. (Thanks to Mark Lee.)
 
 - Fixed summary calls.
 - Updated documentation for weights parameter of chainladder method.
-- Fixes for tail extrapolation in Vignette and Chainladder
-  1.  The calculation for the tail log-linear extrapolation given in the
-      vignette had a minor error. This has been corrected, and the
-      result now agrees with the results of MackChainLadder(RAA,
-      tail=TRUE).
-  2.  The calculation of the tail using the log-linear extrapolation in
-      ChainLadder.R had a potential error - when clratios has values of
-      less than unity they are dropped, but the extrapolation was
-      started from a quantity indexed by the length of f, not the value
-      of fn. This changes the results if clratios has a pattern like
-      e.,g.: … 1.1, 0.98,1.01,0.005 (i.e. a link ratio less than unity
-      which is not the last value)
-  3.  Minor fix to the comments in ChainLadder.R and MackChainLadder.R,
-      fixing notation for alpha which is now consistent with the
-      documentation and Mack’s original paper.
+- Fixes for tail extrapolation in Vignette and ChainLadder 1) The
+  calculation for the tail log-linear extrapolation given in the
+  vignette had a minor error. This has been corrected, and the result
+  now agrees with the results of MackChainLadder(RAA, tail=TRUE). 2) The
+  calculation of the tail using the log-linear extrapolation in
+  ChainLadder.R had a potential error - when clratios has values of less
+  than unity they are dropped, but the extrapolation was started from a
+  quantity indexed by the length of f, not the value of fn. This changes
+  the results if clratios has a pattern like e.g., … 1.1,
+  0.98,1.01,0.005 (i.e. a link ratio less than unity which is not the
+  last value) 3) Minor fix to the comments in ChainLadder.R and
+  MackChainLadder.R, fixing notation for alpha which is now consistent
+  with the documentation and Mack’s original paper.
 
 ## ChainLadder 0.2.2 \[2015-08-31\]
 
@@ -401,19 +399,19 @@ CRAN release: 2015-03-04
   result. S3 methods for the Mack and bootstrap model have been added
   already:
 
-  - CDR.MackChainLadder to estimate the one year claims development
-    result of the Mack model without tail factor, based on papers by
-    Merz & Wuthrich (2008, 2014)
-  - CDR.BootChainLadder to estimate the one year claims development
-    result of the bootstrap model, using ideas and code by Giuseppe
-    Crupi.
+- CDR.MackChainLadder to estimate the one year claims development result
+  of the Mack model without tail factor, based on papers by Merz &
+  Wuthrich (2008, 2014)
+
+- CDR.BootChainLadder to estimate the one year claims development result
+  of the bootstrap model, using ideas and code by Giuseppe Crupi.
 
 - New function tweedieReserve to estimate reserves in a GLM framework,
   including the one year claims development result.
 
 - Package vignette has new chapter ‘One Year Claims Development Result’.
 
-- New example data MW2008 and MW2014 form the Merz & Wuthrich
+- New example data MW2008 and MW2014 from the Merz & Wuthrich
   (2008, 2014) papers
 
 ### Changes
@@ -449,8 +447,8 @@ CRAN release: 2014-08-23
 
 - BootChainLadder produced warnings for triangles that had static
   developments when the argument process.distr was set to “od.pois”.
-- as.triangle.data.frame didn’t work for a data.frame less than three
-  rows
+- as.triangle.data.frame didn’t work for a data.frame with fewer than
+  three rows
 - Arguments xlab and ylab were not passed through in plot.triangle, when
   lattice=TRUE
 
@@ -523,13 +521,13 @@ CRAN release: 2012-11-11
 ### New Features
 
 - The function “getLatestCumulative” adds attributes to the result
-  - names = origin (rownames) from the Triangle
-  - rowsname = name of row dimension of Triangle
-  - colnames = dev (colnames) from Triangle
-  - colsname = name of the column dimension of Triangle The function has
-    an additional argument, na.values, a vector of values (e.g., zero)
-    that are synonymous with NA when searching for the rightmost non-NA
-    value
+- names = origin (rownames) from the Triangle
+- rowsname = name of row dimension of Triangle
+- colnames = dev (colnames) from Triangle
+- colsname = name of the column dimension of Triangle The function has
+  an additional argument, na.values, a vector of values (e.g., zero)
+  that are synonymous with NA when searching for the rightmost non-NA
+  value
 - as.triangle.data.frame now aggregates multiple data.frame records when
   more than one (origin, dev) observation is found (the previous version
   took the first observation).
@@ -616,7 +614,7 @@ CRAN release: 2011-08-29
 
 ## ChainLadder 0.1.4-4
 
-- Minor changes to reflect a more rigours package build process for R
+- Minor changes to reflect a more rigorous package build process for R
   \>= 2.14.0
 - Start up message uses now packageStartupMessage rather than cat to
   allow the message to be suppressed.
@@ -629,14 +627,14 @@ CRAN release: 2011-01-18
 
 - ClarkLDF and ClarkCapeCod functions were reorganized to clarify the
   delivery and presentation of the methods’ results
-  - Individual components now contain distinct values within Clark’s
-    methodologies
-  - ‘summary’ methods produce “reports” that display results in the form
-    of typical loss development and Bornhuetter-Ferguson exhibits
-  - “Table” functions now produce the results as shown in the tables on
-    pp. 64, 65 and 68 of Clark’s paper
-  - A ‘vcov’ method produces the covariance matrix of the estimated
-    parameters
+- Individual components now contain distinct values within Clark’s
+  methodologies
+- ‘summary’ methods produce “reports” that display results in the form
+  of typical loss development and Bornhuetter-Ferguson exhibits
+- “Table” functions now produce the results as shown in the tables on
+  pp. 64, 65 and 68 of Clark’s paper
+- A ‘vcov’ method produces the covariance matrix of the estimated
+  parameters
 - An ‘ata’ function exists to calculate the “age-to-age” development
   factors of a loss “triangle”, as well as the simple and volume
   weighted averages
@@ -659,35 +657,41 @@ CRAN release: 2011-01-03
 
 - ClarkLDF and ClarkCapeCod functions: additional functionality
 
-  - Clark’s methods now work for “one-row triangles” – i.e., loss
-    experience from only one origin period
-  - Clark’s methods work for “phase-shifted” triangles – i.e., triangles
-    whose first age does not coincide with the end of the origin period.
-    Example: accident year origin periods with September 30th evaluation
-    dates.
+- Clark’s methods now work for “one-row triangles” – i.e., loss
+  experience from only one origin period
+
+- Clark’s methods work for “phase-shifted” triangles – i.e., triangles
+  whose first age does not coincide with the end of the origin period.
+  Example: accident year origin periods with September 30th evaluation
+  dates.
 
 - A ‘vcov’ method now exists to produce the covariance matrix of the
   estimated parameters using the approach in Clark’s paper
 
 - Additional values (in lists) returned by Clark’s methods:
 
-  - FI = Fisher Information matrix as Clark defines it in his paper
-    (i.e., without the sigma^2 value)
-  - dR = the gradient of the reserves function evaluated at the optimal
-    parameter values
-  - value = value of the log-likelihood function at the solution
-  - counts = number of evaluations of the log likelihood and its
-    derivative before convergence
+- FI = Fisher Information matrix as Clark defines it in his paper (i.e.,
+  without the sigma^2 value)
+
+- dR = the gradient of the reserves function evaluated at the optimal
+  parameter values
+
+- value = value of the log-likelihood function at the solution
+
+- counts = number of evaluations of the log likelihood and its
+  derivative before convergence
 
 - Fine-tuning of maximum likelihood numerical algorithm’s control
   parameters
 
-  - Enable more consistent convergence properties between R’s 32-bit and
-    64-bit environments
-  - Initial starting values for the weibull function were adjusted for
-    successful convergence across a wider set of triangles
-  - Upper bounds introduced for “L-BFGS-B” maximum likelihood method to
-    bound weibull away from unity at too early an age
+- Enable more consistent convergence properties between R’s 32-bit and
+  64-bit environments
+
+- Initial starting values for the weibull function were adjusted for
+  successful convergence across a wider set of triangles
+
+- Upper bounds introduced for “L-BFGS-B” maximum likelihood method to
+  bound weibull away from unity at too early an age
 
 - If the solution is found at the boundary of the parameter region, it
   is conceivable that a “more optimal” solution might exist if the
@@ -696,7 +700,7 @@ CRAN release: 2011-01-03
 ### Bug fixes
 
 - The parameters returned by the methods were the scaled versions; they
-  now at their original scales.
+  are now at their original scales.
 
 - The loss development factor (LDF) being returned by ClarkCapeCod was
   not documented
@@ -710,13 +714,16 @@ CRAN release: 2010-11-11
 - New implementation of the methods in David Clark’s “LDF Curve Fitting”
   paper in the 2003 Forum by Daniel Murphy.
 
-  - Includes LDF and CapeCod methods (functions ‘ClarkLDF’ and
-    ‘ClarkCapeCod’, respectively)
-  - Programmed to handle log-logistic and weibull growth functions
-  - Printing an object returned by the function results in a table
-    similar to that on p. 65 of the paper
-  - Plotting such an object results in four residual plots, including a
-    Q-Q plot with the results of the Shapiro-Wilk test
+- Includes LDF and CapeCod methods (functions ‘ClarkLDF’ and
+  ‘ClarkCapeCod’, respectively)
+
+- Programmed to handle log-logistic and weibull growth functions
+
+- Printing an object returned by the function results in a table similar
+  to that on p. 65 of the paper
+
+- Plotting such an object results in four residual plots, including a
+  Q-Q plot with the results of the Shapiro-Wilk test
 
 ## ChainLadder 0.1.3-4
 
@@ -756,10 +763,9 @@ CRAN release: 2010-05-16
 ### Bug fixes
 
 - ‘plot.MunichChainLadder’: The labels of the axis of the residuals
-  plots where the mixed up. Thanks to Ben Escoto for reporting this
-  issue.
+  plots were mixed up. Thanks to Ben Escoto for reporting this issue.
 - ‘estimate.sigma’ didn’t check for sigma\>0 before applying a
-  log-linear regression. Thanks to Dan Murphy reporting this bug.
+  log-linear regression. Thanks to Dan Murphy for reporting this bug.
 
 ## ChainLadder 0.1.2-13
 
@@ -796,22 +802,23 @@ CRAN release: 2009-11-24
 
   - Mack.S.E was not correctly calculated for non-standard chain ladder
     age-to-age factors (e.g. straight averages or ordinary regression
-    through the origin) due the missing argument for ‘alpha’.
-  - Chain ladder age-to-age factors were always applied to diagonal
-    elements to calculate forecasts, although data in sub-diagonal
-    triangle could exist. Many thanks to Przemyslaw Sloma for reporting
-    those issues.
+    through the origin) due to the missing argument for ‘alpha’.
+
+- Chain ladder age-to-age factors were always applied to diagonal
+  elements to calculate forecasts, although data in sub-diagonal
+  triangle could exist. Many thanks to Przemyslaw Sloma for reporting
+  those issues.
 
 ## ChainLadder 0.1.2-12
 
 ### New Features
 
 - New triangle class with S3 methods for plot, print and conversion from
-  triangles to data.frames and vis versa
+  triangles to data.frames and vice versa
 
 - New utility functions ‘incr2cum’ and ‘cum2incr’ to convert incremental
-  triangles into cumulative triangles and vis versa. Thanks to Chritophe
-  Dutang.
+  triangles into cumulative triangles and vice versa. Thanks to
+  Christophe Dutang.
 
 - New logical argument lattice for plot.MackChainLadder (and
   plot.triangle), which allows to plot developments by origin period in
@@ -828,7 +835,7 @@ CRAN release: 2009-03-28
 
 ### Bug fixes
 
-- ‘MackChainLadder’: ‘F.se’\[ultimate\] was calculated of the ultimate
+- ‘MackChainLadder’: ‘F.se’\[ultimate\] was calculated from the ultimate
   column instead of the latest paid.
 
 ## ChainLadder 0.1.2-10
@@ -874,7 +881,7 @@ CRAN release: 2008-10-24
   ‘Mack.ParameterRisk’ for the process and parameter risk error (Thanks
   to Daniel Murphy)
 - In the summary output of ‘MackChainLadder’ the label ‘CV’ changed to
-  ‘CV(IBNR)’ to clarify that we show the coefficient of variance of the
+  ‘CV(IBNR)’ to clarify that we show the coefficient of variation of the
   IBNR.
 - ‘MackChainLadder’ provides new example plots for CV(IBNR) vs. origin
   period and CV(Ultimate) vs. origin period  
@@ -898,14 +905,14 @@ CRAN release: 2008-10-13
   Verrall, and Barnett and Zehnwirth
 - ‘MackChainLadder’ and ‘MunichChainLadder’ allow for tail factors
 - ‘MackChainLadder’ estimates the overall standard error for the total
-  IBNR  
+  IBNR
 - New arguments ‘tail’ and ‘est.sigma’ for MackChainLadder, to control
   the tail factor and the estimation of sigma\_{n-1}
 - New arguments ‘tailP’, ‘tailI’ and ‘est.sigmaP’, ‘est.sigmaI’ for
   ‘MunichChainLadder’, which are passed on to ‘MackChainLadder’ to
   control the tail factor and the estimation of sigma\_{n-1} for the
   Paid and Incurred triangle
-- ‘Mack-, ’Munich-, and ’BootChainLadder’ accept (mxn) matrices with
+- ‘Mack-’, ‘Munich-’, and ‘BootChainLadder’ accept (mxn) matrices with
   m\>=n, e.g more accident years than development years
 - New example data sets: ‘ABC’ (annual run-off triangle of a worker’s
   compensation portfolio of a large company), ‘qpaid’, ‘qincurred’
@@ -914,17 +921,17 @@ CRAN release: 2008-10-13
 - Triangles with higher development period frequency (e.g quarterly)
   than origin period frequency (e.g annual) can be used after being
   ‘blown-up’ to a common period frequency, see the help of ‘qpaid’
-- ‘Mack-, ’Munich- and ’BootChainLadder’ accept ‘blown-up’ triangles of
-  higher development period frequency than origin period frequency
+- ‘Mack-’, ‘Munich-’ and ‘BootChainLadder’ accept ‘blown-up’ triangles
+  of higher development period frequency than origin period frequency
   filled with ‘NA’, see the help of ‘qpaid’
 
 ### User-visible changes
 
-- summary functions for ‘Mack-, ’Munich-, ’BootChainLadder’ give all a
+- summary functions for ‘Mack-’, ‘Munich-’, ‘BootChainLadder’ give all a
   list back with two elements: ‘ByOrigin’ and ‘Totals’
 - Change of labels: origin years -\> origin period and development years
   -\> development origin
-- Coefficient of Variation is abbreviate with ‘CV’ instead of ‘CoV’
+- Coefficient of Variation is abbreviated with ‘CV’ instead of ‘CoV’
 - The example spreadsheet ‘ChainLadder_in_Excel.xls’ has new examples,
   including ‘BootChainLadder’
 - New greeting message after the R-call ‘library(ChainLadder)’
@@ -932,7 +939,7 @@ CRAN release: 2008-10-13
 
 ### Bug fixes
 
-- ‘MunichChainLadder’: calculation of ‘lambdaP’ and ‘lambdI’ was
+- ‘MunichChainLadder’: calculation of ‘lambdaP’ and ‘lambdaI’ was
   incorrect. Thanks to Beat Huggler for reporting this issue.
 
 ## ChainLadder 0.1.2-4
@@ -991,10 +998,10 @@ CRAN release: 2008-02-19
 
 CRAN release: 2008-02-07
 
-- R/MackChainLadderFunctions.R: added function TotalMack.S.E function to
-  estimate the overall standard error for the reserve. MackChainLadder
-  gives now also the Total.Mack.S.E. back plus the estimate standard
-  error for all individual age-to-age factors F.se.
+- R/MackChainLadderFunctions.R: added TotalMack.S.E function to estimate
+  the overall standard error for the reserve. MackChainLadder gives now
+  also the Total.Mack.S.E. back plus the estimated standard error for
+  all individual age-to-age factors F.se.
 
 ## ChainLadder 0.1.1-1
 
