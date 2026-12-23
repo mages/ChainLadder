@@ -3,6 +3,8 @@
 ## ChainLadder 0.2.22
 
 - Fixed typo in one of the warning messages in MultiChainLadder
+- Fixed summary.tweedieReserve() error when rereserving = FALSE. Thanks
+  to Mark Colley
 
 ## ChainLadder 0.2.21
 

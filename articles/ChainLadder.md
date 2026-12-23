@@ -19,60 +19,62 @@ results as required under Solvency II.
 #### Claims reserving in insurance
 
 The insurance industry, unlike other industries, does not sell products
-as such but promises. An insurance policy is a promise by the insurer to
-the policyholder to pay for future claims for an upfront received
-premium.
+as such, but promises. An insurance policy is a promise by the insurer
+to the policyholder to pay for future claims in return for a premium
+received upfront.
 
-As a result insurers don’t know the upfront cost for their service, but
+As a result, insurers do not know the upfront cost of their service, but
 rely on historical data analysis and judgement to predict a sustainable
-price for their offering. In General Insurance (or Non-Life Insurance,
-e.g. motor, property and casualty insurance) most policies run for a
+price for their offering. In general insurance (non-life insurance,
+e.g., motor, property and casualty insurance), most policies run for a
 period of 12 months. However, the claims payment process can take years
-or even decades. Therefore often not even the delivery date of their
+or even decades. Therefore, often not even the delivery date of their
 product is known to insurers.
 
-In particular losses arising from casualty insurance can take a long
-time to settle and even when the claims are acknowledged it may take
+In particular, losses arising from casualty insurance can take a long
+time to settle, and even when the claims are acknowledged it may take
 time to establish the extent of the claims settlement cost. Claims can
-take years to materialize. A complex and costly example are the claims
-from asbestos liabilities, particularly those in connection with
-mesothelioma and lung damage arising from prolonged exposure to
-asbestos. A research report by a working party of the Institute and
-Faculty of Actuaries estimated that the un-discounted cost of UK
-mesothelioma-related claims to the UK Insurance Market for the period
-2009 to 2050 could be around £10bn, see (Gravelsons et al. 2009). The
-cost for asbestos related claims in the US for the worldwide insurance
-industry was estimate to be around \$120bn in 2002, see (Michaels 2002).
+take years to materialise. A classic historical example is claims from
+asbestos liabilities, particularly those in connection with mesothelioma
+and lung damage arising from prolonged exposure to asbestos. For
+example, a 2009 research report by a working party of the Institute and
+Faculty of Actuaries estimated that the undiscounted cost of UK
+mesothelioma-related claims to the UK insurance market for the period
+2009 to 2050 could be around £10bn (Gravelsons et al. 2009), while a
+2002 estimate placed the worldwide insurance cost of US asbestos-related
+claims at around \$120bn (Michaels 2002).
 
 Thus, it should come as no surprise that the biggest item on the
 liability side of an insurer’s balance sheet is often the provision or
 reserves for future claims payments. Those reserves can be broken down
-in case reserves (or outstanding claims), which are losses already
-reported to the insurance company and losses that are incurred but not
-reported (IBNR) yet.
+into **case reserves** (reported, unpaid claims), **IBNER** (Incurred
+But Not Enough Reported — future development on known claims), and pure
+**IBNR** (Incurred But Not Reported — claims that have occurred but have
+not yet been reported to the insurer). In practice, actuaries often
+refer to the combination of pure IBNR and IBNER simply as “IBNR”.
 
 Historically, reserving was based on deterministic calculations with pen
-and paper, combined with expert judgement. Since the 1980’s, with the
-arrival of personal computer, spreadsheet software became very popular
-for reserving. Spreadsheets not only reduced the calculation time, but
-allowed actuaries to test different scenarios and the sensitivity of
-their forecasts.
+and paper, combined with expert judgement. Since the 1980s, with the
+arrival of personal computers, spreadsheet software has become very
+popular for reserving. Spreadsheets not only reduced calculation time,
+but also allowed actuaries to test different scenarios and the
+sensitivity of their forecasts.
 
-As the computer became more powerful, ideas of more sophisticated models
-started to evolve. Changes in regulatory requirements, e.g. Solvency II
+As computers became more powerful, ideas of more sophisticated models
+started to evolve. Changes in regulatory requirements, e.g., Solvency II
 in Europe, have fostered further research and promoted the use of
-stochastic and statistical techniques. In particular, for many countries
+stochastic and statistical techniques. In particular, in many countries,
 extreme percentiles of reserve deterioration over a fixed time period
 have to be estimated for the purpose of capital setting.
 
-Over the years several methods and models have been developed to
+Over the years, several methods and models have been developed to
 estimate both the level and variability of reserves for insurance
-claims, see (Schmidt 2017) or (England and Verrall 2002) for an
+claims; see (Schmidt 2017) or (England and Verrall 2002) for an
 overview.
 
-In practice the Mack chain-ladder and bootstrap chain-ladder models are
-used by many actuaries along with stress testing / scenario analysis and
-expert judgement to estimate ranges of reasonable outcomes, see the
+In practice, the Mack chain-ladder and bootstrap chain-ladder models are
+used by many actuaries along with stress testing, scenario analysis and
+expert judgement to estimate ranges of reasonable outcomes; see the
 surveys of UK actuaries in 2002, (Lyons et al. 2002), and across the
 Lloyd’s market in 2012, (Orr 2012).
 
@@ -82,7 +84,7 @@ Lloyd’s market in 2012, (Orr 2012).
 
 The ChainLadder package provides various statistical methods which are
 typically used for the estimation of outstanding claims reserves in
-general insurance. The package started out of presentations given by
+general insurance. The package started out from presentations given by
 Markus Gesmann at the Stochastic Reserving Seminar at the Institute of
 Actuaries in 2007 and 2008, followed by talks at Casualty Actuarial
 Society (CAS) meetings joined by Dan Murphy in 2008 and Wayne Zhang in
@@ -90,33 +92,33 @@ Society (CAS) meetings joined by Dan Murphy in 2008 and Wayne Zhang in
 
 Implementing reserving methods in R has several advantages. R provides:
 
-- a rich language for statistical modelling and data manipulations
-  allowing fast prototyping
-- a very active user base, which publishes many extensions
-- many interfaces to data bases and other applications, such as MS Excel
+- a rich language for statistical modelling and data manipulation,
+  allowing fast prototyping;
+- a very active user base, which publishes many extensions;
+- many interfaces to databases and other applications, such as MS Excel;
 - an established framework for End User Computing, including
-  documentation, testing and workflows with version control systems
+  documentation, testing and workflows with version control systems;
 - code written in plain text files, allowing effective knowledge
-  transfer
-- an effective way to collaborate over the internet
-- built in functions to create reproducible research reports
-- in combination with other tools such as LaTeX or RMarkdown easy to set
-  up automated reporting facilities
-- access to academic research, which is often first implemented in R
+  transfer;
+- an effective way to collaborate over the internet;
+- built-in functions to create reproducible research reports;
+- in combination with other tools such as LaTeX or R Markdown, easy
+  setup of automated reporting facilities; and
+- access to academic research, which is often first implemented in R.
 
 #### Brief package overview
 
-This vignette will give the reader a brief overview of the functionality
-of the ChainLadder package. The functions are discussed and explained in
-more detail in the respective help files and examples, see also (Gesmann
+This vignette gives the reader a brief overview of the functionality of
+the ChainLadder package. The functions are discussed and explained in
+more detail in the respective help files and examples; see also (Gesmann
 2014).
 
-A set of demos is shipped with the packages and the list of demos is
+A set of demos is shipped with the package, and the list of demos is
 available via:
 
 ``` r
 
-demo(package="ChainLadder")
+demo(package = "ChainLadder")
 ```
 
 #### Installation
@@ -125,40 +127,40 @@ You can install ChainLadder in the usual way from CRAN, e.g.:
 
 ``` r
 
-install.packages('ChainLadder')
+install.packages("ChainLadder")
 ```
 
-For more details about installing packages see (R Development Core Team
+For more details about installing packages, see (R Development Core Team
 2022b).
 
 ### Using the ChainLadder package
 
 #### Working with triangles
 
-Historical insurance data is often presented in form of a triangle
+Historical insurance data is often presented in the form of a triangle
 structure, showing the development of claims over time for each exposure
 (origin) period. An origin period could be the year the policy was
-written or earned, or the loss occurrence period. Of course the origin
-period doesn’t have to be yearly, e.g. quarterly or monthly origin
+written or earned, or the loss occurrence period. Of course, the origin
+period does not have to be yearly; e.g., quarterly or monthly origin
 periods are also often used. The development period of an origin period
 is also called age or lag.
 
-Data on the diagonals present payments in the same calendar period.
-Note, data of individual policies is usually aggregated to homogeneous
-lines of business, division levels or perils.
+Data on the diagonals represent payments in the same calendar period.
+Note that data from individual policies is usually aggregated to
+homogeneous lines of business, division levels or perils.
 
 Most reserving methods of the ChainLadder package expect triangles as
-input data sets with development periods along the columns and the
-origin period in rows. The package comes with several example triangles.
+input datasets with development periods along the columns and origin
+periods in the rows. The package comes with several example triangles.
 The following R command will list them all:
 
 ``` r
 
 library(ChainLadder)
-data(package="ChainLadder")
+data(package = "ChainLadder")
 ```
 
-Let’s look at one example triangle more closely. The following triangle
+Let us look at one example triangle more closely. The following triangle
 shows data from the Reinsurance Association of America (RAA):
 
 ``` r
@@ -182,32 +184,31 @@ RAA
 This triangle shows the known values of loss from each origin year and
 of annual evaluations thereafter. For example, the known values of loss
 originating from the 1988 exposure period are 1351, 6947, and 13112 as
-of year ends 1988, 1989, and 1990, respectively. The *latest diagonal* –
-i.e., the vector 18834, 16704, $`\dots`$ 2063 from the upper right to
+of year-ends 1988, 1989, and 1990, respectively. The *latest diagonal* –
+i.e., the vector 18834, 16704, $`\dots`$, 2063 from the upper right to
 the lower left – shows the most recent evaluation available. The column
-headings – 1, 2,$`\dots`$, 10 – hold the *ages* (in years) of the
+headings – 1, 2, $`\dots`$, 10 – hold the *ages* (in years) of the
 observations in the column relative to the beginning of the exposure
 period. For example, for the 1988 origin year, the age of the 13112
 value, evaluated as of 1990-12-31, is three years.
 
 The objective of a reserving exercise is to forecast the future claims
-development in the bottom right corner of the triangle and potential
+development in the bottom-right corner of the triangle and potential
 further developments beyond development age 10. Eventually all claims
 for a given origin period will be settled, but it is not always obvious
-to judge how many years or even decades it will take. We speak of long
-and short tail business depending on the time it takes to pay all
-claims.
+how many years or even decades it will take. We speak of long- and
+short-tail business depending on the time it takes to pay all claims.
 
 ##### Plotting triangles
 
 The first thing you often want to do is to plot the data to get an
-overview. For a data set of class `triangle` the ChainLadder package
+overview. For a dataset of class `triangle`, the ChainLadder package
 provides default plotting methods to give a graphical overview of the
 data:
 
 ``` r
 
-plot(RAA/1000,  main = "Claims development by origin year")
+plot(RAA / 1000, main = "Claims development by origin year")
 ```
 
 ![Claims development chart of the RAA triangle, with one line per origin
@@ -216,36 +217,36 @@ period.](ChainLadder_files/figure-html/RAAplot-1.png)
 Claims development chart of the RAA triangle, with one line per origin
 period.
 
-Setting the argument `lattice=TRUE` will produce individual plots for
+Setting the argument `lattice = TRUE` will produce individual plots for
 each origin period.
 
 ``` r
 
-plot(RAA/1000, lattice=TRUE, main = "Claims development by origin year")
+plot(RAA / 1000, lattice = TRUE, main = "Claims development by origin year")
 ```
 
 ![Claims development chart of the RAA triangle, with individual panels
-for each origin period](ChainLadder_files/figure-html/RAAplot2-1.png)
+for each origin period.](ChainLadder_files/figure-html/RAAplot2-1.png)
 
 Claims development chart of the RAA triangle, with individual panels for
-each origin period
+each origin period.
 
 You will notice from the plots that the triangle `RAA` presents claims
 developments for the origin years 1981 to 1990 in a cumulative form. For
-more information on the triangle plotting functions see the help pages
+more information on the triangle plotting functions, see the help pages
 of `plot.triangle`.
 
 #### Transforming triangles between cumulative and incremental representation
 
-The ChainLadder packages comes with two helper functions, `cum2incr` and
-`incr2cum` to transform cumulative triangles into incremental triangles
+The ChainLadder package comes with two helper functions, `cum2incr` and
+`incr2cum`, to transform cumulative triangles into incremental triangles
 and vice versa:
 
 ``` r
 
 raa.inc <- cum2incr(RAA)
 ## Show first origin period and its incremental development
-raa.inc[1,]
+raa.inc[1, ]
 ```
 
        1    2    3    4    5    6    7    8    9   10 
@@ -255,7 +256,7 @@ raa.inc[1,]
 
 raa.cum <- incr2cum(raa.inc)
 ## Show first origin period and its cumulative development
-raa.cum[1,]
+raa.cum[1, ]
 ```
 
         1     2     3     4     5     6     7     8     9    10 
@@ -263,74 +264,76 @@ raa.cum[1,]
 
 ##### Importing triangles from external data sources
 
-In most cases you want to analyse your own data, usually stored in data
-bases or spreadsheets.
+In most cases you want to analyse your own data, usually stored in
+databases or spreadsheets.
 
 ###### Importing a triangle from a spreadsheet
 
-There are many ways to import the data from a spreadsheet. A quick and
-dirty solution is using a CSV-file.
+There are many ways to import data from a spreadsheet. A quick and
+simple solution is using a CSV file.
 
 Open a new workbook and copy your triangle into cell A1, with the first
 column being the accident or origin period and the first row describing
 the development period or age.
 
-Ensure the triangle has no formatting, such a commas to separate
+Ensure the triangle has no formatting, such as commas to separate
 thousands, as those cells will be saved as characters.
 
-![Screen shot of a triangle in a spreadsheet
+![Screenshot of a triangle in spreadsheet
 software.](SpreadsheetTriangle.png)
 
-Screen shot of a triangle in a spreadsheet software.
+Screenshot of a triangle in spreadsheet software.
 
-Now open R and go through the following commands:
+Now open R and run through the following commands:
 
 ``` r
 
 myCSVfile <- "path/to/folder/with/triangle.csv"
 ## Use the R command:
 # myCSVfile <- file.choose() to select the file interactively
-tri <- read.csv(file=myCSVfile, header = FALSE)
-## Use read.csv2 if semicolons are used as a separator likely
-## to be the case if you are in continental Europe
+tri <- read.csv(file = myCSVfile, header = FALSE)
+## Use read.csv2 if semicolons are used as a separator (likely
+## to be the case if you are in continental Europe)
 library(ChainLadder)
 ## Convert to triangle
 tri <- as.triangle(as.matrix(tri))
 # Job done.
 ```
 
-Small data sets can be transferred to R backwards and forwards via the
-clipboard under MS Windows.
+###### Copying and pasting from a spreadsheet
 
-Select a data set in the spreadsheet and copy it into the clipboard,
-then go to R and type:
+Small datasets can be transferred back and forth to R via the clipboard
+under MS Windows.
+
+Select a dataset in the spreadsheet and copy it to the clipboard, then
+go to R and type:
 
 ``` r
 
-tri <- read.table(file="clipboard", sep="\t", na.strings="")
+tri <- read.table(file = "clipboard", sep = "\t", na.strings = "")
 ```
 
-###### Reading data from a data base
+###### Reading data from a database
 
-R makes it easy to access data using SQL statements, e.g. via an ODBC
-connection[^1], for more details see (R Development Core Team 2022a).
+R makes it easy to access data using SQL statements, e.g., via an ODBC
+connection[^1]; for more details see (R Development Core Team 2022a).
 
-In this section we use data stored in a CSV-file[^2] to demonstrate some
-typical operations you will want to carry out with data stored in data
-bases. CSV stands for comma separated values, stored in a text file.
-Note many European countries use a comma as decimal point and a
-semicolon as field separator, see also the help file to `read.csv2`. In
-most cases your triangles will be stored in tables and not in a
-classical triangle shape. The ChainLadder package contains a CSV-file
+In this section we use data stored in a CSV file[^2] to demonstrate some
+typical operations you will want to carry out with data stored in
+databases. CSV stands for comma-separated values, stored in a text file.
+Note that many European countries use a comma as a decimal point and a
+semicolon as a field separator; see also the help file for `read.csv2`.
+In most cases your triangles will be stored in tables and not in a
+classical triangle shape. The ChainLadder package contains a CSV file
 with sample data in a long table format. We read the data into R’s
-memory with the `read.csv` command and look at the first couple of rows
-and summarise it:
+memory with the `read.csv` command, look at the first couple of rows and
+summarise it:
 
 ``` r
 
-filename <-  file.path(system.file("Database",
-                                   package="ChainLadder"),
-                       "TestData.csv")
+filename <- file.path(system.file("Database",
+                                  package = "ChainLadder"),
+                      "TestData.csv")
 myData <- read.csv(filename)
 head(myData)
 ```
@@ -356,7 +359,7 @@ summary(myData)
      3rd Qu.:1979   3rd Qu.: 7.00   3rd Qu.: 197716   Max.nchar: 20  
      Max.   :1991   Max.   :14.00   Max.   :3258646                  
 
-Let’s focus on one subset of the data. We select the RAA data again:
+Let us focus on one subset of the data. We select the RAA data again:
 
 ``` r
 
@@ -372,17 +375,17 @@ head(raa)
     71   1985   1  1092 RAA
     72   1986   1  1513 RAA
 
-To transform the long table of the RAA data into a triangle we use the
+To transform the long table of the RAA data into a triangle, we use the
 function `as.triangle`. The arguments we have to specify are the column
-names of the origin and development period and further the column which
+names of the origin and development periods, and the column which
 contains the values:
 
 ``` r
 
 raa.tri <- as.triangle(raa,
-                       origin="origin",
-                       dev="dev",
-                       value="value")
+                       origin = "origin",
+                       dev = "dev",
+                       value = "value")
 raa.tri
 ```
 
@@ -399,7 +402,7 @@ raa.tri
       1989 3133 2262   NA   NA   NA   NA   NA  NA  NA  NA
       1990 2063   NA   NA   NA   NA   NA   NA  NA  NA  NA
 
-We note that the data has been stored as an incremental data set. As
+We note that the data has been stored as an incremental dataset. As
 mentioned above, we could now use the function `incr2cum` to transform
 the triangle into a cumulative format.
 
@@ -407,7 +410,7 @@ We can transform a triangle back into a data frame structure:
 
 ``` r
 
-raa.df <- as.data.frame(raa.tri, na.rm=TRUE)
+raa.df <- as.data.frame(raa.tri, na.rm = TRUE)
 head(raa.df)
 ```
 
@@ -420,19 +423,19 @@ head(raa.df)
     1986-1   1986   1  1513
 
 This is particularly helpful when you would like to store your results
-back into a data base. The following figure gives you an idea of a
-potential data flow between R and data bases.
+back into a database. The following figure gives you an idea of a
+potential data flow between R and databases.
 
-![Flow chart of data between R and data bases](RandDatabases.png)
+![Flow chart of data between R and databases.](RandDatabases.png)
 
-Flow chart of data between R and data bases
+Flow chart of data between R and databases.
 
 ##### Creating triangles interactively
 
-For small data sets or while testing procedures, it may be useful to
+For small datasets or while testing procedures, it may be useful to
 create triangles interactively from the command line. There are two main
-ways to proceed. With the first we create a matrix of data (including
-missing values in the lower right portion of the triangle) and then
+ways to proceed. With the first, we create a matrix of data (including
+missing values in the lower-right portion of the triangle) and then
 convert it into a triangle with `as.triangle`:
 
 ``` r
@@ -483,24 +486,24 @@ same for all origin years.
 
 #### Basic idea
 
-Most commonly as a first step, the age-to-age link ratios are calculated
-as the volume weighted average development ratios of a cumulative loss
-development triangle from one development period to the next
-$`C_{ik}, i,k =1, \dots, n`$.
+Most commonly as a first step, the **age-to-age link ratios** (also
+commonly called incremental *development factors*, or *ATAs*, to
+distinguish them from cumulative *age-to-ultimate* Loss Development
+Factors, *LDFs*) are calculated as the volume-weighted average
+development ratios of a cumulative loss development triangle from one
+development period to the next $`C_{ik},\; i,k = 1, \dots, n`$.
 
 ``` math
-\begin{aligned}
-  f_{k} &= \frac{\sum_{i=1}^{n-k} C_{i,k+1}}{\sum_{i=1}^{n-k}C_{i,k}}
-\end{aligned}
+\begin{aligned} f_{k} &= \frac{\sum_{i=1}^{n-k} C_{i,k+1}}{\sum_{i=1}^{n-k} C_{i,k}} \end{aligned}
 ```
 
 ``` r
 
 # Calculate age-to-age factors for RAA triangle
 n <- 10
-f <- sapply(1:(n-1),
-            function(i){
-              sum(RAA[c(1:(n-i)),i+1])/sum(RAA[c(1:(n-i)),i])
+f <- sapply(1:(n - 1),
+            function(i) {
+              sum(RAA[c(1:(n - i)), i + 1]) / sum(RAA[c(1:(n - i)), i])
             }
 )
 f
@@ -510,14 +513,14 @@ f
 
 Often it is not suitable to assume that the oldest origin year is fully
 developed. A typical approach is to extrapolate the development ratios,
-e.g. assuming a linear model on a log scale.
+e.g., assuming a linear model on a log scale.
 
 ``` r
 
-dev.period <- 1:(n-1)
-plot(log(f-1) ~ dev.period, 
-     main="Log-linear extrapolation of age-to-age factors")
-tail.model <- lm(log(f-1) ~ dev.period)
+dev.period <- 1:(n - 1)
+plot(log(f - 1) ~ dev.period,
+     main = "Log-linear extrapolation of age-to-age factors")
+tail.model <- lm(log(f - 1) ~ dev.period)
 abline(tail.model)
 ```
 
@@ -526,7 +529,7 @@ abline(tail.model)
 ``` r
 
 co <- coef(tail.model)
-## extrapolate another 100 dev. period
+## Extrapolate another 100 dev. periods
 tail <- exp(co[1] + c(n:(n + 100)) * co[2]) + 1
 f.tail <- prod(tail)
 f.tail
@@ -539,9 +542,9 @@ patterns.
 
 ``` r
 
-plot(100*(rev(1/cumprod(rev(c(f, tail[tail>1.0001]))))), t="b",
-     main="Expected claims development pattern",
-     xlab="Dev. period", ylab="Development % of ultimate loss")
+plot(100 * (rev(1 / cumprod(rev(c(f, tail[tail > 1.0001]))))), t = "b",
+     main = "Expected claims development pattern",
+     xlab = "Dev. period", ylab = "Development % of ultimate loss")
 ```
 
 ![](ChainLadder_files/figure-html/unnamed-chunk-16-1.png)
@@ -557,8 +560,8 @@ than unity.
 
 f <- c(f, f.tail)
 fullRAA <- cbind(RAA, Ult = rep(0, 10))
-for(k in 1:n){
-  fullRAA[(n-k+1):n, k+1] <- fullRAA[(n-k+1):n,k]*f[k]
+for (k in 1:n) {
+  fullRAA[(n - k + 1):n, k + 1] <- fullRAA[(n - k + 1):n, k] * f[k]
 }
 round(fullRAA)
 ```
@@ -575,34 +578,34 @@ round(fullRAA)
     1989 3133  5395  8759 11132 13043 14521 15130 15634 15898 16045 16196
     1990 2063  6188 10046 12767 14959 16655 17353 17931 18234 18402 18576
 
-The total estimated outstanding loss under this method is about 54100:
+The total estimated outstanding loss under this method is about 54,100:
 
 ``` r
 
-sum(fullRAA[ ,11] - getLatestCumulative(RAA))
+sum(fullRAA[, 11] - getLatestCumulative(RAA))
 ```
 
     [1] 54146
 
-This approach is also called Loss Development Factor (LDF) method.
+This approach is also called the Loss Development Factor (LDF) method.
 
 More generally, the factors used to square the triangle need not always
-be drawn from the dollar weighted averages of the triangle. Other
+be drawn from the volume-weighted averages of the triangle. Other
 sources of factors from which the actuary may *select* link ratios
 include simple averages from the triangle, averages weighted toward more
 recent observations or adjusted for outliers, and benchmark patterns
 based on related, more credible loss experience. Also, since the
 ultimate value of claims is simply the product of the most current
-diagonal and the cumulative product of the link ratios, the completion
-of interior of the triangle is usually not displayed in favor of that
-multiplicative calculation.
+diagonal and the cumulative product of the link ratios (the cumulative
+LDFs), the completion of the interior of the triangle is usually not
+displayed in favour of that multiplicative calculation.
 
-For example, suppose the actuary decides that the volume weighted
+For example, suppose the actuary decides that the volume-weighted
 factors from the RAA triangle are representative of expected future
-growth, but discards the 1.009 tail factor derived from the loglinear
-fit in favor of a five percent tail (1.05) based on loss data from a
+growth, but discards the 1.009 tail factor derived from the log-linear
+fit in favour of a five per cent tail (1.05) based on loss data from a
 larger book of similar business. The LDF method might be displayed in R
-as follows.
+as follows:
 
 ``` r
 
@@ -627,14 +630,16 @@ round(LDF, 3)
 
 currentEval <- getLatestCumulative(RAA)
 # Reverse the LDFs so the first, least mature factor [1]
-#   is applied to the last origin year (1990)
-EstdUlt <- currentEval * rev(LDF) #
+# is applied to the last origin year (1990)
+EstdUlt <- currentEval * rev(LDF)
 # Start with the body of the exhibit
 Exhibit <- data.frame(currentEval, LDF = round(rev(LDF), 3), EstdUlt)
 # Tack on a Total row
-Exhibit <- rbind(Exhibit,
-data.frame(currentEval=sum(currentEval), LDF=NA, EstdUlt=sum(EstdUlt),
-           row.names = "Total"))
+Exhibit <- rbind(
+  Exhibit,
+  data.frame(currentEval = sum(currentEval), LDF = NA, EstdUlt = sum(EstdUlt),
+             row.names = "Total")
+)
 Exhibit
 ```
 
@@ -655,15 +660,19 @@ Since the early 1990s several papers have been published to embed the
 simple chain-ladder method into a statistical framework. Ben Zehnwirth
 and Glenn Barnett point out in (Zehnwirth and Barnett 2000) that the
 age-to-age link ratios can be regarded as the coefficients of a weighted
-linear regression through the origin, see also (Murphy 1994).
+linear regression through the origin; see also (Murphy 1994). Using
+weights `1 / Triangle[, i]` (which corresponds to $`\alpha = 1`$ in
+Mack’s variance assumption below, i.e., variance proportional to
+$`C_{ik}`$) reproduces the exact same volume-weighted link ratios
+calculated above:
 
 ``` r
 
-lmCL <- function(i, Triangle){
-  lm(y~x+0, weights=1/Triangle[,i],
-     data=data.frame(x=Triangle[,i], y=Triangle[,i+1]))
+lmCL <- function(i, Triangle) {
+  lm(y ~ x + 0, weights = 1 / Triangle[, i],
+     data = data.frame(x = Triangle[, i], y = Triangle[, i + 1]))
 }
-sapply(lapply(c(1:(n-1)), lmCL, RAA), coef)
+sapply(lapply(c(1:(n - 1)), lmCL, RAA), coef)
 ```
 
         x     x     x     x     x     x     x     x     x 
@@ -671,50 +680,42 @@ sapply(lapply(c(1:(n-1)), lmCL, RAA), coef)
 
 #### Mack chain-ladder
 
-Thomas Mack published in 1993 (Mack 1993) a method which estimates the
+In 1993, Thomas Mack published (Mack 1993), a method which estimates the
 standard errors of the chain-ladder forecast without assuming a
-distribution under three conditions.
+distribution, under three conditions.
 
-Following the notation of Mack (Mack 1999) let $`C_{ik}`$ denote the
-cumulative loss amounts of origin period (e.g. accident year)
-$`i=1,\ldots,m`$, with losses known for development period
-(e.g. development year) $`k \le n+1-i`$.
+Following the notation of Mack (Mack 1999), let $`C_{ik}`$ denote the
+cumulative loss amounts of origin period (e.g., accident year)
+$`i = 1, \ldots, m`$, with losses known for development period (e.g.,
+development year) $`k \le n + 1 - i`$.
 
-In order to forecast the amounts $`C_{ik}`$ for $`k > n+1-i`$ the Mack
-chain-ladder-model assumes:
+In order to forecast the amounts $`C_{ik}`$ for $`k > n + 1 - i`$, the
+Mack chain-ladder model assumes:
 
 ``` math
-\begin{aligned}
-  \mbox{CL1: }  & E[ F_{ik}| C_{i1},C_{i2},\ldots,C_{ik} ] = f_k
-  \mbox{ with } F_{ik}=\frac{C_{i,k+1}}{C_{ik}}\\
-    \mbox{CL2: } &  Var( \frac{C_{i,k+1}}{C_{ik}} | C_{i1},C_{i2},
-    \ldots,C_{ik} ) = \frac{\sigma_k^2}{w_{ik} C^\alpha_{ik}}\\
-  \mbox{CL3: } & \{C_{i1},\ldots,C_{in}\}, \{
-    C_{j1},\ldots,C_{jn}\},\mbox{ are independent for origin period } i
-    \neq j
-\end{aligned}
+\begin{aligned} \mbox{CL1: } & E[ F_{ik} \mid C_{i1}, C_{i2}, \ldots, C_{ik} ] = f_k \mbox{ with } F_{ik} = \frac{C_{i,k+1}}{C_{ik}}\\ \mbox{CL2: } & Var\!\left(\frac{C_{i,k+1}}{C_{ik}} \;\middle\vert{}\; C_{i1}, C_{i2}, \ldots, C_{ik}\right) = \frac{\sigma_k^2}{w_{ik} C^\alpha_{ik}}\\ \mbox{CL3: } & \{C_{i1}, \ldots, C_{in}\}, \{C_{j1}, \ldots, C_{jn}\} \mbox{ are independent for origin period } i \neq j \end{aligned}
 ```
 
-with $`w_{ik} \in [0;1], \alpha \in \{0,1,2\}`$. If these assumptions
-hold, the Mack chain-ladder-model gives an unbiased estimator for IBNR
+with $`w_{ik} \in [0;1],\; \alpha \in \{0,1,2\}`$. If these assumptions
+hold, the Mack chain-ladder model gives an unbiased estimator for IBNR
 (Incurred But Not Reported) claims.
 
 The Mack chain-ladder model can be regarded as a weighted linear
 regression through the origin for each development period:
-`lm(y ~ x + 0, weights=w/x^(2-alpha))`, where $`y`$ is the vector of
-claims at development period $`k+1`$ and $`x`$ is the vector of claims
-at development period $`k`$.
+`lm(y ~ x + 0, weights = w / x^(2 - alpha))`, where $`y`$ is the vector
+of claims at development period $`k+1`$ and $`x`$ is the vector of
+claims at development period $`k`$.
 
 The Mack method is implemented in the ChainLadder package via the
 function `MackChainLadder`.
 
-As an example we apply the `MackChainLadder` function to our triangle
+As an example, we apply the `MackChainLadder` function to our triangle
 `RAA`:
 
 ``` r
 
-mack <- MackChainLadder(RAA, est.sigma="Mack")
-mack # same as summary(mack) 
+mack <- MackChainLadder(RAA, est.sigma = "Mack")
+mack # same as summary(mack)
 ```
 
     MackChainLadder(Triangle = RAA, est.sigma = "Mack")
@@ -766,7 +767,7 @@ mack$FullTriangle
       1989 3133  5395  8759 11132 13043 14521 15130 15634 15898 16045
       1990 2063  6188 10046 12767 14959 16655 17353 17931 18234 18402
 
-If you are only interested in the summary statistics then use:
+If you are only interested in the summary statistics, then use:
 
 ``` r
 
@@ -799,26 +800,32 @@ mack_smmry$Totals
     Mack S.E.: 2.691e+04
     CV(IBNR):  5.161e-01
 
-To check that Mack’s assumption are valid review the residual plots, you
-should see no trends in either of them.
+To check that Mack’s assumptions are valid, review the residual plots;
+you should see no trends in either of them. Where trends are visible,
+the actuary should investigate potential drivers — such as calendar-year
+inflation, changes in claims-handling or reserving practices, or
+structural shifts — and consider remedies such as excluding
+unrepresentative periods via `weights` or moving to a model that
+explicitly accommodates calendar-year effects (e.g., a GLM).
 
 ``` r
 
 plot(mack)
 ```
 
-![Some residual show clear trends, indicating that the Mack assumptions
-are not well met](ChainLadder_files/figure-html/MackPlot1-1.png)
+![Some residuals show clear trends, indicating that the Mack assumptions
+are not well met.](ChainLadder_files/figure-html/MackPlot1-1.png)
 
-Some residual show clear trends, indicating that the Mack assumptions
-are not well met
+Some residuals show clear trends, indicating that the Mack assumptions
+are not well met.
 
 We can plot the development, including the forecast and estimated
-standard errors by origin period by setting the argument `lattice=TRUE`.
+standard errors by origin period, by setting the argument
+`lattice = TRUE`.
 
 ``` r
 
-plot(mack, lattice=TRUE)
+plot(mack, lattice = TRUE)
 ```
 
 ![](ChainLadder_files/figure-html/MackPlot2-1.png)
@@ -829,7 +836,7 @@ The `weights` argument allows for the selection of a subset of the
 triangle for the projections.
 
 For example, in order to use only the last 5 calendar years of the
-triangle, set the `weights` as follows:
+triangle, set `weights` as follows:
 
 ``` r
 
@@ -851,7 +858,7 @@ calPeriods <- (row(RAA) + col(RAA) - 1)
 
 ``` r
 
-MackChainLadder(RAA, weights=weights, est.sigma = "Mack")
+MackChainLadder(RAA, weights = weights, est.sigma = "Mack")
 ```
 
     MackChainLadder(Triangle = RAA, weights = weights, est.sigma = "Mack")
@@ -876,13 +883,19 @@ MackChainLadder(RAA, weights=weights, est.sigma = "Mack")
     Mack.S.E   19,859.00
     CV(IBNR):       0.34
 
+In practice, actuaries must balance **responsiveness** against
+**credibility**: restricting a $`10 \times 10`$ triangle to the most
+recent 5 diagonals leaves very few observations to estimate the tail
+development factors, increasing parameter variance and potentially
+yielding `NA` standard errors.
+
 #### Munich chain-ladder
 
 Munich chain-ladder is a reserving method that reduces the gap between
 IBNR projections based on paid losses and IBNR projections based on
-incurred losses. The Munich chain-ladder method uses correlations
-between paid and incurred losses of the historical data into the
-projection for the future (Quarg and Mack 2004).
+incurred losses. The Munich chain-ladder method incorporates
+correlations between paid and incurred losses in the historical data
+into the projection for the future (Quarg and Mack 2004).
 
 ``` r
 
@@ -916,7 +929,7 @@ MCLincurred
 
 ``` r
 
-par(mfrow=c(1,2))
+par(mfrow = c(1, 2))
 plot(MCLpaid)
 plot(MCLincurred)
 ```
@@ -925,13 +938,13 @@ plot(MCLincurred)
 
 ``` r
 
-par(mfrow=c(1,1))
+par(mfrow = c(1, 1))
 ```
 
 ``` r
 
 # Following the example in Quarg's (2004) paper:
-MCL <- MunichChainLadder(MCLpaid, MCLincurred, est.sigmaP=0.1, est.sigmaI=0.1)
+MCL <- MunichChainLadder(MCLpaid, MCLincurred, est.sigmaP = 0.1, est.sigmaI = 0.1)
 MCL
 ```
 
@@ -974,12 +987,12 @@ plot(MCL)
 
 The `BootChainLadder` function uses a two-stage bootstrapping/simulation
 approach following the paper by England and Verrall (England and Verrall
-2002). In the first stage an ordinary chain-ladder methods is applied to
+2002). In the first stage, an ordinary chain-ladder method is applied to
 the cumulative claims triangle. From this we calculate the scaled
-Pearson residuals which we bootstrap R times to forecast future
+Pearson residuals, which we bootstrap $`R`$ times to forecast future
 incremental claims payments via the standard chain-ladder method. In the
-second stage we simulate the process error with the bootstrap value as
-the mean and using the process distribution assumed. The set of reserves
+second stage, we simulate the process error with the bootstrap value as
+the mean and using the assumed process distribution. The set of reserves
 obtained in this way forms the predictive distribution, from which
 summary statistics such as mean, prediction error or quantiles can be
 derived.
@@ -987,8 +1000,11 @@ derived.
 ``` r
 
 ## See also the example in section 8 of England & Verrall (2002)
-## on page 55.
-B <- BootChainLadder(RAA, R=999, process.distr="gamma")
+## on page 55. Note: R = 999 is used here for illustration; in practice,
+## actuaries typically use 10,000+ simulations when estimating tail
+## percentiles (such as the 99.5th percentile for Solvency II SCR) to
+## reduce Monte Carlo error.
+B <- BootChainLadder(RAA, R = 999, process.distr = "gamma")
 B
 ```
 
@@ -1029,7 +1045,7 @@ function:
 
 ``` r
 
-quantile(B, c(0.75,0.95,0.99, 0.995))
+quantile(B, c(0.75, 0.95, 0.99, 0.995))
 ```
 
     $ByOrigin
@@ -1053,15 +1069,27 @@ quantile(B, c(0.75,0.95,0.99, 0.995))
     IBNR 99.5%: 113236
 
 The distribution of the IBNR appears to follow a log-normal
-distribution, so let’s fit it:
+distribution, so let us fit it. Note that fitting a log-normal
+distribution directly requires strictly positive values; dropping any
+simulated non-positive IBNR totals biases the fitted distribution
+upwards, so it is good practice to check the proportion of non-positive
+values first:
 
 ``` r
 
-## fit a distribution to the IBNR
+## Check proportion of non-positive simulated IBNR totals
+mean(B$IBNR.Totals <= 0)
+```
+
+    [1] 0
+
+``` r
+
+## Fit a distribution to the positive IBNR values
 library(MASS)
 plot(ecdf(B$IBNR.Totals))
-## fit a log-normal distribution
-fit <- fitdistr(B$IBNR.Totals[B$IBNR.Totals>0], "lognormal")
+## Fit a log-normal distribution
+fit <- fitdistr(B$IBNR.Totals[B$IBNR.Totals > 0], "lognormal")
 fit
 ```
 
@@ -1071,69 +1099,64 @@ fit
 
 ``` r
 
-curve(plnorm(x,fit$estimate["meanlog"], fit$estimate["sdlog"]),
-      col="red", add=TRUE)
+curve(plnorm(x, fit$estimate["meanlog"], fit$estimate["sdlog"]),
+      col = "red", add = TRUE)
 ```
 
 ![](ChainLadder_files/figure-html/unnamed-chunk-31-1.png)
 
 #### Multivariate chain-ladder
 
-The Mack chain-ladder technique can be generalized to the multivariate
-setting where multiple reserving triangles are modelled and developed
-simultaneously. The advantage of the multivariate modelling is that
-correlations among different triangles can be modelled, which will lead
-to more accurate uncertainty assessments. Reserving methods that
-explicitly model the between-triangle contemporaneous correlations can
-be found in (Pröhl and Schmidt 2005), (Merz and Wüthrich 2008b). Another
-benefit of multivariate loss reserving is that structural relationships
-between triangles can also be reflected, where the development of one
-triangle depends on past losses from other triangles. For example, there
-is generally need for the joint development of the paid and incurred
-losses (Quarg and Mack 2004). Most of the chain-ladder-based
-multivariate reserving models can be summarised as sequential seemingly
-unrelated regressions (Zhang 2010). We note another strand of
-multivariate loss reserving builds a hierarchical structure into the
-model to allow estimation of one triangle to “borrow strength” from
-other triangles, reflecting the core insight of actuarial credibility
-(Zhang et al. 2012).
+The Mack chain-ladder technique can be generalised to the multivariate
+setting, where multiple reserving triangles are modelled and developed
+simultaneously. The advantage of multivariate modelling is that
+correlations among different triangles can be modelled, which leads to
+more accurate uncertainty assessments. Reserving methods that explicitly
+model between-triangle contemporaneous correlations can be found in
+(Pröhl and Schmidt 2005) and (Merz and Wüthrich 2008b). Another benefit
+of multivariate loss reserving is that structural relationships between
+triangles can also be reflected, where the development of one triangle
+depends on past losses from other triangles. For example, there is
+generally a need for the joint development of paid and incurred losses
+(Quarg and Mack 2004). Most of the chain-ladder-based multivariate
+reserving models can be summarised as sequential seemingly unrelated
+regressions (Zhang 2010). We note that another strand of multivariate
+loss reserving builds a hierarchical structure into the model to allow
+estimation of one triangle to “borrow strength” from other triangles,
+reflecting the core insight of actuarial credibility (Zhang et al.
+2012).
 
-Denote $`Y_{i,k}=(Y^{(1)}_{i,k}, \cdots ,Y^{(N)}_{i,k})`$ as an $`N
+Denote $`Y_{i,k} = (Y^{(1)}_{i,k}, \cdots, Y^{(N)}_{i,k})`$as an$`N
 \times 1`$ vector of cumulative losses at accident year $`i`$ and
-development year $`k`$ where $`(n)`$ refers to the n-th triangle. (Zhang
-2010) specifies the model in development period $`k`$ as:
+development year $`k`$, where $`(n)`$ refers to the $`n`$-th triangle.
+(Zhang 2010) specifies the model in development period $`k`$ as:
 
 ``` math
-\begin{equation}
-Y_{i,k+1} = A_k + B_k \cdot Y_{i,k} + \epsilon_{i,k},
-\end{equation}
+\begin{equation} Y_{i,k+1} = A_k + B_k \cdot Y_{i,k} + \epsilon_{i,k}, \end{equation}
 ```
 
 where $`A_k`$ is a column of intercepts and $`B_k`$ is the development
 matrix for development period $`k`$. Assumptions for this model are:
 
 ``` math
-\begin{aligned}
-&E(\epsilon_{i,k}|Y_{i,1}, \cdots,Y_{i,I+1-k}) =0, \\
-&cov(\epsilon_{i,k}|Y_{i,1}, \cdots, Y_{i,I+1-k})=D(Y_{i,k}^{-\delta/2}) \, \Sigma_k \, D(Y_{i,k}^{-\delta/2}), \\
-&\text{losses of different accident years are independent}, \\
-&\epsilon_{i,k} \text{ are symmetrically distributed}.
-\end{aligned}
+\begin{aligned} &E(\epsilon_{i,k} \mid Y_{i,1}, \cdots, Y_{i,I+1-k}) = 0, \\ &cov(\epsilon_{i,k} \mid Y_{i,1}, \cdots, Y_{i,I+1-k}) = D(Y_{i,k}^{-\delta/2}) \, \Sigma_k \, D(Y_{i,k}^{-\delta/2}), \\ &\text{losses of different accident years are independent}, \\ &\epsilon_{i,k} \text{ are symmetrically distributed}. \end{aligned}
 ```
 
 In the above, $`D`$ is the diagonal operator, and $`\delta`$ is a known
 positive value that controls how the variance depends on the mean (as
-weights). This model is referred to as the general multivariate chain
-ladder \[GMCL\] in (Zhang 2010). A important special case where
-$`A_k=0`$ and $`B_k`$’s are diagonal is a naive generalization of the
-chain-ladder, often referred to as the multivariate chain-ladder \[MCL\]
-(Pröhl and Schmidt 2005).
+weights). This model is referred to as the general multivariate
+chain-ladder (GMCL) in (Zhang 2010). An important special case where
+$`A_k = 0`$ and the $`B_k`$’s are diagonal is a naive generalisation of
+the chain-ladder, often referred to as the multivariate chain-ladder
+(MCL) (Pröhl and Schmidt 2005).
 
 In the following, we first introduce the class `triangles`, for which we
 have defined several utility functions. Indeed, any input triangles to
 the `MultiChainLadder` function will be converted to `triangles`
 internally. We then present loss reserving methods based on the MCL and
 GMCL models in turn.
+
+#### The `triangles` class
 
 Consider the two liability loss triangles from (Merz and Wüthrich
 2008b). It comes as a list of two matrices:
@@ -1147,7 +1170,7 @@ str(liab)
      $ GeneralLiab: num [1:14, 1:14] 59966 49685 51914 84937 98921 ...
      $ AutoLiab   : num [1:14, 1:14] 114423 152296 144325 145904 170333 ...
 
-We can convert a list to a `triangles` object using
+We can convert a list to a `triangles` object using:
 
 ``` r
 
@@ -1171,7 +1194,7 @@ triangle, we can use the `[` operator as follows:
 
 ``` r
 
-# use drop = TRUE to remove rows that are all NA's
+# Use drop = TRUE to remove rows that are all NAs
 liab2[, 12:14, drop = TRUE]
 ```
 
@@ -1205,7 +1228,7 @@ cbind2(liab2[1:3, 12])
 
 The form of regression models used in estimating the development
 parameters is controlled by the `fit.method` argument. If we specify
-`fit.method = "OLS"`, the ordinary least squares will be used and the
+`fit.method = "OLS"`, ordinary least squares will be used and the
 estimation of development factors for each triangle is independent of
 the others. In this case, the residual covariance matrix $`\Sigma_k`$ is
 diagonal. As a result, the multivariate model is equivalent to running
@@ -1237,14 +1260,14 @@ triangles, as well as for the portfolio that is assumed to be the sum of
 the two triangles. This behaviour can be changed by supplying the
 `portfolio` argument. See the documentation for details.
 
-We can verify if this is indeed the same as the univariate Mack chain
-ladder. For example, we can apply the `MackChainLadder` function to each
-triangle:
+We can verify whether this is indeed the same as the univariate Mack
+chain-ladder. For example, we can apply the `MackChainLadder` function
+to each triangle:
 
 ``` r
 
 fit <- lapply(liab, MackChainLadder, est.sigma = "Mack")
-# the same as the first triangle above
+# The same as the first triangle above
 lapply(fit, function(x) t(summary(x)$Totals))
 ```
 
@@ -1258,7 +1281,7 @@ lapply(fit, function(x) t(summary(x)$Totals))
 
 The argument `mse.method` controls how the mean square errors are
 computed. By default, it implements the Mack method. An alternative
-method is the conditional re-sampling approach in (Buchwalder et al.
+method is the conditional resampling approach in (Buchwalder et al.
 2006), which assumes the estimated parameters are independent. This is
 used when `mse.method = "Independence"`. For example, the following
 reproduces the result in (Buchwalder et al. 2006). Note that the first
@@ -1286,11 +1309,10 @@ argument must be a list, even though only one triangle is used.
 
 #### Multivariate chain-ladder using seemingly unrelated regressions
 
-To allow correlations to be incorporated, we employ the seemingly
-unrelated regressions (see the package `systemfit`, (Henningsen and
-Hamann 2007)) that simultaneously model the two triangles in each
-development period. This is invoked when we specify
-`fit.method = "SUR"`:
+To allow correlations to be incorporated, we employ seemingly unrelated
+regressions (see the package `systemfit`, (Henningsen and Hamann 2007))
+that simultaneously model the two triangles in each development period.
+This is invoked when we specify `fit.method = "SUR"`:
 
 ``` r
 
@@ -1328,7 +1350,7 @@ Similarly, most methods that work for linear models such as `coef`,
 `fitted`, `resid` and so on will also work. Since we have a sequence of
 models, the retrieved results from these methods are stored in a list.
 For example, we can retrieve the estimated development factors for each
-period as
+period as:
 
 ``` r
 
@@ -1350,7 +1372,7 @@ do.call("rbind", coef(fit2))
     [12,]      1.005     0.9989
     [13,]      1.003     0.9997
 
-The smaller-than-one development factors after the 10-th period for the
+The smaller-than-one development factors after the 10th period for the
 second triangle indeed result in negative IBNR estimates for the first
 several accident years in that triangle.
 
@@ -1358,34 +1380,34 @@ The package also offers the `plot` method that produces various summary
 and diagnostic figures:
 
 ![Summary and diagnostic plots from a \`MultiChainLadder\`
-object](ChainLadder_files/figure-html/multi-1.png)
+object.](ChainLadder_files/figure-html/multi-1.png)
 
-Summary and diagnostic plots from a `MultiChainLadder` object
+Summary and diagnostic plots from a `MultiChainLadder` object.
 
-The resulting plots are shown in figure above. We use `which.triangle`
-to suppress the plot for the portfolio, and use `which.plot` to select
-the desired types of plots. See the documentation for possible values of
-these two arguments.
+The resulting plots are shown in the figure above. We use
+`which.triangle` to suppress the plot for the portfolio, and use
+`which.plot` to select the desired types of plots. See the documentation
+for possible values of these two arguments.
 
 #### Other residual covariance estimation methods
 
-Internally, the `MultiChainLadder` calls the `systemfit` function to fit
-the regression models period by period. When SUR models are specified,
-there are several ways to estimate the residual covariance matrix
+Internally, `MultiChainLadder` calls the `systemfit` function to fit the
+regression models period by period. When SUR models are specified, there
+are several ways to estimate the residual covariance matrix
 $`\Sigma_k`$. Available methods are `noDfCor`, `geomean`, `max`, and
-`Theil` with the default as `geomean`. The method `Theil` will produce
+`Theil`, with the default as `geomean`. The method `Theil` produces an
 unbiased covariance estimate, but the resulting estimate may not be
 positive semi-definite. This is also the estimator used by (Merz and
 Wüthrich 2008b). However, this method does not work out of the box for
-the `liab` data, and is perhaps one of the reasons (Merz and Wüthrich
-2008b) used extrapolation to get the estimate for the last several
+the `liab` data, which is perhaps one of the reasons (Merz and Wüthrich
+2008b) used extrapolation to obtain the estimate for the last several
 periods.
 
-Indeed, for most applications, we recommend the use of separate chain
-ladders for the tail periods to stabilize the estimation - there are few
-data points in the tail and running a multivariate model often produces
-extremely volatile estimates or even fails. To facilitate such an
-approach, the package offers the `MultiChainLadder2` function, which
+Indeed, for most applications, we recommend the use of separate
+chain-ladders for the tail periods to stabilise the estimation – there
+are few data points in the tail, and running a multivariate model often
+produces extremely volatile estimates or even fails. To facilitate such
+an approach, the package offers the `MultiChainLadder2` function, which
 implements a split-and-join procedure: we split the input data into two
 parts, specify a multivariate model with rich structures on the first
 part (with enough data) to reflect the multivariate dependencies, apply
@@ -1393,12 +1415,12 @@ separate univariate chain-ladders on the second part, and then join the
 two models together to produce the final predictions. The splitting is
 determined by the `last` argument, which specifies how many of the
 development periods in the tail go into the second part of the split.
-The type of the model structure to be specified for the first part of
-the split model in `MultiChainLadder2` is controlled by the `type`
-argument. It takes one of the following values: `MCL` - the multivariate
-chain-ladder with diagonal development matrix; `MCL+int` - the
-multivariate chain-ladder with additional intercepts; `GMCL-int` - the
-general multivariate chain-ladder without intercepts; and `GMCL` - the
+The type of model structure to be specified for the first part of the
+split model in `MultiChainLadder2` is controlled by the `type` argument.
+It takes one of the following values: `MCL` – the multivariate
+chain-ladder with diagonal development matrix; `MCL+int` – the
+multivariate chain-ladder with additional intercepts; `GMCL-int` – the
+general multivariate chain-ladder without intercepts; and `GMCL` – the
 full general multivariate chain-ladder with intercepts and non-diagonal
 development matrix.
 
@@ -1432,7 +1454,7 @@ Wüthrich 2008b) can also be used, in which we use the control parameter
 
 ``` r
 
-for (i in 1:5){
+for (i in 1:5) {
   W2 <- MultiChainLadder2(liab, mse.method = "Independence",
       control = systemfit.control(methodResidCov = "Theil", maxiter = i))
   print(format(summary(W2)@report.summary[[3]][15, 4:5],
@@ -1474,14 +1496,14 @@ difference being a result of the different approaches used in the last
 three periods.
 
 Also note that in the above two examples, the argument `control` is not
-defined in the prototype of the `MultiChainLadder`. It is an argument
-that is passed to the `systemfit` function through the `...` mechanism.
-Users are encouraged to explore how other options available in
-`systemfit` can be applied.
+defined in the prototype of `MultiChainLadder`. It is an argument that
+is passed to the `systemfit` function through the `...` mechanism. Users
+are encouraged to explore how other options available in `systemfit` can
+be applied.
 
 #### Model with intercepts
 
-Consider the `auto` triangles from (Zhang 2010). It includes three
+Consider the `auto` triangles from (Zhang 2010). They include three
 automobile insurance triangles: personal auto paid, personal auto
 incurred, and commercial auto paid.
 
@@ -1495,13 +1517,13 @@ str(auto)
      $ PersonalAutoIncurred: num [1:10, 1:10] 325423 323627 358410 405319 434065 ...
      $ CommercialAutoPaid  : num [1:10, 1:10] 19827 22331 22533 23128 25053 ...
 
-It is a reasonable expectation that these triangles will be correlated.
-So we run a MCL model on them:
+It is reasonable to expect that these triangles will be correlated, so
+we run an MCL model on them:
 
 ``` r
 
 f0 <- MultiChainLadder2(auto, type = "MCL")
-# show correlation- the last three columns have zero correlation
+# Show correlation - the last three columns have zero correlation
 # because separate chain-ladders are used
 print(do.call(cbind, residCor(f0)), digits = 3)
 ```
@@ -1511,10 +1533,9 @@ print(do.call(cbind, residCor(f0)), digits = 3)
     (1,3) 0.870  0.9064 0.939 0.261 -0.0607 0.911    0    0    0
     (2,3) 0.198 -0.3217 0.558 0.380  0.3586 0.931    0    0    0
 
-However, from the residual plot, the first row in Figure
-@ref(fig:multi_resid), it is evident that the default mean structure in
-the MCL model is not adequate. Usually this is a common problem with the
-chain-ladder based models, owing to the missing of intercepts.
+However, from the residual plot of the MCL model, it is evident that the
+default mean structure is not adequate. This is a common problem with
+chain-ladder-based models, owing to the absence of intercepts.
 
 We can improve the above model by including intercepts in the SUR fit as
 follows:
@@ -1524,16 +1545,16 @@ follows:
 f1 <- MultiChainLadder2(auto, type = "MCL+int")
 ```
 
-The corresponding residual plot is shown in the second row in the figure
-below. We see that these residuals are randomly scattered around zero
-and there is no clear pattern compared to the plot from the MCL model.
+When plotted, the residuals from the `MCL+int` model are randomly
+scattered around zero with no clear pattern compared to the MCL model.
 
-**!The rest of this and the following section needs updating following
-changes to the Matrix package!**
+*Note: Code chunks in this and the following subsection are currently
+set to `eval = FALSE` pending updates for compatibility with recent
+`Matrix` package releases.*
 
 The default summary computes the portfolio estimates as the sum of all
 the triangles. This is not desirable because the first two triangles are
-both from the personal auto line. We can overwrite this via the
+both from the personal auto line. We can override this via the
 `portfolio` argument. For example, the following uses the two paid
 triangles as the portfolio estimate:
 
@@ -1542,7 +1563,7 @@ triangles as the portfolio estimate:
 lapply(summary(f1, portfolio = "1+3")@report.summary, "[", 11, )
 ```
 
-#### Joint modelling of the paid and incurred losses
+#### Joint modelling of paid and incurred losses
 
 Although the model with intercepts proved to be an improvement over the
 MCL model, it still fails to account for the structural relationship
@@ -1552,13 +1573,13 @@ loss ratios for the personal auto line:
 ``` r
 
 ult <- summary(f1)$Ultimate
-print(ult[, 1] /ult[, 2], 3)
+print(ult[, 1] / ult[, 2], 3)
 ```
 
-We see that for accident years 9-10, the paid-to-incurred loss ratios
+We see that for accident years 9–10, the paid-to-incurred loss ratios
 are more than 110%. This can be fixed by allowing the development of the
-paid/incurred triangles to depend on each other. That is, we include the
-past values from the paid triangle as predictors when developing the
+paid and incurred triangles to depend on each other. That is, we include
+the past values from the paid triangle as predictors when developing the
 incurred triangle, and vice versa.
 
 We illustrate this ignoring the commercial auto triangle. See the demo
@@ -1570,12 +1591,12 @@ and the Munich chain-ladder as a comparison:
 da <- auto[1:2]
 # MCL with diagonal development
 M0 <- MultiChainLadder(da)
-# non-diagonal development matrix with no intercepts
+# Non-diagonal development matrix with no intercepts
 M1 <- MultiChainLadder2(da, type = "GMCL-int")
 # Munich chain-ladder
 M2 <- MunichChainLadder(da[[1]], da[[2]])
-# compile results and compare projected paid to incured ratios
-r1 <- lapply(list(M0, M1), function(x){
+# Compile results and compare projected paid-to-incurred ratios
+r1 <- lapply(list(M0, M1), function(x) {
           ult <- summary(x)@Ultimate
           ult[, 1] / ult[, 2]
       })
@@ -1593,21 +1614,21 @@ longitudinal analysis approach, Clark assumes that losses develop
 according to a theoretical *growth curve*. The LDF method is a special
 case of this approach where the growth curve can be considered to be
 either a step function or piecewise linear. Clark envisions a growth
-curve as measuring the percent of ultimate loss that can be expected to
-have emerged as of each age of an origin period. The paper describes two
-methods that fit this model.
+curve as measuring the percentage of ultimate loss that can be expected
+to have emerged as of each age of an origin period. The paper describes
+two methods that fit this model.
 
 The LDF method assumes that the ultimate losses in each origin period
 are separate and unrelated. The goal of the method, therefore, is to
 estimate parameters for the ultimate losses and for the growth curve in
-order to maximize the likelihood of having observed the data in the
+order to maximise the likelihood of having observed the data in the
 triangle.
 
-The CapeCod method assumes that the *apriori* expected ultimate losses
+The Cape Cod method assumes that the *a priori* expected ultimate losses
 in each origin year are the product of earned premium that year and a
-theoretical loss ratio. The CapeCod method, therefore, need estimate
-potentially far fewer parameters: for the growth function and for the
-theoretical loss ratio.
+theoretical loss ratio. The Cape Cod method, therefore, needs to
+estimate potentially far fewer parameters: for the growth function and
+for the theoretical loss ratio.
 
 One of the side benefits of using maximum likelihood to estimate
 parameters is that its associated asymptotic theory provides uncertainty
@@ -1618,19 +1639,20 @@ estimates of these functional values are calculated according to the
 based on a Taylor series expansion.
 
 The two functional forms for growth curves considered in Clark’s paper
-are the log-logistic function (a.k.a., the inverse power curve) and the
-Weibull function, both being two-parameter functions. Clark uses the
-parameters $`\omega`$ and $`\theta`$ in his paper. Clark’s methods work
-on incremental losses. His likelihood function is based on the
+are the log-logistic function (also known as the inverse power curve)
+and the Weibull function, both being two-parameter functions. Clark uses
+the parameters $`\omega`$ and $`\theta`$ in his paper. Clark’s methods
+work on incremental losses. His likelihood function is based on the
 assumption that incremental losses follow an over-dispersed Poisson
 (ODP) process.
 
 #### Clark’s LDF method
 
 Consider again the RAA triangle. Accepting all defaults, the Clark LDF
-Method would estimate total ultimate losses of 272,009 and a reserve
-(FutureValue) of 111,022, or almost twice the value based on the volume
-weighted average link ratios and loglinear fit in section 3.2.1 above.
+method estimates total ultimate losses of 272,009 and a reserve
+(FutureValue) of 111,022, or almost twice the value based on the
+volume-weighted average link ratios and log-linear fit shown in the
+[Basic idea](#basic-idea) section earlier.
 
 ``` r
 
@@ -1651,9 +1673,9 @@ ClarkLDF(RAA)
       Total      160,987              272,009     111,022   36,102 32.5
 
 Most of the difference is due to the heavy tail, 21.6%, implied by the
-inverse power curve fit. Clark recognizes that the log-logistic curve
-can take an unreasonably long length of time to flatten out. If
-according to the actuary’s experience most claims close as of, say, 20
+inverse power curve fit. Clark recognises that the log-logistic curve
+can take an unreasonably long length of time to flatten out. If,
+according to the actuary’s experience, most claims close as of, say, 20
 years, the growth curve can be truncated accordingly by using the
 `maxage` argument:
 
@@ -1675,12 +1697,19 @@ ClarkLDF(RAA, maxage = 20)
        1990        2,063 11.454        23,629      21,566   15,899 73.7
       Total      160,987              251,369      90,382   26,375 29.2
 
+Note that truncating a heavy-tailed curve at a fixed `maxage` does not
+merely cap the tail — it rescales the entire growth curve and assumes
+zero development after that age. The actuary should therefore verify
+that the resulting development pattern still fits the observed body of
+the triangle, rather than selecting `maxage` solely to reduce the
+indicated reserve.
+
 The Weibull growth curve tends to be faster developing than the
 log-logistic:
 
 ``` r
 
-ClarkLDF(RAA, G="weibull")
+ClarkLDF(RAA, G = "weibull")
 ```
 
      Origin CurrentValue   Ldf UltimateValue FutureValue StdError   CV%
@@ -1696,28 +1725,28 @@ ClarkLDF(RAA, G="weibull")
        1990        2,063 9.815        20,248      18,185   12,929  71.1
       Total      160,987             220,920      59,933   19,149  32.0
 
-It is recommend to inspect the residuals to help assess the
+It is recommended to inspect the residuals to help assess the
 reasonableness of the model relative to the actual data.
 
 ``` r
 
-plot(ClarkLDF(RAA, G="weibull"))
+plot(ClarkLDF(RAA, G = "weibull"))
 ```
 
 ![](ChainLadder_files/figure-html/LDFweibull-1.png)
 
 Although there is some evidence of heteroscedasticity with increasing
 ages and fitted values, the residuals otherwise appear randomly
-scattered around a horizontal line through the origin. The q-q plot
+scattered around a horizontal line through the origin. The Q-Q plot
 shows evidence of a lack of fit in the tails, but the p-value of almost
 0.2 can be considered too high to reject outright the assumption of
-normally distributed standardized residuals[^4].
+normally distributed standardised residuals[^4].
 
 #### Clark’s Cape Cod method
 
-The RAA data set, widely researched in the literature, has no premium
-associated with it traditionally. Let’s assume a constant earned premium
-of 40000 each year, and a Weibull growth function:
+The RAA dataset, widely researched in the literature, has no premium
+associated with it traditionally. Let us assume a constant earned
+premium of 40,000 each year, and a Weibull growth function:
 
 ``` r
 
@@ -1749,15 +1778,15 @@ ClarkCapeCod(RAA, Premium = 40000, G = "weibull")
         4,491  22.0
        12,713  19.4
 
-The estimated expected loss ratio is 0.566. The total outstanding loss
-is about 10% higher than with the LDF method. The standard error,
+The estimated expected loss ratio is **56.6%**. The total outstanding
+loss is about 10% higher than with the LDF method. The standard error,
 however, is lower, probably due to the fact that there are fewer
-parameters to estimate with the CapeCod method, resulting in less
+parameters to estimate with the Cape Cod method, resulting in less
 parameter risk.
 
-A plot of this model shows similar residuals By Origin and Projected Age
-to those from the LDF method, a better spread By Fitted Value, and a
-slightly better q-q plot, particularly in the upper tail.
+A plot of this model shows similar residuals by origin and projected age
+to those from the LDF method, a better spread by fitted value, and a
+slightly better Q-Q plot, particularly in the upper tail.
 
 ``` r
 
@@ -1769,14 +1798,14 @@ plot(ClarkCapeCod(RAA, Premium = 40000, G = "weibull"))
 ### Generalised linear model methods
 
 Recent years have also seen growing interest in using generalised linear
-models \[GLM\] for insurance loss reserving. The use of GLM in insurance
-loss reserving has many compelling aspects, e.g.,
+models (GLM) for insurance loss reserving. The use of GLMs in insurance
+loss reserving has many compelling aspects; e.g.:
 
-- when over-dispersed Poisson model is used, it reproduces the estimates
-  from chain-ladder;
+- when an over-dispersed Poisson model is used, it reproduces the
+  estimates from chain-ladder;
 - it provides a more coherent modelling framework than the Mack method;
 - all the relevant established statistical theory can be directly
-  applied to perform hypothesis testing and diagnostic checking;
+  applied to perform hypothesis testing and diagnostic checking.
 
 The `glmReserve` function takes an insurance loss triangle, converts it
 to incremental losses internally if necessary, transforms it to the long
@@ -1788,24 +1817,24 @@ associated prediction errors. The bootstrapping approach also simulates
 the full predictive distribution, based on which the user can compute
 other uncertainty measures such as predictive intervals.
 
-Only the Tweedie family of distributions are allowed, that is, the
+Only the Tweedie family of distributions is allowed – that is, the
 exponential family that admits a power variance function
-$`V(\mu)=\mu^p`$. The variance power $`p`$ is specified in the
-`var.power` argument, and controls the type of the distribution. When
-the Tweedie compound Poisson distribution $`1 < p <
-2`$ is to be used, the user has the option to specify
-`var.power = NULL`, where the variance power $`p`$ will be estimated
-from the data using the `cplm` package (Zhang 2012).
+$`V(\mu) = \mu^p`$. The variance power $`p`$ is specified in the
+`var.power` argument and controls the type of distribution. When the
+Tweedie compound Poisson distribution $`1 < p < 2`$ is to be used, the
+user has the option to specify `var.power = NULL`, where the variance
+power $`p`$ will be estimated from the data using the `cplm` package
+(Zhang 2012).
 
 For example, the following fits the over-dispersed Poisson model and
 spells out the estimated reserve information:
 
 ``` r
 
-# load data
+# Load data
 data(GenIns)
 GenIns <- GenIns / 1000
-# fit Poisson GLM
+# Fit Poisson GLM
 (fit1 <- glmReserve(GenIns))
 ```
 
@@ -1889,14 +1918,14 @@ model by changing the `var.power` argument:
 
 ``` r
 
-# compound Poisson GLM (variance function estimated from the data):
+# Compound Poisson GLM (variance function estimated from the data):
 # (fit3 <- glmReserve(GenIns, var.power = NULL))
 ```
 
 By default, the formulaic approach is used to compute the prediction
 errors. We can also carry out bootstrapping simulations by specifying
 `mse.method = "bootstrap"` (note that this argument supports partial
-match):
+matching):
 
 ``` r
 
@@ -1917,7 +1946,7 @@ set.seed(11)
     total  30457     0.61982    49138 18681 2955.4 0.1582
 
 When bootstrapping is used, the resulting object has three additional
-components - `sims.par`, `sims.reserve.mean`, and `sims.reserve.pred`
+components – `sims.par`, `sims.reserve.mean`, and `sims.reserve.pred` –
 that store the simulated parameters, mean values and predicted values of
 the reserves for each year, respectively.
 
@@ -1953,99 +1982,90 @@ print(format(round(res.q), big.mark = ","), quote = FALSE)
     10   809 3,394 4,505 5,904 9,236
 
 The full predictive distribution of the simulated reserves for each year
-can be visualized easily:
+can be visualised easily:
 
 ``` r
 
 library(ggplot2)
-prm <- reshape(pr, varying=list(names(pr)), v.names = "reserve", 
-               timevar = "year", direction="long")
-gg <- ggplot(prm, aes(reserve))
-gg <- gg + geom_density(aes(fill = year), alpha = 0.3) +
-        facet_wrap(~year, nrow = 2, scales = "free")  +
-         theme(legend.position = "none")
+prm <- reshape(pr, varying = list(names(pr)), v.names = "reserve",
+               timevar = "year", direction = "long")
+gg <- ggplot(prm, aes(reserve)) +
+        geom_density(aes(fill = year), alpha = 0.3) +
+        facet_wrap(~year, nrow = 2, scales = "free") +
+        theme(legend.position = "none")
 print(gg)
 ```
 
 ![The predictive distribution of loss reserves for each year based on
-bootstrapping](glmReservePlot.png)
+bootstrapping.](glmReservePlot.png)
 
 The predictive distribution of loss reserves for each year based on
-bootstrapping
+bootstrapping.
 
 ### Paid-incurred chain model
 
-The Paid-incurred chain model was published by Merz and Wüthrich in 2010
-(Merz and Wüthrich 2010). It combines claims payments and incurred
-losses information in a a mathematically rigorous and consistent way to
-get a unified ultimate loss prediction.
+The Paid-incurred chain (PIC) model was published by Merz and Wüthrich
+in 2010 (Merz and Wüthrich 2010). It combines claims payments and
+incurred losses information in a mathematically rigorous and consistent
+way to obtain a unified ultimate loss prediction.
 
 #### Model assumptions
 
-The model assumptions for the Log-Normal PIC Model are the following:
+The model assumptions for the Log-Normal PIC model are the following:
 
-- Conditionally, given $`\Theta = (\Phi_0,...,\Phi_I,
-  \Psi_0,...,\Psi_{I-1},\sigma_0,...,\sigma_{I-1},\tau_0,...,\tau_{I-1}`$
-  we have
-  - the random vector
-    $`(\xi_{0,0},...,\xi_{I,I}, \zeta_{0,0},...,\zeta_{I,I-1})`$ has
-    multivariate Gaussian distribution with uncorrelated components
-    given by \$\$
-    ``` math
-    \begin{equation*}
-    \xi_{i,j} \sim N(\Phi_j,\sigma^2_j),
-    \end{equation*}
-    ```
-    ``` math
-    \begin{equation*}
-    \zeta_{k,l} \sim N(\Psi_l,\tau^2_l);
-    \end{equation*}
-    ```
-  - cumulative payments are given by the recursion
-    ``` math
+- Conditionally, given $`\Theta = (\Phi_0, \ldots, \Phi_I,
+  \Psi_0, \ldots, \Psi_{I-1}, \sigma_0, \ldots, \sigma_{I-1}, \tau_0, \ldots, \tau_{I-1})`$,
+  we have:
+- the random vector
+  $`(\xi_{0,0}, \ldots, \xi_{I,I}, \zeta_{0,0}, \ldots, \zeta_{I,I-1})`$
+  has a multivariate Gaussian distribution with uncorrelated components
+  given by \$\$ \begin{equation\*} \xi\_{i,j} \sim N(\Phi_j,
+  \sigma^2_j),\\ \zeta\_{k,l} \sim N(\Psi_l, \tau^2_l); \end{equation\*}
+  \$\$
+- cumulative payments are given by the recursion
+  ``` math
     \begin{equation*}
     P_{i,j} = P_{i,j-1} \exp(\xi_{i,j}),
     \end{equation*}
-    ```
-    \$\$ with initial value $`P_{i,0} = \exp (\xi_{i,0})`$;
-  - incurred losses $`I_{i,j}`$ are given by the backwards recursion
-    ``` math
+  ```
+  with initial value $`P_{i,0} = \exp(\xi_{i,0})`$;
+- incurred losses $`I_{i,j}`$ are given by the backwards recursion
+  ``` math
     \begin{equation*}
     I_{i,j-1} = I_{i,j} \exp(-\zeta_{i,j-1}),
     \end{equation*}
-     
-    ```
-    with initial value $`I_{i,I}=P_{i,I}`$.
+  ```
+  with initial value $`I_{i,I} = P_{i,I}`$.
 - The components of $`\Theta`$ are independent and
-  $`\sigma_j,\tau_j > 0`$ for all j.
+  $`\sigma_j, \tau_j > 0`$ for all $`j`$.
 
 #### Parameter estimation
 
 Parameters $`\Theta`$ in the model are in general not known and need to
 be estimated from observations. They are estimated in a Bayesian
-framework. In the Bayesian PIC model they assume that the previous
-assumptions hold true with deterministic $`\sigma_0,...,\sigma_J`$ and
-$`\tau_0,...,\tau_{J-1}`$ and
+framework. In the Bayesian PIC model, it is assumed that the previous
+assumptions hold true with deterministic $`\sigma_0, \ldots, \sigma_J`$
+and $`\tau_0, \ldots, \tau_{J-1}`$, and
 
 ``` math
 \begin{equation*}
-\Phi_m \sim N(\phi_m,s^2_m),
+\Phi_m \sim N(\phi_m, s^2_m),
 \end{equation*}
 ```
 
 ``` math
 \begin{equation*}
-\Psi_n \sim N(\psi_n,t^2_n).
+\Psi_n \sim N(\psi_n, t^2_n).
 \end{equation*}
 ```
 
-This is not a full Bayesian approach but has the advantage to give
+This is not a full Bayesian approach, but it has the advantage of giving
 analytical expressions for the posterior distributions and the
 prediction uncertainty.
 
-The Paid-incurred Chain model is implemented in the `ChainLadder`
-package via the function `PaidIncurredChain`. As an example we apply the
-function to the USAA paid and incurred triangles:
+The Paid-incurred chain model is implemented in the `ChainLadder`
+package via the function `PaidIncurredChain`. As an example, we apply
+the function to the USAA paid and incurred triangles:
 
 ``` r
 
@@ -2086,7 +2106,7 @@ PIC
     $s.e.
     [1] 110977
 
-We can access the reserves by origin year via
+We can access the reserves by origin year via:
 
 ``` r
 
@@ -2104,7 +2124,7 @@ PIC$Res.Origin
     8 428158
     9 782229
 
-and the total reserve via
+and the total reserve via:
 
 ``` r
 
@@ -2113,14 +2133,14 @@ PIC$Res.Tot
 
     [1] 1596954
 
-`s.e.` is the square root of mean square error of prediction for the
+`s.e.` is the square root of the mean square error of prediction for the
 total ultimate loss.
 
-It’s important to notice that the model is implemented in the special
+It is important to notice that the model is implemented in the special
 case of non-informative priors for $`\Phi_m`$ and $`\Psi_n`$; this means
 that we let $`s^2_m \to \infty`$ and $`t^2_n \to \infty`$.
 
-### One year claims development result
+### One-year claims development result
 
 The stochastic claims reserving methods considered above predict the
 lower (unknown) triangle and assess the uncertainty of this prediction.
@@ -2129,54 +2149,61 @@ uncertainty of the chain-ladder predictor over the entire run-off of the
 outstanding claims. Modern solvency considerations, such as Solvency II,
 require a second view of claims reserving uncertainty. This second view
 is a short-term view because it requires assessments of the one-year
-changes of the claims predictions when one updates the available
-information at the end of each accounting year. At time $`t\ge n`$ we
+changes in the claims predictions when one updates the available
+information at the end of each accounting year. At time $`t \ge n`$, we
 have information
 
 \$\$ \begin{equation\*} {\cal D}\_{t} = \left\\C\_{i,k};~{i+k \le t+1}
 \right\\. \end{equation\*} \$\$
 
 This motivates the following sequence of predictors for the ultimate
-claim $`C_{i,K}`$ at times $`t\ge n`$
+claim $`C_{i,K}`$ at times $`t \ge n`$:
 
-\$\$ \begin{equation\*} \widehat{C}^{(t)}\_{i,K}=
-\mathbb{E}\[C\_{i,K}\|{\cal D}\_t\]. \end{equation\*} \$\$
+\$\$ \begin{equation\*} \widehat{C}^{(t)}\_{i,K} = \mathbb{E}\[C\_{i,K}
+\mid {\cal D}\_t\]. \end{equation\*} \$\$
 
-The one year claims development results (CDR), see Merz-Wüthrich ,
-consider the changes in these one year updates, that is,
+The one-year claims development results (CDR), see Merz and Wüthrich
+(Merz and Wüthrich 2008a, 2014), consider the changes in these one-year
+updates, that is,
 
-\$\$ \begin{equation\*} {\rm CDR}\_{i,t+1}
-=\widehat{C}^{(t)}\_{i,K}-\widehat{C}^{(t+1)}\_{i,K}. \end{equation\*}
-\$\$
+\$\$ \begin{equation\*} {\rm CDR}\_{i,t+1} = \widehat{C}^{(t)}\_{i,K} -
+\widehat{C}^{(t+1)}\_{i,K}. \end{equation\*} \$\$
 
 The tower property of conditional expectation implies that the CDRs are
-on average 0, that is, \$\mathbb{E}\[{\rm CDR}\_{i,t+1}\|{\cal
-D}\_t\]=0\$ and the Merz-Wüthrich formula (Merz and Wüthrich 2008a),
-(Merz and Wüthrich 2014) assesses the uncertainty of these predictions
-measured by the following conditional mean square error of prediction
-(MSEP)
+on average 0, that is, \$\mathbb{E}\[{\rm CDR}\_{i,t+1} \mid {\cal
+D}\_t\] = 0\$, and the Merz-Wüthrich formula (Merz and Wüthrich 2008a,
+2014) assesses the uncertainty of these predictions measured by the
+following conditional mean square error of prediction (MSEP):
 
-\$\$ \begin{equation\*} {\rm msep}\_{{\rm CDR}\_{i,t+1}\|{\cal D}\_t}(0)
-= \mathbb{E} \left\[\left.\left({\rm CDR}\_{i,t+1}-0\right)^2
-\right\|{\cal D}\_t \right\]. \end{equation\*} \$\$
+\$\$ \begin{equation\*} {\rm msep}\_{{\rm CDR}\_{i,t+1} \mid {\cal
+D}\_t}(0) = \mathbb{E}\left\[\left.\left({\rm CDR}\_{i,t+1} - 0\right)^2
+\right\| {\cal D}\_t \right\]. \end{equation\*} \$\$
 
 The major difficulty in the evaluation of the conditional MSEP is the
 quantification of parameter estimation uncertainty.
 
+Note that the Merz-Wüthrich formula provides the **standard error
+(square root of MSEP)** of the one-year claims development result,
+whereas Solvency II capital (SCR) requires a **99.5% Value-at-Risk
+(VaR)** over a one-year horizon. In practice, actuaries commonly
+approximate the 99.5% VaR by combining the Merz-Wüthrich standard error
+with an assumed distribution (such as a log-normal or shifted log-normal
+distribution).
+
 #### CDR functions
 
-The one year claims development result (CDR) can be estimate via the
+The one-year claims development result (CDR) can be estimated via the
 generic `CDR` function for objects of `MackChainLadder` and
 `BootChainLadder`.
 
-Further, the `tweedieReserve` function offers also the option to
-estimate the one year CDR, by setting the argument `rereserving=TRUE`.
+Further, the `tweedieReserve` function also offers the option to
+estimate the one-year CDR by setting the argument `rereserving = TRUE`.
 
-For example, to reproduce the results of (Merz and Wüthrich 2014) use:
+For example, to reproduce the results of (Merz and Wüthrich 2014), use:
 
 ``` r
 
-M <- MackChainLadder(MW2014, est.sigma="Mack")
+M <- MackChainLadder(MW2014, est.sigma = "Mack")
 cdrM <- CDR(M)
 round(cdrM, 1)
 ```
@@ -2201,12 +2228,12 @@ round(cdrM, 1)
     17     9596.6      733.2    1295.7
     Total 24134.9     1842.9    3233.7
 
-To review the full claims development picture set the argument
-`dev="all"`:
+To review the full claims development picture, set the argument
+`dev = "all"`:
 
 ``` r
 
-cdrAll <- CDR(M,dev="all")
+cdrAll <- CDR(M, dev = "all")
 round(cdrAll, 1)
 ```
 
@@ -2268,13 +2295,13 @@ round(cdrAll, 1)
     17          129.3        13.5         1.9         0.3           0    1295.7
     Total       130.1        13.7         2.0         0.3           0    3233.7
 
-See the help files to `CDR` and `tweedieReserve` for more details.
+See the help files for `CDR` and `tweedieReserve` for more details.
 
-### Model Validation with tweedieReserve
+### Model validation with tweedieReserve
 
 Model validation is one of the key activities when an insurance company
 goes through the Internal Model Approval Process with the regulator.
-This section gives some examples how the arguments of the
+This section gives some examples of how the arguments of the
 `tweedieReserve` function can be used to validate a stochastic reserving
 model. The argument `design.type` allows us to test different regression
 structures. The classic over-dispersed Poisson (ODP) model uses the
@@ -2286,14 +2313,14 @@ Y \backsim \mathtt{as.factor}(OY) + \mathtt{as.factor}(DY),
 \end{equation*}
 ```
 
-(i.e. `design.type=c(1,1,0)`). This allows, together with the log link,
-to achieve the same results of the (volume weighted) chain-ladder model,
-thus the same model implied assumptions. A common model shortcoming is
-when the residuals plotted by calendar period start to show a pattern,
-which chain-ladder isn’t capable to model. In order to overcome this,
-the user could be then interested to change the regression structure in
-order to try to strip out these patterns (Gigante and Sigalotti 2005).
-For example, a regression structure like:
+(i.e., `design.type = c(1, 1, 0)`). This allows, together with the log
+link, the reproduction of the results of the (volume-weighted)
+chain-ladder model, and thus the same model-implied assumptions. A
+common model shortcoming occurs when the residuals plotted by calendar
+period start to show a pattern, which chain-ladder is not capable of
+modelling. In order to overcome this, the user could change the
+regression structure in order to try to strip out these patterns
+(Gigante and Sigalotti 2005). For example, a regression structure like:
 
 ``` math
 \begin{equation*}
@@ -2301,22 +2328,22 @@ Y \backsim \mathtt{as.factor}(DY) + \mathtt{as.factor}(CY),
 \end{equation*}
 ```
 
-i.e. `design.type=c(0,1,1)` could be considered instead. This approach
-returns the same results of the arithmetic separation method, modelling
-explicitly inflation parameters between consequent calendar periods.
-Another interesting assumption is the assumed underlying distribution.
-The ODP model assumes the following:
+i.e., `design.type = c(0, 1, 1)`, could be considered instead. This
+approach returns the same results as the arithmetic separation method,
+explicitly modelling inflation parameters between consecutive calendar
+periods. Another interesting assumption is the assumed underlying
+distribution. The ODP model assumes the following:
 
 ``` math
 \begin{equation*}
-P_{i,j} \backsim ODP(m_{i,j},\phi \cdot m_{i,j}),
+P_{i,j} \backsim ODP(m_{i,j}, \phi \cdot m_{i,j}),
 \end{equation*}
 ```
 
-which is a particular case of a Tweedie distribution, with `p` parameter
-equals to 1. Generally speaking, for any random variable Y that obeys a
-Tweedie distribution, the variance $`\mathbb{V}[Y]`$ relates to the mean
-$`\mathbb{E}[Y]`$ by the following law:
+which is a particular case of a Tweedie distribution, with the `p`
+parameter equal to 1. Generally speaking, for any random variable $`Y`$
+that obeys a Tweedie distribution, the variance $`\mathbb{V}[Y]`$
+relates to the mean $`\mathbb{E}[Y]`$ by the following law:
 
 ``` math
 \begin{equation*}
@@ -2324,25 +2351,25 @@ $`\mathbb{E}[Y]`$ by the following law:
 \end{equation*}
 ```
 
-where `a` and `p` are positive constants. The user is able to test
+where $`a`$ and $`p`$ are positive constants. The user is able to test
 different `p` values through the `var.power` function argument. Besides,
-in order to validate the Tweedie’s `p` parameter, it could be
-interesting to plot the likelihood profile at defined `p` values
-(through the `p.check` argument) for a given a dataset and a regression
-structure. This could be achieved setting the `p.optim=TRUE` argument.
+in order to validate the Tweedie `p` parameter, it can be interesting to
+plot the likelihood profile at defined `p` values (through the `p.check`
+argument) for a given dataset and regression structure. This can be
+achieved by setting the `p.optim = TRUE` argument.
 
 ``` r
 
- p_profile <- tweedieReserve(MW2008, p.optim=TRUE,
-   p.check=c(0,1.1,1.2,1.3,1.4,1.5,2,3),
-   design.type=c(0,1,1),
-   rereserving=FALSE,
-   bootstrap=0,
-   progressBar=FALSE)
+p_profile <- tweedieReserve(MW2008, p.optim = TRUE,
+  p.check = c(0, 1.1, 1.2, 1.3, 1.4, 1.5, 2, 3),
+  design.type = c(0, 1, 1),
+  rereserving = FALSE,
+  bootstrap = 0,
+  progressBar = FALSE)
 # 0 1.1 1.2 1.3 1.4 1.5 2 3
 # ........Done.
 # MLE of p is between 0 and 1, which is impossible.
-# Instead, the MLE of p has been set to NA .
+# Instead, the MLE of p has been set to NA.
 # Please check your data and the call to tweedie.profile().
 # Error in if ((xi.max == xi.vec[1]) | (xi.max == xi.vec[length(xi.vec)])) { :
 # missing value where TRUE/FALSE needed
@@ -2350,17 +2377,17 @@ structure. This could be achieved setting the `p.optim=TRUE` argument.
 
 ![](tweedieReserve.png)
 
-This example shows that the MLE of p seems to be between 0 and 1, which
-is not possible as Tweedie models aren’t defined for 0 \< p \< 1, thus
-the Error message. But, despite this, we can conclude that overall a
-value `p=1` could be reasonable for this dataset and the chosen
-regression function, as it seems to be near the MLE. Other sensitivities
-could be run on:
+This example shows that the MLE of $`p`$ seems to be between 0 and 1,
+which is not possible as Tweedie models are not defined for
+$`0 < p < 1`$ — which triggers the error from `tweedie.profile()` shown
+above. Despite this, we can conclude that overall a value of `p = 1`
+could be reasonable for this dataset and the chosen regression function,
+as it seems to be near the MLE. Other sensitivities could be run on:
 
 - Bootstrap type (parametric / semi-parametric), via the `bootstrap`
-  argument
+  argument;
 - Bias adjustment (if using semi-parametric bootstrap), via the
-  `boot.adj` argument
+  `boot.adj` argument.
 
 Please refer to
 [`help(tweedieReserve)`](http://mages.github.io/ChainLadder/reference/tweedieReserve.md)
@@ -2369,72 +2396,30 @@ for additional information.
 ### Further resources
 
 For a full Bayesian approach to claims reserving in R with Stan using
-the brms package see [‘Hierarchical Compartmental Reserving
+the `brms` package, see [‘Hierarchical Compartmental Reserving
 Models’](https://compartmentalmodels.gitlab.io/researchpaper/index.html)
 (Gesmann and Morris 2020).
 
 Other useful documents and resources to get started with R in the
 context of actuarial work:
 
-- Introduction to R for Actuaries (De Silva 2006).
-- Computational Actuarial Science with R (Charpentier 2014)
-- Modern Actuarial Risk Theory – Using R (Kaas et al. 2001)
-- An Actuarial Toolkit (Maynard et al. 2006)
+- *Introduction to R for Actuaries* (De Silva 2006)
+- *Computational Actuarial Science with R* (Charpentier 2014)
+- *Modern Actuarial Risk Theory – Using R* (Kaas et al. 2001)
+- *An Actuarial Toolkit* (Maynard et al. 2006)
 - Insurance Data Science conference: <https://insurancedatascience.org>
 
-#### Other insurance related R packages
+#### Other insurance-related R packages
 
-Below is a list of further R packages in the context of insurance. The
-list is by no-means complete, and the CRAN Task Views [‘Empirical
-Finance’](https://CRAN.R-project.org/view=Finance) and [‘Probability
-Distributions’](https://CRAN.R-project.org/view=Distributions) will
-provide links to additional resources.
+See the CRAN Task Views:
 
-- cplm: Likelihood-based and Bayesian methods for fitting Tweedie
-  compound Poisson linear models (Zhang 2012).
-- DCL: Claims Reserving under the Double Chain-Ladder Model. Statistical
-  modelling and forecasting in claims reserving in non-life insurance
-  under the Double Chain-Ladder framework by (Miranda et al. 2012).
-- actuar: Loss distributions modelling, risk theory (including ruin
-  theory), simulation of compound hierarchical models and credibility
-  theory (Dutang et al. 2008).
-- fitdistrplus: Help to fit of a parametric distribution to non-censored
-  or censored data (Delignette-Muller et al. 2010).
-- mondate: R package to keep track of dates in terms of months (Murphy
-  2021).
-- lifecontingencies: Package to perform actuarial evaluation of life
-  contingencies (Spedicato 2022).
-- raw: R Actuarial Workshops, several sets of publicly available data of
-  interest to non-life actuaries (Fannin 2021)
-- SPLICE: Synthetic Paid Loss and Incurred Cost Experience (SPLICE)
-  Simulator (Avanzi, Taylor, and Wang 2021)
-- SynthETIC: Synthetic Experience Tracking Insurance Claims (Avanzi,
-  Taylor, Wang, and Wong 2021)
-- NetSimR: Actuarial Functions for Non-Life Insurance Modelling (Parizas
-  2019)
-
-No longer on CRAN:
-
-- lossDev: A Bayesian time series loss development model. Features
-  include skewed-t distribution with time-varying scale parameter,
-  Reversible Jump MCMC for determining the functional form of the
-  consumption path, and a structural break in this path (Laws and Schmid
-  2011).
-- favir: Formatted Actuarial Vignettes in R. FAViR lowers the learning
-  curve of the R environment. It is a series of peer-reviewed Sweave
-  papers that use a consistent style (Escoto 2011).
-- MRMR: Multivariate Regression Models for Reserving (Fannin 2013).
+- [‘Actuarial
+  Science’](https://CRAN.R-project.org/view=ActuarialScience),
+- [‘Empirical Finance’](https://CRAN.R-project.org/view=Finance) and
+- [‘Probability
+  Distributions’](https://CRAN.R-project.org/view=Distributions)
 
 ## References
-
-Avanzi, Benjamin, Greg Taylor, and Melantha Wang. 2021. *SPLICE:
-Synthetic Paid Loss and Incurred Cost Experience (SPLICE) Simulator*.
-<https://CRAN.R-project.org/package=SPLICE>.
-
-Avanzi, Benjamin, Greg Taylor, Melantha Wang, and Bernard Wong. 2021.
-“SynthETIC: An Individual Insurance Claim Simulator with Feature
-Control.” *Insurance: Mathematics and Economics* 100 (September):
-296–308. <https://doi.org/10.1016/j.insmatheco.2021.06.004>.
 
 Buchwalder, M., H. Bühlmann, M. Merz, and M. V Wüthrich. 2006. “The Mean
 Square Error of Prediction in the Chain Ladder Reserving Method (Mack
@@ -2451,24 +2436,8 @@ De Silva, Nigel. 2006. *An Introduction to r: Examples for Actuaries*.
 Version 0.1. Actuarial Toolkit Working Party;
 <http://toolkit.pbworks.com/RToolkit>.
 
-Delignette-Muller, Marie Laure, Regis Pouillot, Jean-Baptiste Denis, and
-Christophe Dutang. 2010. *Fitdistrplus: Help to Fit of a Parametric
-Distribution to Non-Censored or Censored Data*.
-
-Dutang, C, V. Goulet, and M. Pigeon. 2008. “Actuar: An R Package for
-Actuarial Science.” *Journal of Statistical Software* 25 (7).
-
 England, Peter, and Richard Verrall. 2002. “Stochastic Claims Reserving
 in General Insurance.” *British Actuarial Journal* 8: 443–544.
-
-Escoto, Benedict. 2011. *Favir: Formatted Actuarial Vignettes in r*.
-0.5-1. [Https://github.com/cran/favir](https://github.com/cran/favir).
-
-Fannin, Brian A. 2013. *MRMR: Multivariate Regression Models for
-Reserving*. <https://CRAN.R-project.org/package=MRMR>.
-
-Fannin, Brian A. 2021. *Raw: R Actuarial Workshops*.
-<https://CRAN.R-project.org/package=raw>.
 
 Gesmann, Markus. 2014. “Claims Reserving and IBNR.” In *Computational
 Actuarial Science with R*. Chapman; Hall/CRC.
@@ -2491,10 +2460,6 @@ Statistical Software* 23 (4): 1–40.
 
 Kaas, R., M. Goovaerts, J. Dhaene, and M. Denuit. 2001. *Modern
 Actuarial Risk Theory*. Kluwer Academic Publishers.
-
-Laws, Christopher W., and Frank A. Schmid. 2011. *lossDev: Robust Loss
-Development Using MCMC*.
-[Https://lossdev.r-forge.r-project.org](https://lossdev.r-forge.r-project.org).
 
 Lyons, Graham, Will Forster, Paul Kedney, Ryan Warren, and Helen
 Wilkinson. 2002. *Claims Reserving Working Party Paper*. Institute of
@@ -2529,21 +2494,11 @@ Michaels, Darren. 2002. *APH: How the Love Carnal and Silicone Implants
 Nearly Destroyed Lloyd’s (Slides)*.
 [Https://www.actuaries.org.uk/system/files/documents/pdf/aph-how-love-canal-and-silicone-breasts.pdf](https://www.actuaries.org.uk/system/files/documents/pdf/aph-how-love-canal-and-silicone-breasts.pdf).
 
-Miranda, María Dolores Martínez, Jens Perch Nielsen, and Richard
-Verrall. 2012. “Double Chain Ladder.” *ASTIN Bulletin* 42 (1): 59–76.
-<https://doi.org/10.2143/AST.42.1.2160712>.
-
 Murphy, Daniel. 1994. “Unbiased Loss Development Factors.” *PCAS* 81:
 154–222.
 
-Murphy, Daniel. 2021. *Mondate: Keep Track of Dates in Terms of Months*.
-[Https://CRAN.R-project.org/package=mondate](https://CRAN.R-project.org/package=mondate).
-
 Orr, James. 2012. *GIROC Reserving Research Workstream*. Institute of
 Actuaries.
-
-Parizas, Yiannis. 2019. “Escaping the Triangle.” *The Actuary Magazine*
-June.
 
 Pröhl, Carsten, and Klaus D. Schmidt. 2005. “Multivariate Chain-Ladder.”
 *Dresdner Schriften Zur Versicherungsmathematik*.
@@ -2562,10 +2517,6 @@ Foundation for Statistical Computing;
 Schmidt, Klaus D. 2017. *A Bibliography on Loss Reserving*.
 Https://tu-dresden.de/mn/math/stochastik/ressourcen/dateien/schmidt/dsvm/reserve.pdf.
 
-Spedicato, Giorgio Alfredo. 2022. *Introduction to Lifecontingencies
-Package*. 1.3.8. StatisticalAdvisor Inc;
-<https://CRAN.R-project.org/package=lifecontingencies/>.
-
 Zehnwirth, Ben, and Glen Barnett. 2000. “Best Estimates for Reserves.”
 *Proceedings of the CAS* LXXXVII (167).
 
@@ -2581,12 +2532,12 @@ the Royal Statistical Society, Series A* 175: 637–56.
 
 [^1]: See the `RODBC` and `DBI` packages
 
-[^2]: Please ensure that your CSV-file is free from formatting,
-    e.g. characters to separate units of thousands, as those columns
-    will be read as characters or factors rather than numerical values.
+[^2]: Please ensure that your CSV file is free from formatting, e.g.,
+    characters to separate units of thousands, as those columns will be
+    read as characters or factors rather than numerical values.
 
-[^3]: This paper is on the CAS Exam 6 syllabus
+[^3]: This paper is on the CAS Exam 6 syllabus.
 
 [^4]: As an exercise, the reader can confirm that the normal
     distribution assumption is rejected at the 5% level with the
-    log-logistic curve
+    log-logistic curve.
