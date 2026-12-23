@@ -34,3 +34,21 @@ test.print.tweedieReserve <- function() {
   )
   checkEquals(res, print(res))
 }
+
+test.summary.tweedieReserve.noRereserving <- function() {
+  set.seed(123)
+  res <- tweedieReserve(MW2008, nsim = 100, rereserving = FALSE,
+                        progressBar = FALSE)
+  rep <- summary(res)
+  checkTrue(is.list(rep))
+  checkEquals(names(rep), c("Prediction", "Diagnostic"))
+  checkTrue(is.data.frame(rep$Prediction))
+  checkEquals(colnames(rep$Prediction), "IBNR")
+  checkEquals(rownames(rep$Prediction),
+              c("mean", "sd", "50%", "75%", "90%", "95%", "99.5%"))
+  checkEquals(rep$Diagnostic[["mean(IBNR)"]], rep$Prediction["mean", "IBNR"])
+  checkEquals(rep$Diagnostic[["GLMReserve"]], res$GLMReserve)
+
+  rep_q <- summary(res, q = c(0.25, 0.75))
+  checkEquals(rownames(rep_q$Prediction), c("mean", "sd", "25%", "75%"))
+}

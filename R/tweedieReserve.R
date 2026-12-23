@@ -599,7 +599,7 @@ summary.tweedieReserve <- function(object,
     names(out$Prediction)[2]="CDR(1)"
   }else{
     out<- list(    
-      Reserves=data.frame(
+      Prediction=data.frame(
         IBNR=c(mean(res$distr.res_ult),
                         sd(res$distr.res_ult),
                         #sd(res$distr.res_ult)/mean(res$distr.res_ult),
