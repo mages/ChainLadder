@@ -561,7 +561,7 @@ plot.MackChainLadder <- function(
                      textGrob(label = "Mack's S.E."), 
                      row = 1, col = 4)
     
-    long <- expand.grid(origin=as.numeric(dimnames(.FullTriangle)$origin),
+    long <- expand.grid(origin=dimnames(.FullTriangle)$origin,
                         dev=as.numeric(dimnames(.FullTriangle)$dev))
     long$value <- as.vector(.FullTriangle)
     long$valuePlusMack.S.E <-  long$value + as.vector(x$Mack.S.E)
@@ -587,8 +587,8 @@ residuals.MackChainLadder <- function(object,...){
   
   ## Identify if we have standardized residuals for all items, 
   ## e.g. this is not the case if some weights have been set to zero
-  x=lapply(lapply(object$Model, resid), function(x) as.numeric(names(x)))
-  y=lapply(lapply(object$Model, rstandard), function(x) as.numeric(names(x)))
+  x=lapply(lapply(object$Model, resid), names)
+  y=lapply(lapply(object$Model, rstandard), names)
   names(y)=1:length(y)
   names(x)=1:length(x)		
   rst <- unlist(lapply(names(x), function(z) x[[z]] %in% y[[z]]))
@@ -596,7 +596,11 @@ residuals.MackChainLadder <- function(object,...){
   
   standard.residuals[rst] <- unlist(lapply(object[["Models"]], rstandard,...))
   fitted.value <- unlist(lapply(object[["Models"]], fitted))
-  origin.period <- as.numeric(unlist(lapply(lapply(object[["Models"]],residuals),names)))
+  origin <- unlist(lapply(lapply(object[["Models"]],residuals),names))
+  origin.period <- suppressWarnings(as.numeric(origin))
+  ## text labels, e.g. "2001Q1", are replaced by the position of the origin
+  if(anyNA(origin.period))
+    origin.period <- match(origin, rownames(object[["Triangle"]]))
   dev.period <-rep(1:(n-1), sapply(lapply(object[["Models"]],residuals),length))
   cal.period <- origin.period + dev.period - 1
   
