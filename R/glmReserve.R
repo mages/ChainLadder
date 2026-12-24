@@ -243,7 +243,7 @@ residuals.glmReserve <- function(object, ...){
   r <- residuals(m, type = "pearson")
   if (class(m)[1] == "glm") {
     phi <- sum((m$weights * m$residuals^2)[m$weights > 0])/m$df.residual
-  } else if (class(m)[1] == "glm"){
+  } else if (class(m)[1] == "negbin"){
     phi <- 1
   } else {
     phi <- m$phi
