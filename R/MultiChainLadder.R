@@ -1257,7 +1257,8 @@ setMethod("fitted",
             if (model %in% "GMCL") {
               B <- .B.aug(object)
               for (i in 1:(n-1)){
-                x <- Triangles[1:(m-i),i]
+                # [,1] drops the same origin periods as the model fit
+                x <- Triangles[1:(m-i),i][,1]
                 x.a <- t(cbind(1,cbind2(x))) 
                 y<- (B[[i]] %*% x.a)[-1,,drop=FALSE]
                 fitted[[i]] <- t(y)
@@ -1266,7 +1267,8 @@ setMethod("fitted",
             if (model %in% "MCL") {
               B <- coef(object)
               for (i in 1:(n-1)){
-                x <- sapply(Triangles, "[", 1:(m-i),i)  
+                # [,1] drops the same origin periods as the model fit
+                x <- cbind2(Triangles[1:(m-i),i][,1])
                 fitted[[i]] <- x%*%diag(B[[i]],nrow=p)
               }
             }
@@ -1385,7 +1387,8 @@ setMethod("plot",
                        ylab="Standardised residuals", 
                        xlab="Fitted",
                        cex=0.75,...)
-                  if (lowess) lines(lowess(fitted[,i], r[,i]), col="red")
+                  ok <- is.finite(fitted[,i]) & is.finite(r[,i])
+                  if (lowess) lines(lowess(fitted[ok,i], r[ok,i]), col="red")
                   abline(h=0, col="grey")
                 }
               }			
