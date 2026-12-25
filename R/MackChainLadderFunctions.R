@@ -90,14 +90,17 @@ MackChainLadder <- function(
   }
   
   ## 3) Calculate process and parameter risks of the predicted loss amounts
-  StdErr <- c(StdErr, MackRecursive.S.E(FullTriangle, StdErr$f, StdErr$f.se, StdErr$F.se, mse.method = mse.method))
+  ## Latest observed development period of each origin period. Several origin
+  ## periods may be at the same age, so it can't be derived from the row number.
+  latest <- apply(Triangle, 1, function(x) max(0, which(!is.na(x))))
+  StdErr <- c(StdErr, MackRecursive.S.E(FullTriangle, StdErr$f, StdErr$f.se, StdErr$F.se, latest, mse.method = mse.method))
   
   ## 4) Total-across-origin-periods by development period
   ## EXPECTED VALUES
   ##   Not complicated. Not required at this time.
   ## STANDARD ERRORS
   ## Calculate process and parameter risk for the sum of the predicted loss amounts
-  Total.SE <- TotalMack.S.E(FullTriangle, StdErr$f, StdErr$f.se, StdErr$F.se, StdErr$FullTriangle.procrisk, mse.method = mse.method)
+  Total.SE <- TotalMack.S.E(FullTriangle, StdErr$f, StdErr$f.se, StdErr$F.se, StdErr$FullTriangle.procrisk, latest, mse.method = mse.method)
   
   ## Collect the output
   output <- list()
@@ -197,7 +200,8 @@ Mack.S.E <- function(MackModel, FullTriangle, est.sigma="log-linear", weights, a
   if(est.sigma[1] %in% "Mack"){
     for(i in which(isna)){   # usually i = n - 1
       ratio <- (sigma[i - 1]^4/sigma[i - 2]^2) # Bug fix: sigma[i - 2]^2 could be zero
-      if(is.nan(ratio) | is.infinite(ratio)){ 
+      # ratio is empty if i = 2, i.e. there is no sigma[i - 2]
+      if(length(ratio) == 0 || is.nan(ratio) || is.infinite(ratio)){
         sigma[i] <- sqrt(abs(min(sigma[i - 2]^2, sigma[i - 1]^2)))  
       }else{
         sigma[i] <- sqrt(abs(min(ratio, min(sigma[i - 2]^2, sigma[i - 1]^2))))  
@@ -226,7 +230,7 @@ Mack.S.E <- function(MackModel, FullTriangle, est.sigma="log-linear", weights, a
   )
 }
 ################################################################
-MackRecursive.S.E <- function(FullTriangle, f, f.se, F.se, mse.method = "Mack"){
+MackRecursive.S.E <- function(FullTriangle, f, f.se, F.se, latest, mse.method = "Mack"){
   n <- ncol(FullTriangle)
   m <- nrow(FullTriangle)
   
@@ -236,7 +240,7 @@ MackRecursive.S.E <- function(FullTriangle, f, f.se, F.se, mse.method = "Mack"){
   ## Recursive Formula
   colindex <- 1:(n-1)
   for (k in colindex) {
-    for (i in (m-k+1):m) {
+    for (i in which(latest <= k)) {
       FullTriangle.procrisk[i,k+1] <- sqrt(
         FullTriangle[i,k]^2*(F.se[i,k]^2)
         + FullTriangle.procrisk[i,k]^2*f[k]^2
@@ -257,7 +261,7 @@ MackRecursive.S.E <- function(FullTriangle, f, f.se, F.se, mse.method = "Mack"){
 ################################################################################
 ## Total reserve SE
 
-TotalMack.S.E <- function(FullTriangle, f, f.se, F.se, FullTriangle.procrisk, mse.method = "Mack") {
+TotalMack.S.E <- function(FullTriangle, f, f.se, F.se, FullTriangle.procrisk, latest, mse.method = "Mack") {
   # 2013-02-25
   # Parameter Risk and Process Risk components of Total Risk broken out
   
@@ -278,9 +282,7 @@ TotalMack.S.E <- function(FullTriangle, f, f.se, F.se, FullTriangle.procrisk, ms
   
   # For parameter risk recursion, the sum of future loss expected values
   #   plus the diagonal value, by development age, comes in handy.
-  # Currently, code relies on the fact that nrows(triangle) >= ncols
-  #   Actually, function 'checkTriangle' makes sure Triangle is square
-  M <- sapply(1:ncol(FullTriangle), function(k) sum(FullTriangle[(m + 1 - k):m, k], na.rm = TRUE))
+  M <- sapply(1:ncol(FullTriangle), function(k) sum(FullTriangle[latest <= k, k], na.rm = TRUE))
   
   for(k in c(1:(n-1))){
     #        total.seR[k+1] <- sqrt(total.seR[k]^2 * f[k]^2 +

@@ -1,5 +1,6 @@
 # ChainLadder 0.2.22
  
+- Fixed MackChainLadder() standard errors when several origin periods are at the same age, and an error with `est.sigma = "Mack"` for triangles with three development periods (#52)
 - Fixed typo in one of the warning messages in MultiChainLadder
 - Fixed summary.tweedieReserve() error when rereserving = FALSE. Thanks to Mark Colley 
 

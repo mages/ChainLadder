@@ -185,3 +185,15 @@ test.print.MackChainLadder <- function() {
   res <- MackChainLadder(RAA)
   checkEquals(res, print(res))
 }
+
+test.MackSameAgeOrigins <- function() {
+    ## Issue #52: origin periods at the same age must get the same S.E.
+    G <- GenIns[8:10, 1:3]
+    G <- rbind(G, `11` = G["10", ])
+    M <- MackChainLadder(G, est.sigma = "Mack")
+    ## Reference values from Mack's (1993) closed-form formulas
+    checkEquals(M$Mack.S.E[, 3], c(0, 234192.7, 305432.5, 305432.5),
+                tolerance = 1e-6, checkNames = FALSE)
+    checkEquals(M$Total.Mack.S.E, 647834.9, tolerance = 1e-6,
+                checkNames = FALSE)
+}
