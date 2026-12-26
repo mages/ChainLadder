@@ -24,3 +24,13 @@ test.as.triangle <- function(){
     testTriangle
   )
   }
+
+test.as.triangle.decimal.periods <- function(){
+  long <- expand.grid(origin = c(2001, 2001.25, 2001.5, 2002),
+                      dev = c(0.25, 0.5, 0.75, 1))
+  long$value <- seq_len(nrow(long))
+  tri <- as.triangle(long)
+  checkEquals(dimnames(tri)$origin, c("2001", "2001.25", "2001.5", "2002"))
+  checkEquals(dimnames(tri)$dev, c("0.25", "0.5", "0.75", "1"))
+  checkEquals(unname(tri["2001.25", ]), c(2, 6, 10, 14))
+}

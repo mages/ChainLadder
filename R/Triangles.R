@@ -104,8 +104,13 @@ as.triangle.data.frame <- function(Triangle, origin="origin",
   dimnames(matrixTriangle)[[1]] <- origin_names
   dimnames(matrixTriangle)[[2]] <- dev_names
   
-  matrixTriangle <- matrixTriangle[order(nchar(origin_names), origin_names),
-                                   order(nchar(dev_names), dev_names)]
+  # numbers sort by value, other labels by length and then alphabetically
+  label_order <- function(x) {
+    num <- suppressWarnings(as.numeric(x))
+    if (anyNA(num)) order(nchar(x), x) else order(num)
+  }
+  matrixTriangle <- matrixTriangle[label_order(origin_names),
+                                   label_order(dev_names)]
   
   class(matrixTriangle) <- c("triangle", "matrix")
   return(matrixTriangle)
