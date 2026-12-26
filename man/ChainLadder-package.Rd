@@ -17,8 +17,11 @@
   More information is available on the project web site
   \url{https://github.com/mages/ChainLadder} 
     
-  For more financial packages see also CRAN Task View 'Emperical Finance'
-  at \url{https://CRAN.R-project.org/view=Finance}.
+  For more actuarial and financial packages see also CRAN Task Views 
+  'Actuarial Science' (\url{https://CRAN.R-project.org/view=ActuarialScience}),
+  'Emperical Finance' (\url{https://CRAN.R-project.org/view=Finance}), 
+  'Probability Distributions' (\url{https://CRAN.R-project.org/view=Distributions}).
+
 }
 \author{
   Maintainer: Markus Gesmann <markus.gesmann@gmail.com>

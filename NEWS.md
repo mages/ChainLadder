@@ -4,6 +4,7 @@
 - Fixed typo in one of the warning messages in MultiChainLadder
 - Fixed plot() and summary() of MultiChainLadder() when a triangle has an NA in its upper left corner (#62)
 - Fixed summary.tweedieReserve() error when rereserving = FALSE. Thanks to Mark Colley 
+- Fixed typos in package vignette
 
 # ChainLadder 0.2.21
  
