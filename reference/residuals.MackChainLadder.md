@@ -25,7 +25,9 @@ residuals(object, ...)
 ## Value
 
 The function returns a `data.frame` of residuals and standardised
-residuals by origin-, calendar- and development period.
+residuals by origin-, calendar- and development period. If an origin
+label is not numeric, the origin periods are numbered by their position
+in the triangle.
 
 ## Author
 
