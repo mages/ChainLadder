@@ -12,6 +12,7 @@
   ([\#62](https://github.com/mages/ChainLadder/issues/62))
 - Fixed summary.tweedieReserve() error when rereserving = FALSE. Thanks
   to Mark Colley
+- Fixed typos in package vignette
 
 ## ChainLadder 0.2.21
 

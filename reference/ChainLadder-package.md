@@ -10,8 +10,11 @@ talks at CAS meetings in 2008 and 2010.
 More information is available on the project web site
 <https://github.com/mages/ChainLadder>
 
-For more financial packages see also CRAN Task View 'Emperical Finance'
-at <https://CRAN.R-project.org/view=Finance>.
+For more actuarial and financial packages see also CRAN Task Views
+'Actuarial Science'
+(<https://CRAN.R-project.org/view=ActuarialScience>), 'Emperical
+Finance' (<https://CRAN.R-project.org/view=Finance>), 'Probability
+Distributions' (<https://CRAN.R-project.org/view=Distributions>).
 
 ## Author
 
