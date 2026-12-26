@@ -1,5 +1,6 @@
 # ChainLadder 0.2.22
  
+- Fixed MackChainLadder() standard errors when several origin periods are at the same age, and an error with `est.sigma = "Mack"` for triangles with three development periods (#52)
 - Fixed typo in one of the warning messages in MultiChainLadder
 - Fixed plot() and summary() of MultiChainLadder() when a triangle has an NA in its upper left corner (#62)
 - Fixed summary.tweedieReserve() error when rereserving = FALSE. Thanks to Mark Colley 
