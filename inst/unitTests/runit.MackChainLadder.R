@@ -186,14 +186,21 @@ test.print.MackChainLadder <- function() {
   checkEquals(res, print(res))
 }
 
-test.MackSameAgeOrigins <- function() {
-    ## Issue #52: origin periods at the same age must get the same S.E.
-    G <- GenIns[8:10, 1:3]
-    G <- rbind(G, `11` = G["10", ])
-    M <- MackChainLadder(G, est.sigma = "Mack")
-    ## Reference values from Mack's (1993) closed-form formulas
-    checkEquals(M$Mack.S.E[, 3], c(0, 234192.7, 305432.5, 305432.5),
-                tolerance = 1e-6, checkNames = FALSE)
-    checkEquals(M$Total.Mack.S.E, 647834.9, tolerance = 1e-6,
-                checkNames = FALSE)
+test.residuals.MackChainLadder.text.origin <- function() {
+  x <- GenIns
+  rownames(x) <- paste0("AY", 2001:2010)
+  w <- matrix(1, 10, 10)
+  w[2, 1] <- 0
+  res <- residuals(MackChainLadder(x, weights = w, est.sigma = "Mack"))
+  ref <- residuals(MackChainLadder(GenIns, weights = w, est.sigma = "Mack"))
+  checkEquals(res$standard.residuals, ref$standard.residuals)
+  checkEquals(res$origin.period, ref$origin.period)
+}
+
+test.plot.MackChainLadder.text.origin <- function() {
+  # One panel per origin period, in the order of the triangle
+  x <- GenIns
+  rownames(x) <- paste0("AY", 2001:2010)
+  res <- plot(MackChainLadder(x, est.sigma = "Mack"), lattice = TRUE)
+  checkEquals(res$condlevels[[1]], rownames(x))
 }

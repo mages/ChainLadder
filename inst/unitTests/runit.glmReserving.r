@@ -14,3 +14,9 @@ test.print.glmReserve <- function() {
   res <- glmReserve(GenIns / 1000)
   checkEquals(res, print(res))
 }
+
+test.residuals.glmReserve.nb <- function() {
+  res <- glmReserve(GenIns, nb = TRUE)
+  # the dispersion of a negative binomial GLM is 1
+  checkEquals(residuals(res), residuals(res$model, type = "pearson"))
+}
