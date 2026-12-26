@@ -2,6 +2,10 @@
 
 ## ChainLadder 0.2.22
 
+- Fixed MackChainLadder() standard errors when several origin periods
+  are at the same age, and an error with `est.sigma = "Mack"` for
+  triangles with three development periods
+  ([\#52](https://github.com/mages/ChainLadder/issues/52))
 - Fixed typo in one of the warning messages in MultiChainLadder
 - Fixed plot() and summary() of MultiChainLadder() when a triangle has
   an NA in its upper left corner
