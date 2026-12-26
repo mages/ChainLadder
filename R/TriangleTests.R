@@ -15,42 +15,49 @@ cyEffTest <- function(Triangle, ci = 0.95) {
     
     Triangle <- checkTriangle(Triangle)
     
-    n <- dim(Triangle)[1]
+    if (ncol(Triangle) < 3) {
+        stop("Triangle must have at least 3 development periods.")
+    }
     
-    # Calculate ata
+    # Calculate ata preserving row alignment for calendar-year diagonals
     
-    atatriangle <- ata(Triangle)[1:n - 1, ]
+    atatriangle <- ata(Triangle, NArow.rm = FALSE)
     
     # Check smaller or larger ata
     
     S_L_Triangle <- apply(atatriangle, 2, function(x) {
-        ifelse(x < median(x, na.rm = TRUE), "S", ifelse(x > median(x, na.rm = T), "L", "*"))
+        ifelse(x < median(x, na.rm = TRUE), "S", ifelse(x > median(x, na.rm = TRUE), "L", "*"))
     })
     
-    # collect the diagonals
+    # Collect the calendar-year anti-diagonals with at least two observations
     
-    S_L_Diags <- lapply(2:(n - 1), function(i) {
-        diag(S_L_Triangle[1:i, i:1])
-    })
+    diags <- split(S_L_Triangle, row(S_L_Triangle) + col(S_L_Triangle))
+    keep <- vapply(diags, function(x) sum(!is.na(x)) >= 2L, logical(1))
+    S_L_Diags <- diags[keep]
+    
+    if (length(S_L_Diags) == 0L) {
+        stop("Not enough observations to compute calendar year effect.")
+    }
     
     # create final dataframe
     
+    k_len <- length(S_L_Diags)
     df <-
       data.frame(
-        j = (2:(n - 1)),
-        S_j = rep(NA, n - 2),
-        L_j = rep(NA, n - 2),
-        Z_j = rep(NA, n - 2),
-        n = rep(NA, n - 2),
-        m = rep(NA, n - 2),
-        E_Zj = rep(NA,
-                   n - 2),
-        Var_Zj = rep(NA, n - 2)
+        j = as.integer(names(S_L_Diags)) - 1L,
+        S_j = rep(NA_real_, k_len),
+        L_j = rep(NA_real_, k_len),
+        Z_j = rep(NA_real_, k_len),
+        n = rep(NA_real_, k_len),
+        m = rep(NA_real_, k_len),
+        E_Zj = rep(NA_real_,
+                   k_len),
+        Var_Zj = rep(NA_real_, k_len)
       )
     
-    for (i in 1:(n - 2)) {
-        df$S_j[i] <- sum(S_L_Diags[[i]] == "S")
-        df$L_j[i] <- sum(S_L_Diags[[i]] == "L")
+    for (i in seq_len(k_len)) {
+        df$S_j[i] <- sum(S_L_Diags[[i]] == "S", na.rm = TRUE)
+        df$L_j[i] <- sum(S_L_Diags[[i]] == "L", na.rm = TRUE)
         df$Z_j[i] <- min(df$S_j[i], df$L_j[i])
         df$n[i] <- df$S_j[i] + df$L_j[i]
         df$m[i] <- floor((df$n[i] - 1)/2)
@@ -125,9 +132,24 @@ dfCorTest <- function(Triangle, ci = .5) {
     
     Triangle <- checkTriangle(Triangle)
     
-    n <- dim(Triangle)[1]
+    n <- dim(Triangle)[2]
     
-    atatriangle <- ata(Triangle)[1:n - 1, ]
+    if (n < 3) {
+        stop("Triangle must have at least 3 development periods.")
+    }
+    
+    atatriangle <- ata(Triangle, NArow.rm = FALSE)
+    
+    # Count paired observations per adjacent development-factor column pair
+    
+    n_pairs <- vapply(seq_len(n - 2), function(i) {
+        sum(!is.na(atatriangle[, i]) & !is.na(atatriangle[, i + 1]))
+    }, integer(1))
+    valid <- which(n_pairs >= 2L)
+    
+    if (length(valid) == 0L) {
+        stop("Not enough paired observations to compute development factor correlation.")
+    }
     
     # calculate rank correlation
     
@@ -135,11 +157,20 @@ dfCorTest <- function(Triangle, ci = .5) {
         cor(Triangle[, i], Triangle[, i + 1], method = "spearman", use = "pairwise.complete.obs")
     }
     
-    T_k <- sapply(1:(n - 3), cor_fun, atatriangle)
+    T_k <- vapply(valid, cor_fun, numeric(1), Triangle = atatriangle)
+    w <- n_pairs[valid] - 1L
+    keep <- !is.na(T_k)
     
-    T_final <- weighted.mean(T_k, (n - 3):1)
+    if (!any(keep)) {
+        stop("Unable to compute development factor correlation.")
+    }
     
-    Var_T <- 1/((n - 2) * (n - 3)/2)
+    T_k <- T_k[keep]
+    w <- w[keep]
+    
+    T_final <- weighted.mean(T_k, w)
+    
+    Var_T <- 1 / sum(w)
     
     Range <- c(-qnorm(ci + (1 - ci)/2, 0, 1) * sqrt(Var_T), qnorm(ci + (1 - ci)/2, 0, 1) * sqrt(Var_T))
     
