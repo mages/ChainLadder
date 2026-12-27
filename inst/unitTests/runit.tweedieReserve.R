@@ -52,3 +52,14 @@ test.summary.tweedieReserve.noRereserving <- function() {
   rep_q <- summary(res, q = c(0.25, 0.75))
   checkEquals(rownames(rep_q$Prediction), c("mean", "sd", "25%", "75%"))
 }
+
+test.tweedieReserve.nullVarPower <- function() {
+  err <- tryCatch(
+    tweedieReserve(MW2008, var.power = NULL, bootstrap = 0,
+                   progressBar = FALSE),
+    error = function(e) conditionMessage(e)
+  )
+  checkTrue(is.character(err) &&
+              grepl("var\\.power", err) &&
+              grepl("not supported", err, ignore.case = TRUE))
+}
