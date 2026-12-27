@@ -339,8 +339,7 @@ Fixed tail extrapolation in Vignette.
 	       documentation and Mack's original paper.
 	       
 
-# ChainLadder 0.2.2 [2015-08-31]
-  
+# ChainLadder 0.2.2
 
 - Added back functionality to estimate the index parameter for the compound 
     Poisson model in 'glmReserve' (now depends on package cplm). 
