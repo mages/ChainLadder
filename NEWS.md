@@ -1,10 +1,17 @@
-# ChainLadder 0.2.22
- 
-- Fixed MackChainLadder() standard errors when several origin periods are at the same age, and an error with `est.sigma = "Mack"` for triangles with three development periods (#52)
+# ChainLadder 0.3.0
+
 - Fixed typo in one of the warning messages in MultiChainLadder
-- Fixed plot() and summary() of MultiChainLadder() when a triangle has an NA in its upper left corner (#62)
-- Fixed summary.tweedieReserve() error when rereserving = FALSE. Thanks to Mark Colley 
-- Fixed typos in package vignette
+- Fixed typos in package vignette and documentation files using Google Gemini
+- The following issues were fixed thanks to Mark Colley / Claude
+  - Fixed #77 Support m x n triangles in cyEffTest and dfCorTest
+  - Fixed #100 summary.tweedieReserve() error when rereserving = FALSE.  
+  - Fixed #101 plot() and summary() of MultiChainLadder() when a triangle has an NA in its upper left corner (#62)
+  - Fixed #102 residuals() and plot() of MackChainLadder for text origin labels
+  - Fixed #104 MackChainLadder() standard errors when several origin periods are at the same age, and an error with `est.sigma = "Mack"` for triangles with three development periods (#52)
+  - Fixed #105 plot and summary of MultiChainLadder with NA in the upper left
+  - Fixed #107 Document and reject unsupported var.power = NULL in tweedieReserve
+  - Fixed #108 residuals.glmReserve() for negative binomial models
+
 
 # ChainLadder 0.2.21
  
