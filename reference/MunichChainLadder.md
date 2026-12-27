@@ -63,8 +63,8 @@ MunichChainLadder(Paid, Incurred,
   to 1. Otherwise specify weights as a matrix of the same dimension as
   Triangle with all weight entries in \[0; 1\]. Hence, any entry set to
   0 or NA eliminates that age-to-age factor from inclusion in the model.
-  See also 'Details' in MackChainladder function. The weight matrix is
-  the same for Paid and Incurred.
+  See also 'Details' in the `MackChainLadder` function. The weight
+  matrix is the same for Paid and Incurred.
 
 ## Value
 
@@ -155,8 +155,7 @@ Markus Gesmann <markus.gesmann@gmail.com>
 
 See also
 [`summary.MunichChainLadder`](http://mages.github.io/ChainLadder/reference/summary.MunichChainLadder.md),
-[`plot.MunichChainLadder`](http://mages.github.io/ChainLadder/reference/plot.MunichChainLadder.md)
-,
+[`plot.MunichChainLadder`](http://mages.github.io/ChainLadder/reference/plot.MunichChainLadder.md),
 [`MackChainLadder`](http://mages.github.io/ChainLadder/reference/MackChainLadder.md)
 
 ## Examples

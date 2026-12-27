@@ -1,12 +1,12 @@
 # Tweedie Stochastic Reserving Model
 
-This function implements loss reserving models within the generalized
+This function implements loss reserving models within the generalised
 linear model framework in order to generate the full predictive
-distribution for loss reserves. Besides, it generates also the one year
-risk view useful to derive the reserve risk capital in a Solvency II
-framework. Finally, it allows the user to validate the model error while
-changing different model parameters, as the regression structure and
-diagnostics on the Tweedie p parameter.
+distribution for loss reserves. In addition, it also generates the
+one-year risk view useful to derive the reserve risk capital in a
+Solvency II framework. Finally, it allows the user to validate the model
+error while changing different model parameters, such as the regression
+structure and diagnostics on the Tweedie p parameter.
 
 ## Usage
 
@@ -29,10 +29,10 @@ tweedieReserve(triangle, var.power = 1,
 
 - var.power:
 
-  The index (p) of the power variance function \\V(\mu)=\mu^p\\. Default
-  to `p = 1`, which is the over-dispersed Poisson model. `NULL` is not
-  supported; use `p.optim = TRUE` to inspect candidate values of `p`, or
-  use
+  The index (p) of the power variance function \\V(\mu)=\mu^p\\.
+  Defaults to `p = 1`, which is the over-dispersed Poisson model. `NULL`
+  is not supported; use `p.optim = TRUE` to inspect candidate values of
+  `p`, or use
   [`glmReserve`](http://mages.github.io/ChainLadder/reference/glmReserve.md)
   to estimate `p` in `(1, 2)` with the `cplm` package. See
   [`tweedie`](https://rdrr.io/pkg/statmod/man/tweedie.html).
@@ -45,22 +45,22 @@ tweedieReserve(triangle, var.power = 1,
 
 - design.type:
 
-  It's a 3 dimension array that specifies the design matrix underlying
-  the GLM. The dimensions represent respectively: origin period,
-  development and calendar period. Accepted values are: `0` (not
-  modelled), `1` (modelled as factor) and `2` (modelled as variable).
-  Default to `c(1,1,0)`, which is the common specification in actuarial
-  literature (origin and development period as factors, calendar period
-  not modelled). If a parameter for the calendar period is specified, a
+  A 3-element vector that specifies the design matrix underlying the
+  GLM. The dimensions represent respectively: origin period, development
+  and calendar period. Accepted values are: `0` (not modelled), `1`
+  (modelled as factor) and `2` (modelled as variable). Defaults to
+  `c(1,1,0)`, which is the common specification in actuarial literature
+  (origin and development period as factors, calendar period not
+  modelled). If a parameter for the calendar period is specified, a
   linear regression on the log CY parameter is fitted to estimate future
-  values, thus is recommended to validate them running a plot of the
-  gamma values (see output `gamma_y`) .
+  values, thus it is recommended to validate them by running a plot of
+  the gamma values (see output `gamma_y`).
 
 - rereserving:
 
-  Boolean, if `TRUE` the one year risk view loss reserve distribution is
-  derived. Default to `FALSE`. Note, the runtime can materially increase
-  if set to `TRUE`.
+  Boolean, if `TRUE` the one-year risk view loss reserve distribution is
+  derived. Defaults to `FALSE`. Note, the runtime can materially
+  increase if set to `TRUE`.
 
 - cum:
 
@@ -74,45 +74,45 @@ tweedieReserve(triangle, var.power = 1,
   Boolean, if `TRUE` the `exposure` defined in the
   [`triangle`](http://mages.github.io/ChainLadder/reference/Triangles.md)
   object is specified as `offset` in the GLM model specification.
-  Default to `FALSE`.
+  Defaults to `FALSE`.
 
 - bootstrap:
 
   Integer, it specifies the type of bootstrap for parameter error.
   Accepted values are: `0` (disabled), `1` (parametric), `2`
-  (semi-parametric). Default to `1`.
+  (semi-parametric). Defaults to `1`.
 
 - boot.adj:
 
-  Integer, it specified the methodology when using semi-parametric
+  Integer, it specifies the methodology when using semi-parametric
   bootstrapping. Accepted values are: `0` (cycles until all the values
-  of the pseudo-triangle are \>= 0), `1` (overwrite negative values to
-  0.01). Default to `0`. Note, runtime can materially increase when set
-  to `0`, as it could struggle to find pseudo-triangles \>= 0)
+  of the pseudo-triangle are \>= 0), `1` (overwrites negative values
+  with 0.01). Defaults to `0`. Note, runtime can materially increase
+  when set to `0`, as it could struggle to find pseudo-triangles \>= 0.
 
 - nsim:
 
   Integer, number of simulations to derive the loss reserve
-  distribution. Default to `1000`. Note, high num of simulations could
-  materially increase runtime, in particular if a re-reserving algorithm
-  is used as well.
+  distribution. Defaults to `1000`. Note, a high number of simulations
+  could materially increase runtime, in particular if a re-reserving
+  algorithm is used as well.
 
 - proc.err:
 
   Boolean, if `TRUE` a process error (coherent with the specified model)
-  is added to the forecasted distribution. Default to `TRUE`.
+  is added to the forecasted distribution. Defaults to `TRUE`.
 
 - p.optim:
 
-  Boolean, if `TRUE` the model estimates the MLE for the Tweedie's `p`
-  parameter. Default to `FALSE`. Recommended to use to validate the
+  Boolean, if `TRUE` the model estimates the MLE for Tweedie's `p`
+  parameter. Defaults to `FALSE`. Recommended to use to validate
   Tweedie's `p` parameter.
 
 - p.check:
 
   If `p.optim=TRUE`, a vector of `p` values for consideration. The
   values must all be larger than one (if the response variable has exact
-  zeros, the values must all be between one and two). Default to
+  zeros, the values must all be between one and two). Defaults to
   `c(0,seq(1.1,2.1,by=0.1),3)`. As fitting the Tweedie p-value isn't a
   straightforward process, please refer to
   [`tweedie.profile`](https://rdrr.io/pkg/tweedie/man/tweedie_profile.html),
@@ -157,21 +157,21 @@ components:
   The following items are available if `bootstrap>0`
 
   - `Expected.Reserve`: The expected reserve, defined as the average of
-    the reserve simulations. Should be roughly as `Det.Reserve`.
+    the reserve simulations. Should be roughly equal to `Det.Reserve`.
 
   - `Prediction.Error`: The prediction error of the reserve, defined as
     sqrt of the simulations. Please note that if `proc.err=FALSE`, this
     field contains only the parameter error given by the bootstrap.
 
   - `CoV`: Coefficient of Variation, defined as
-    `Prediction. Error/Expected.Reserve`.
+    `Prediction.Error/Expected.Reserve`.
 
   - `Expected Ultimate`: The expected ultimate, defined as
     `Expected.Reserve+Latest`.
 
-  The following items are availbale if `bootstrap>0 & reserving=TRUE`
+  The following items are available if `bootstrap>0 & reserving=TRUE`
 
-  - `Expected.Reserve_1yr`: The reserve derived as sum of next year
+  - `Expected.Reserve_1yr`: The reserve derived as sum of next year's
     payment and the expected value of the re-reserve at the end of the
     year. It should be similar to both `Expected.Reserve` and
     `Det.Reserve`. If it isn't, it's recommended to change regression
@@ -213,7 +213,7 @@ components:
 - gamma_y:
 
   When the calendar year is used, it displays the observed and fitted
-  calendar year (usually called "gamma"") factors.
+  calendar year (usually called "gamma") factors.
 
 - res.diag:
 
@@ -221,13 +221,13 @@ components:
 
   - `unscaled`: The GLM Pearson residuals.
 
-  - `unscaled.biasadj`: The GLM Person residuals adjusted by the bias,
+  - `unscaled.biasadj`: The GLM Pearson residuals adjusted by the bias,
     i.e. `unscaled.biasadj=unscaled*bias`.
 
-  - `scaled`: The GLM Person scaled residuals, i.e.
+  - `scaled`: The GLM Pearson scaled residuals, i.e.
     `scaled=unscaled/sqrt(phi)`.
 
-  - `scaled, biasadj`: The GLM Person scaled residuals adjusted by the
+  - `scaled, biasadj`: The GLM Pearson scaled residuals adjusted by the
     bias, i.e. `scaled.biasadj=scaled*bias`.
 
   - `dev`: Development year.
@@ -236,7 +236,7 @@ components:
 
   - `cy`: Calendar year.
 
-\[If `boostrap>1`\]
+\[If `bootstrap>1`\]
 
 - distr.res_ult:
 
@@ -280,7 +280,7 @@ up my coding.
 ## Warning
 
 Note that the runtime can materially increase for certain parameter
-setting. See above for more details.
+settings. See above for more details.
 
 ## See also
 
@@ -297,7 +297,7 @@ res1 <- tweedieReserve(MW2008, var.power=1, link.power=0,
                            design.type=c(1,1,0), rereserving=TRUE,
                            progressBar=TRUE)
 
-## To get directly ultimate view and respective one year view 
+## To get directly ultimate view and respective one-year view 
 ## at selected percentiles
 summary(res1) 
 

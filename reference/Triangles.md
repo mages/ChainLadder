@@ -1,13 +1,13 @@
 # Generic functions for triangles
 
-Functions to ease the work with triangle shaped matrix data. A
+Functions to ease the work with triangle-shaped matrix data. A
 'triangle' is a matrix with some generic functions.
 
 `triangle` creates a triangle from the given set of vectors of observed
 data.
 
 `as.triangle` attempts to turn its argument into a triangle. Triangles
-are usually stored in a “long” format in data bases. The function can
+are usually stored in a “long” format in databases. The function can
 transform a `data.frame` into a triangle shape.
 
 `as.data.frame` turns a triangle into a data frame.
@@ -107,14 +107,14 @@ plot(x, type = "b", xlab = "dev. period", ylab = NULL, lattice=FALSE, ...)
 
 Function `triangle` builds a triangle matrix from the vectors of *known*
 data provided in `...`. Normally, each of these vectors should be one
-shorter than the preceeding one. The length of the first vector dictates
+shorter than the preceding one. The length of the first vector dictates
 the number of development periods or origin periods (respectively when
 `bycol` is `FALSE` or `TRUE`). As a special case, the function will
 build an \\n \times n\\ triangle from a single vector of \\n(n + 1)/2\\
 data points.
 
 The names of the arguments in `...` for function `triangle` (when there
-are more than one) are retained for row/column names. Similarly, the
+is more than one) are retained for row/column names. Similarly, the
 names of the elements of the *first* argument are used as column/row
 names.
 
@@ -167,7 +167,7 @@ plot(GenIns, lattice=TRUE)
 
 
 ## Convert long format into triangle
-## Triangles are usually stored as 'long' tables in data bases
+## Triangles are usually stored as 'long' tables in databases
 head(GenInsLong)
 #>   accyear devyear incurred claims
 #> 1       1       1          357848

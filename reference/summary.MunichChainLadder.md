@@ -36,10 +36,10 @@ formatted version of the summary.
   data frame with *Latest Paid* (latest actual paid claims costs),
   *Latest Incurred* (latest actual incurred claims position), *Latest
   P/I Ratio* (ratio of latest paid/incurred claims), *Ult. Paid*
-  (estimate ultimate claims cost based on the paid triangle), *Ult.
-  Incurred* (estimate ultimate claims cost based on the incurred
-  triangle),*Ult. P/I Ratio* (ratio of ultimate paid forecast / ultimate
-  incurred forecast)
+  (estimated ultimate claims cost based on the paid triangle), *Ult.
+  Incurred* (estimated ultimate claims cost based on the incurred
+  triangle), *Ult. P/I Ratio* (ratio of ultimate paid forecast /
+  ultimate incurred forecast)
 
 - Totals:
 

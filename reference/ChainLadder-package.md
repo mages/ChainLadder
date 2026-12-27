@@ -4,15 +4,15 @@ ChainLadder provides methods and models which are typically used in
 insurance claims reserving.
 
 The package grew out of presentations given at the Stochastic Reserving
-Seminar at the Institute of Actuaries in 2007 and 2008 and followed by
+Seminar at the Institute of Actuaries in 2007 and 2008, followed by
 talks at CAS meetings in 2008 and 2010.
 
-More information is available on the project web site
+More information is available on the project website
 <https://github.com/mages/ChainLadder>
 
 For more actuarial and financial packages see also CRAN Task Views
 'Actuarial Science'
-(<https://CRAN.R-project.org/view=ActuarialScience>), 'Emperical
+(<https://CRAN.R-project.org/view=ActuarialScience>), 'Empirical
 Finance' (<https://CRAN.R-project.org/view=Finance>), 'Probability
 Distributions' (<https://CRAN.R-project.org/view=Distributions>).
 
@@ -37,12 +37,12 @@ England, PD and Verrall, RJ. Stochastic Claims Reserving in General
 Insurance (with discussion). *British Actuarial Journal 8.* III. 2002
 
 B. Zehnwirth and G. Barnett. *Best Estimates for Reserves*. *Proceedings
-of the CAS.* Volume LXXXVII. Number 167.November 2000.
+of the CAS.* Volume LXXXVII. Number 167. November 2000.
 
 Clark, David R., "LDF Curve-Fitting and Stochastic Reserving: A Maximum
 Likelihood Approach," *CAS Forum*, Fall 2003.
 
-Zhang Y. A general multivariate chain ladder model.*Insurance:
+Zhang Y. A general multivariate chain ladder model. *Insurance:
 Mathematics and Economics*, 46, pp. 588:599, 2010.
 
 Zhang, Y. Likelihood-based and Bayesian Methods for Tweedie Compound

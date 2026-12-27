@@ -75,10 +75,10 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
 
 ## All functions
 
-- [`ABC`](http://mages.github.io/ChainLadder/reference/ABC.md) : Run off
+- [`ABC`](http://mages.github.io/ChainLadder/reference/ABC.md) : Run-off
   triangle of accumulated claims data
 - [`AutoBI`](http://mages.github.io/ChainLadder/reference/AutoBI.md) :
-  Run off triangles of accumulated claim data
+  Run-off triangles of accumulated claim data
 - [`BS.paid.adj()`](http://mages.github.io/ChainLadder/reference/BS.paid.adj.md)
   : Berquist-Sherman Paid Claim Development Adjustment
 - [`BootChainLadder()`](http://mages.github.io/ChainLadder/reference/BootChainLadder.md)
@@ -95,18 +95,18 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
 - [`ClarkLDF()`](http://mages.github.io/ChainLadder/reference/ClarkLDF.md)
   : Clark LDF method
 - [`GenIns`](http://mages.github.io/ChainLadder/reference/GenIns.md) :
-  Run off triangle of claims data.
+  Run-off triangle of claims data.
 - [`Join2Fits()`](http://mages.github.io/ChainLadder/reference/Join2Fits.md)
   : Join Two Fitted MultiChainLadder Models
 - [`JoinFitMse()`](http://mages.github.io/ChainLadder/reference/JoinFitMse.md)
   : Join Model Fit and Mse Estimation
 - [`LRfunction()`](http://mages.github.io/ChainLadder/reference/LRfunction.rd)
   : Calculate the Link Ratio Function
-- [`M3IR5`](http://mages.github.io/ChainLadder/reference/M3IR5.md) : Run
-  off triangle of claims data
+- [`M3IR5`](http://mages.github.io/ChainLadder/reference/M3IR5.md) :
+  Run-off triangle of claims data
 - [`MCLpaid`](http://mages.github.io/ChainLadder/reference/MCLpaid.md)
   [`MCLincurred`](http://mages.github.io/ChainLadder/reference/MCLpaid.md)
-  : Run off triangles of accumulated paid and incurred claims data.
+  : Run-off triangles of accumulated paid and incurred claims data.
 - [`MW2008`](http://mages.github.io/ChainLadder/reference/MW2008.md) :
   Run-off claims triangle
 - [`MW2014`](http://mages.github.io/ChainLadder/reference/MW2014.md) :
@@ -114,9 +114,9 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
 - [`MackChainLadder()`](http://mages.github.io/ChainLadder/reference/MackChainLadder.md)
   : Mack Chain-Ladder Model
 - [`MedMal`](http://mages.github.io/ChainLadder/reference/MedMal.md) :
-  Run off triangles of accumulated claim data
+  Run-off triangles of accumulated claim data
 - [`Mortgage`](http://mages.github.io/ChainLadder/reference/Mortgage.md)
-  : Run off triangle of accumulated claims data
+  : Run-off triangle of accumulated claims data
 - [`Mse()`](http://mages.github.io/ChainLadder/reference/Mse-methods.md)
   : Methods for Generic Function Mse
 - [`MultiChainLadder-class`](http://mages.github.io/ChainLadder/reference/MultiChainLadder-class.md)
@@ -160,7 +160,7 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
   : PaidIncurredChain
 - [`QuantileIFRS17()`](http://mages.github.io/ChainLadder/reference/QuantileIFRS17.md)
   : Quantile estimation for the IFRS 17 Risk Adjustment
-- [`RAA`](http://mages.github.io/ChainLadder/reference/RAA.md) : Run off
+- [`RAA`](http://mages.github.io/ChainLadder/reference/RAA.md) : Run-off
   triangle of accumulated claims data
 - [`Table64()`](http://mages.github.io/ChainLadder/reference/Table65.rd)
   [`Table65()`](http://mages.github.io/ChainLadder/reference/Table65.rd)
@@ -174,19 +174,19 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
 - [`UKMotor`](http://mages.github.io/ChainLadder/reference/UKMotor.md) :
   UK motor claims triangle
 - [`USAApaid`](http://mages.github.io/ChainLadder/reference/USAA.md) :
-  Example paid and incurred triangle data from CAS web site.
+  Example paid and incurred triangle data from CAS website.
 - [`as.LongTriangle()`](http://mages.github.io/ChainLadder/reference/as.LongTriangle.md)
   : Convert Triangle from wide to long
 - [`ata()`](http://mages.github.io/ChainLadder/reference/ata.rd) :
   Calculate Age-to-Age Factors
-- [`auto`](http://mages.github.io/ChainLadder/reference/auto.md) : Run
-  off triangle of accumulated claim data
+- [`auto`](http://mages.github.io/ChainLadder/reference/auto.md) :
+  Run-off triangle of accumulated claim data
 - [`chainladder()`](http://mages.github.io/ChainLadder/reference/chainladder.md)
   : Estimate age-to-age factors
 - [`checkTriangleInflation()`](http://mages.github.io/ChainLadder/reference/checkTriangleInflation.md)
   : Check Y-o-Y Triangle Inflation Rates
 - [`coef(`*`<ChainLadder>`*`)`](http://mages.github.io/ChainLadder/reference/coef.ChainLadder.rd)
-  : Extract residuals of a ChainLadder model
+  : Extract coefficients of a ChainLadder model
 - [`cyEffTest()`](http://mages.github.io/ChainLadder/reference/cyEffTest.md)
   : Testing for Calendar Year Effect
 - [`dfCorTest()`](http://mages.github.io/ChainLadder/reference/dfCorTest.md)
@@ -197,8 +197,8 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
   : GLM-based Reserving Model
 - [`inflateTriangle()`](http://mages.github.io/ChainLadder/reference/inflateTriangle.md)
   : Inflate a Triangle based on an Inflation Rate
-- [`auto`](http://mages.github.io/ChainLadder/reference/liab.md) : Run
-  off triangle of accumulated claim data
+- [`auto`](http://mages.github.io/ChainLadder/reference/liab.md) :
+  Run-off triangle of accumulated claim data
 - [`plot(`*`<MultiChainLadder>`*`,`*`<missing>`*`)`](http://mages.github.io/ChainLadder/reference/plot-methods.md)
   : Methods for Function plot
 - [`plot(`*`<BootChainLadder>`*`)`](http://mages.github.io/ChainLadder/reference/plot.BootChainLadder.md)
@@ -231,7 +231,7 @@ License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
   : Print function for a dfCorTest object
 - [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.rd)
   [`qincurred`](http://mages.github.io/ChainLadder/reference/qpaid.rd) :
-  Quarterly run off triangle of accumulated claims data
+  Quarterly run-off triangle of accumulated claims data
 - [`quantile(`*`<MackChainLadder>`*`)`](http://mages.github.io/ChainLadder/reference/quantile.MackChainLadder.md)
   : quantile function for Mack-chain-ladder
 - [`residCov()`](http://mages.github.io/ChainLadder/reference/residCov-methods.md)

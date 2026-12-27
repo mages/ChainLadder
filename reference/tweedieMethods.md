@@ -1,9 +1,9 @@
 # Reserve Risk Capital Report
 
-Main purpose of this function is to create a report to assess the
+The main purpose of this function is to create a report to assess the
 reserve risk capital given an object of the
 [`tweedieReserve`](http://mages.github.io/ChainLadder/reference/tweedieReserve.md)
-class. It displays both the ultimate and one year risk views at given
+class. It displays both the ultimate and one-year risk views at given
 percentiles.
 
 ## Usage
@@ -41,14 +41,14 @@ A list with two items
 
 - Predicton:
 
-  a data.frame with ultimate view reserve risk and the one year view
+  a data.frame with ultimate view reserve risk and the one-year view
   reserve risk at the given percentiles.
 
 - Diagnostic:
 
   Quick diagnostic to show the deterministic reserve vs ultimate view
-  and one year view best estimate. If the model is working properly,
-  then these three value shouldn't be much different.
+  and one-year view best estimate. If the model is working properly,
+  then these three values should not be very different.
 
 ## Author
 

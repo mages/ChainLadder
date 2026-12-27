@@ -1,6 +1,6 @@
 # GLM-based Reserving Model
 
-This function implements loss reserving models within the generalized
+This function implements loss reserving models within the generalised
 linear model framework. It takes accident year and development lag as
 mean predictors in estimating the ultimate loss reserves, and provides
 both analytical and bootstrapping methods to compute the associated
@@ -23,10 +23,10 @@ glmReserve(triangle, var.power = 1, link.power = 0, cum = TRUE,
 
 - var.power:
 
-  The index (p) of the power variance function \\V(\mu)=\mu^p\\. Default
-  to `p = 1`, which is the over-dispersed Poisson model. If `NULL`, it
-  will be assumed to be in `(1, 2)` and estimated using the `cplm`
-  package. See
+  The index (p) of the power variance function \\V(\mu)=\mu^p\\.
+  Defaults to `p = 1`, which is the over-dispersed Poisson model. If
+  `NULL`, it will be assumed to be in `(1, 2)` and estimated using the
+  `cplm` package. See
   [`tweedie`](https://rdrr.io/pkg/statmod/man/tweedie.html).
 
 - link.power:
@@ -55,7 +55,7 @@ glmReserve(triangle, var.power = 1, link.power = 0, cum = TRUE,
 
 - nb:
 
-  Whether the negative binomial distribution is used. If `true`, the
+  Whether the negative binomial distribution is used. If `TRUE`, the
   arguments `var.power` and `link.power` are ignored and a negative
   binomial GLM is fitted using `glm.nb`.
 
@@ -73,7 +73,7 @@ glmReserve(triangle, var.power = 1, link.power = 0, cum = TRUE,
 This function takes an insurance loss triangle, converts it to
 incremental losses internally if necessary, transforms it to the long
 format (see `as.data.frame`) and fits the resulting loss data with a
-generalized linear model where the mean structure includes both the
+generalised linear model where the mean structure includes both the
 accident year and the development lag effects. The distributions allowed
 are the exponential family that admits a power variance function, that
 is, \\V(\mu)=\mu^p\\. This subclass of distributions is usually called
@@ -123,9 +123,9 @@ estimated loss reserves. One is using the analytical formula
 approximation. The other is using bootstrapping
 (`mse.method = "bootstrap"`) that reconstructs the triangle `nsim` times
 by sampling with replacement from the GLM (Pearson) residuals. Each time
-a new triangle is formed, GLM is fitted and corresponding loss reserves
-are generated. Based on these predicted mean loss reserves, and the
-model assumption about the distribution forms, realizations of the
+a new triangle is formed, a GLM is fitted and corresponding loss
+reserves are generated. Based on these predicted mean loss reserves, and
+the model assumption about the distribution forms, realisations of the
 predicted values are generated via the `rtweedie` function. Prediction
 errors as well as other uncertainty measures such as quantiles and
 predictive intervals can be calculated based on these samples.
@@ -135,10 +135,10 @@ predictive intervals can be calculated based on these samples.
 The use of GLM in insurance loss reserving has many compelling aspects,
 e.g.,
 
-- when over-dispersed Poisson model is used, it reproduces the estimates
-  from Chain Ladder;
+- when the over-dispersed Poisson model is used, it reproduces the
+  estimates from Chain Ladder;
 
-- it provides a more coherent modeling framework than the Mack method;
+- it provides a more coherent modelling framework than the Mack method;
 
 - all the relevant established statistical theory can be directly
   applied to perform hypothesis testing and diagnostic checking;
@@ -159,14 +159,14 @@ appropriate for the problem considered:
   calendar year are usually correlated due to inflation or business
   operating factors;
 
-- the model tends to be over-parameterized, which may lead to inferior
+- the model tends to be over-parameterised, which may lead to inferior
   predictive performance.
 
 To solve these potential problems, many variants of the current basic
 GLM model have been proposed in the actuarial literature. Some of these
-may be included in the future release.
+may be included in a future release.
 
-Support of the negative binomial GLM was added since version 0.2.3.
+Support for the negative binomial GLM was added in version 0.2.3.
 
 ## Value
 
@@ -205,11 +205,11 @@ components:
   a matrix of the simulated mean loss reserves (without the process
   variance) for each year in the bootstrapping.
 
-- sims.par:
+- sims.reserve.pred:
 
-  a matrix of the simulated realizations of the loss reserves (with the
+  a matrix of the simulated realisations of the loss reserves (with the
   process variance) for each year in the bootstrapping. This can be used
-  to summarize the predictive uncertainty of the loss reserves.
+  to summarise the predictive uncertainty of the loss reserves.
 
 ## References
 

@@ -1,6 +1,6 @@
-# Run off triangle of accumulated claims data
+# Run-off triangle of accumulated claims data
 
-Run-off triangle of Automatic Factultative business in General Liability
+Run-off triangle of Automatic Facultative business in General Liability
 
 ## Usage
 
@@ -14,12 +14,12 @@ A matrix with 10 accident years and 10 development years.
 
 ## Source
 
-Historical Loss Development, *Reinsurance Association of Ammerica
-(RAA)*, **1991**, p.96
+Historical Loss Development, *Reinsurance Association of America (RAA)*,
+**1991**, p.96
 
 ## References
 
-See Also: Which Stochastic Model is Underlying the Chain Ladder Method?,
+See also: Which Stochastic Model is Underlying the Chain Ladder Method?,
 Thomas Mack, *Insurance Mathematics and Economics*, **15, 2/3**,
 pp133-138, 1994
 

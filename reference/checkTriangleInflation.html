@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,8 +51,8 @@
     A (mxn)-matrix \(C_{ik}\)
     which is filled for \(k \leq n+1-i; i=1,\ldots,m; m\geq n \), see
     <code><a href="qpaid.html">qpaid</a></code> for how to use (mxn)-development triangles with
-    m&lt;n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).</p></dd>
+    m&lt;n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -66,7 +66,7 @@ $$Y=a*(1+b)^x$$ where \(Y\) represents the inflated claim amount, \(a\) represen
 <p>Fitting such a model on the average level of the case outstanding (or any other average claim amount) for each development period, it is possible to appreciate the inflation rate that has affected the average case reserve.</p>
 <p>It is necessary to check the inflation on average amounts, otherwise the estimates may be distorted due to an increase in the number of claims rather than an actual increase in the inflation level.</p>
 <p>If the level of inflation is material, it would be necessary to adjust each cell in the triangle.<br>
-  This is to to have each diagonal in the triangle at the same level as the latest diagonal (i.e. latest valuation). This adjustment would prevent distortions in the estimates caused by inflation and not by actual variations in the claim experience.</p>
+  This is to have each diagonal in the triangle at the same level as the latest diagonal (i.e. latest valuation). This adjustment would prevent distortions in the estimates caused by inflation and not by actual variations in the claim experience.</p>
     </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -90,7 +90,7 @@ $$Y=a*(1+b)^x$$ where \(Y\) represents the inflated claim amount, \(a\) represen
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>See also <code><a href="qpaid.html">qpaid</a></code> for dealing with non-square triangles,
-  <code><a href="inflateTriangle.html">inflateTriangle</a></code> to inflate a triangle based on an inflation rate,</p></div>
+  <code><a href="inflateTriangle.html">inflateTriangle</a></code> to inflate a triangle based on an inflation rate.</p></div>
     </div>
 
     <div class="section level2">
@@ -124,7 +124,7 @@ $$Y=a*(1+b)^x$$ where \(Y\) represents the inflated claim amount, \(a\) represen
 <span class="r-out co"><span class="r-pr">#&gt;</span> R2     0.7995755 0.8946321 0.8578738 0.9405004 0.9887844 0.9831351 1.000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Points 8.0000000 7.0000000 6.0000000 5.0000000 4.0000000 3.0000000 2.000000</span>
 <span class="r-in"><span><span class="co"># There is an inflation level equal to .15 at the first development period. It would be </span></span></span>
-<span class="r-in"><span><span class="co"># appropriate to adjust the triangle before proceeding with any estimate method.</span></span></span>
+<span class="r-in"><span><span class="co"># appropriate to adjust the triangle before proceeding with any estimation method.</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

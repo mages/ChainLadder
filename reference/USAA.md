@@ -1,4 +1,4 @@
-# Example paid and incurred triangle data from CAS web site.
+# Example paid and incurred triangle data from CAS website.
 
 Paid and incurred triangle data from the United Services Automobile
 Association company for the private passenger auto liability/medical
@@ -22,7 +22,7 @@ database. CAS obtained permission from the NAIC to make this data
 available to all interested researchers on the CAS website. NAIC
 Schedule P contains information on claims for major personal and
 commercial lines for all property-casualty insurers that write business
-in US.
+in the US.
 
 ## Source
 

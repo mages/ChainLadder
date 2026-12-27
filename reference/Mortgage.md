@@ -1,4 +1,4 @@
-# Run off triangle of accumulated claims data
+# Run-off triangle of accumulated claims data
 
 Development triangle of a mortgage guarantee business
 

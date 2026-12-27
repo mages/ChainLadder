@@ -23,7 +23,7 @@ cum2incr(Triangle)
 ## Details
 
 `incr2cum` transforms an incremental triangle into a cumulative
-triangle, `cum2incr` provides the reserve operation.
+triangle, `cum2incr` provides the reverse operation.
 
 ## Value
 

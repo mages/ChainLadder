@@ -18,8 +18,8 @@ chainladder(Triangle, weights = 1, delta = 1)
   for \\k \leq n+1-i; i=1,\ldots,m; m\geq n \\, see
   [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
   how to use (mxn)-development triangles with m\<n, say higher
-  development period frequency (e.g quarterly) than origin period
-  frequency (e.g annual).
+  development period frequency (e.g. quarterly) than origin period
+  frequency (e.g. annual).
 
 - weights:
 
@@ -108,8 +108,8 @@ Markus Gesmann \<markus.gesmann@gmail.com\>
 ## See also
 
 See also [`ata`](http://mages.github.io/ChainLadder/reference/ata.md),
-[`predict.ChainLadder`](http://mages.github.io/ChainLadder/reference/predict.TriangleModel.md)
-[`MackChainLadder`](http://mages.github.io/ChainLadder/reference/MackChainLadder.md),
+[`predict.ChainLadder`](http://mages.github.io/ChainLadder/reference/predict.TriangleModel.md),
+[`MackChainLadder`](http://mages.github.io/ChainLadder/reference/MackChainLadder.md).
 
 ## Examples
 

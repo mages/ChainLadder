@@ -33,7 +33,8 @@ summary(object, ...)
 
 - Totals:
 
-  data frame of totals of the main statistics from the dataframe `Table`
+  data frame of totals of the main statistics from the data frame
+  `Table`
 
 - Range:
 

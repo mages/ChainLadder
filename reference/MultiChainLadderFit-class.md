@@ -2,11 +2,11 @@
 
 "MultiChainLadderFit" is a virtual class for the fitted models in the
 multivariate chain ladder reserving framework, "MCLFit" is a result from
-the interal call `.FitMCL` to store results in model `MCL` and "GMCLFit"
-is a result from the interal call `.FitGMCL` to store results in model
-`GMCL`. The two classes "MCLFit" and "GMCLFit" differ only in the
-presentation of \\B_k\\ and \\\Sigma\_{B_k}\\, and different methods of
-`Mse` and `predict` will be dispatched according to these classes.
+the internal call `.FitMCL` to store results in model `MCL` and
+"GMCLFit" is a result from the internal call `.FitGMCL` to store results
+in model `GMCL`. The two classes "MCLFit" and "GMCLFit" differ only in
+the presentation of \\B_k\\ and \\\Sigma\_{B_k}\\, and different methods
+of `Mse` and `predict` will be dispatched according to these classes.
 
 ## Objects from the Class
 
@@ -54,7 +54,7 @@ form `new("MCLFit", ...)` and `new("GMCLFit", ...)` respectively.
 
 ## Extends
 
-"MCLFit" and "GMCLFit" extends class `"MultiChainLadderFit"`, directly.
+"MCLFit" and "GMCLFit" extend class `"MultiChainLadderFit"`, directly.
 
 ## Methods
 

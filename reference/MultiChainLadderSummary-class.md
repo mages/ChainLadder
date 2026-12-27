@@ -99,14 +99,14 @@ Objects can be created by calls of the form
 
   `signature(x = "MultiChainLadderSummary", i = "numeric", j = "missing")`:
   Method for primitive function `"[["`. It extracts the i-th slot of a
-  `"MultiChainLadder"` object, just as in list. `i` could be a vetor.
+  `"MultiChainLadder"` object, just as in list. `i` could be a vector.
 
 - \[\[:
 
   `signature(x = "MultiChainLadderSummary", i = "character", j = "missing")`:
   Method for primitive function `"[["`. It extracts the slots of a
   `"MultiChainLadder"` object with names in `i`, just as in list. `i`
-  could be a vetor.
+  could be a vector.
 
 - names:
 

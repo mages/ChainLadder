@@ -20,8 +20,8 @@ tail=FALSE, tail.se=NULL, tail.sigma=NULL, mse.method="Mack")
   for \\k \leq n+1-i; i=1,\ldots,m; m\geq n \\, see
   [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
   how to use (mxn)-development triangles with m\<n, say higher
-  development period frequency (e.g quarterly) than origin period
-  frequency (e.g accident years).
+  development period frequency (e.g. quarterly) than origin period
+  frequency (e.g. accident years).
 
 - weights:
 
@@ -60,14 +60,14 @@ tail=FALSE, tail.se=NULL, tail.sigma=NULL, mse.method="Mack")
   can be logical or a numeric value. If `tail=FALSE` no tail factor will
   be applied, if `tail=TRUE` a tail factor will be estimated via a
   linear extrapolation of \\log(chain-ladder factors - 1)\\, if `tail`
-  is a numeric value than this value will be used instead.
+  is a numeric value then this value will be used instead.
 
 - tail.se:
 
   defines how the standard error of the tail factor is estimated. Only
   needed if a tail factor \> 1 is provided. Default is `NULL`. If
   `tail.se` is `NULL`, `tail.se` is estimated via "log-linear"
-  regression, if `tail.se` is a numeric value than this value will be
+  regression, if `tail.se` is a numeric value then this value will be
   used instead.
 
 - tail.sigma:
@@ -75,7 +75,7 @@ tail=FALSE, tail.se=NULL, tail.sigma=NULL, mse.method="Mack")
   defines how to estimate individual tail variability. Only needed if a
   tail factor \> 1 is provided. Default is `NULL`. If `tail.sigma` is
   `NULL`, `tail.sigma` is estimated via "log-linear" regression, if
-  `tail.sigma` is a numeric value than this value will be used instead
+  `tail.sigma` is a numeric value then this value will be used instead.
 
 - mse.method:
 
@@ -210,8 +210,7 @@ Recursive calculation and inclusion of a tail factor. *Astin Bulletin*.
 Vol. 29. No 2. 1999. pp.361:366
 
 Murphy, Daniel M. Unbiased Loss Development Factors. *Proceedings of the
-Casualty Actuarial Society Casualty Actuarial Society* - Arlington,
-Virginia 1994: LXXXI 154-222
+Casualty Actuarial Society* - Arlington, Virginia 1994: LXXXI 154-222
 
 Buchwalder, Bühlmann, Merz, and Wüthrich. The Mean Square Error of
 Prediction in the Chain Ladder Reserving Method (Mack and Murphy
@@ -229,7 +228,7 @@ England, PD and Verrall, RJ. Stochastic Claims Reserving in General
 Insurance (with discussion), *British Actuarial Journal* 8, III. 2002
 
 Barnett and Zehnwirth. Best estimates for reserves. Proceedings of the
-CAS, LXXXVI I(167), November 2000.
+CAS, LXXXVII(167), November 2000.
 
 ## See also
 
@@ -239,9 +238,9 @@ dealing with non-square triangles,
 [`chainladder`](http://mages.github.io/ChainLadder/reference/chainladder.md)
 for the underlying chain-ladder method,
 [`dfCorTest`](http://mages.github.io/ChainLadder/reference/dfCorTest.md)
-to check for Calendar Year Effect,
-[`cyEffTest`](http://mages.github.io/ChainLadder/reference/cyEffTest.md)
 to check for Development Factor Correlation,
+[`cyEffTest`](http://mages.github.io/ChainLadder/reference/cyEffTest.md)
+to check for Calendar Year Effect,
 [`summary.MackChainLadder`](http://mages.github.io/ChainLadder/reference/summary.MackChainLadder.md),
 [`quantile.MackChainLadder`](http://mages.github.io/ChainLadder/reference/quantile.MackChainLadder.md),
 [`plot.MackChainLadder`](http://mages.github.io/ChainLadder/reference/plot.MackChainLadder.md)
@@ -249,7 +248,7 @@ and
 [`residuals.MackChainLadder`](http://mages.github.io/ChainLadder/reference/residuals.MackChainLadder.md)
 displaying results,
 [`CDR.MackChainLadder`](http://mages.github.io/ChainLadder/reference/CDR.md)
-for the one year claims development result.
+for the one-year claims development result.
 
 ## Examples
 

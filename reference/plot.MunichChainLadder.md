@@ -1,6 +1,6 @@
 # Plot method for a MunichChainLadder object
 
-`plot.MunichChainLadder`, a method to plot the output of
+`plot.MunichChainLadder`, a method to plot the output of a
 [`MunichChainLadder`](http://mages.github.io/ChainLadder/reference/MunichChainLadder.md)
 object. It is designed to give a quick overview of a `MunichChainLadder`
 object and to check the correlation between the paid and incurred

@@ -1,7 +1,7 @@
 # Class "NullNum", "NullChar" and "NullList"
 
-Virtual class for `c("null", "numeric")`, `c("null","character"` and
-`c("null","list"`
+Virtual class for `c("null", "numeric")`, `c("null", "character")` and
+`c("null", "list")`.
 
 ## Objects from the Class
 

@@ -3,7 +3,7 @@
 `plot.cyEffTest`, a method to plot the output of
 [`cyEffTest`](http://mages.github.io/ChainLadder/reference/cyEffTest.md).
 It is designed to give a quick overview of a `cyEffTest` object and to
-check the assumption of independece between calendar years.
+check the assumption of independence between calendar years.
 
 ## Usage
 
@@ -38,12 +38,12 @@ plot(x, type = "l", xlab = "Z", ylab = "Density",
 
 - col.area:
 
-  Default: "gray". Color of the shaded area.
+  Default: "gray". Colour of the shaded area.
 
 - border:
 
-  Default: NULL, the color to draw the border. Use `border = NA` to omit
-  borders.
+  Default: NULL, the colour to draw the border. Use `border = NA` to
+  omit borders.
 
 - ...:
 

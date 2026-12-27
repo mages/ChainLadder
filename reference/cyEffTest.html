@@ -11,7 +11,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,12 +57,12 @@
     A (mxn)-matrix \(C_{ik}\)
     which is filled for \(k \leq n+1-i; i=1,\ldots,m; m\geq n \), see
     <code><a href="qpaid.html">qpaid</a></code> for how to use (mxn)-development triangles with
-    m&lt;n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).</p></dd>
+    m&lt;n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).</p></dd>
 
   <dt id="arg-ci">ci<a class="anchor" aria-label="anchor" href="#arg-ci"></a></dt>
 <dd><p>confidence interval. Default: .95. A confidence interval is
-  a type of interval estimate, computed from the statis tics of the observed data,
+  a type of interval estimate, computed from the statistics of the observed data,
   that might contain the true value of an unknown population parameter.
   The interval has an associated confidence level that quantifies
   the level of confidence that the parameter lies in the interval.</p></dd>
@@ -72,7 +72,7 @@
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The main reason why this independence can be violated in practice is the fact that
 there could be certain calendar year effects such as major changes in claims handling or in case reserving or external influences such as substantial changes in court decisions or inflation.</p>
-<p>As described by the Mack's 1994 paper a procedure is designed to test for calendar year influences.</p>
+<p>As described in Mack's 1994 paper, a procedure is designed to test for calendar year influences.</p>
 <p>The procedure returns a summary statistic \(Z\) which is assumed to be Normally Distributed. It is therefore possible to define a confidence interval threshold in order to evaluate the outcome of the test.</p>
     </div>
     <div class="section level2">
@@ -91,7 +91,7 @@ there could be certain calendar year effects such as major changes in claims han
 <dd><p>variance of the resulting distribution</p></dd>
 
   <dt>Range</dt>
-<dd><p>vector of the range corresponding the confidence interval threshold selected</p></dd>
+<dd><p>vector of the range corresponding to the confidence interval threshold selected</p></dd>
 
   <dt>ci</dt>
 <dd><p>confidence interval</p></dd>
@@ -123,7 +123,7 @@ there could be certain calendar year effects such as major changes in claims han
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Before actually applying the Chain Ladder technique it is necessary to check</span></span></span>
-<span class="r-in"><span><span class="co"># wether the triangle has Calendar Year Effect</span></span></span>
+<span class="r-in"><span><span class="co"># whether the triangle has Calendar Year Effect</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Apply the function to the triangle and save the output into the variable test</span></span></span>
 <span class="r-in"><span><span class="va">test</span> <span class="op">&lt;-</span> <span class="fu">cyEffTest</span><span class="op">(</span><span class="va">RAA</span><span class="op">)</span></span></span>
@@ -170,7 +170,7 @@ there could be certain calendar year effects such as major changes in claims han
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Calendar Year Effect: FALSE</span>
 <span class="r-in"><span><span class="co"># The test has returned a negative outcome. This means that the triangle is </span></span></span>
-<span class="r-in"><span><span class="co"># not affected by Caledar Year Effect and therefore the chain ladder method </span></span></span>
+<span class="r-in"><span><span class="co"># not affected by Calendar Year Effect and therefore the chain ladder method </span></span></span>
 <span class="r-in"><span><span class="co"># can be applied.</span></span></span>
 </code></pre></div>
     </div>

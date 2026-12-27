@@ -11,7 +11,7 @@ for an object of class triangle."><meta property="og:image" content="http://mage
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,7 @@ for an object of class <code>triangle</code>.</p>
     <dt id="arg-colname-sep">colname.sep<a class="anchor" aria-label="anchor" href="#arg-colname-sep"></a></dt>
 <dd><p>a <code>character</code> indicating the separator
         character to place between the column names of <code>Triangle</code>
-        that will be used to lable the columns of the resulting
+        that will be used to label the columns of the resulting
         matrix of ata factors</p></dd>
 
     <dt id="arg-colname-order">colname.order<a class="anchor" aria-label="anchor" href="#arg-colname-order"></a></dt>

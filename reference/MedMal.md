@@ -1,6 +1,6 @@
-# Run off triangles of accumulated claim data
+# Run-off triangles of accumulated claim data
 
-Run-off triangles of Medical Malpractice Data insurance.
+Run-off triangles of Medical Malpractice insurance.
 
 ## Usage
 

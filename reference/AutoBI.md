@@ -1,4 +1,4 @@
-# Run off triangles of accumulated claim data
+# Run-off triangles of accumulated claim data
 
 Run-off triangles of Automobile Bodily Injury Liability.
 

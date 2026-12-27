@@ -63,9 +63,9 @@ Markus Gesmann
 ## Note
 
 The box-whisker plot of latest actual incremental claims against
-simulated claims follows is based on ideas from Barnett and Zehnwirth
-in: Barnett and Zehnwirth. The need for diagnostic assessment of
-bootstrap predictive models, *Insureware technical report*. 2007
+simulated claims is based on ideas from Barnett and Zehnwirth in:
+Barnett and Zehnwirth. The need for diagnostic assessment of bootstrap
+predictive models, *Insureware technical report*. 2007
 
 ## See also
 

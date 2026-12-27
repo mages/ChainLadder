@@ -1,6 +1,6 @@
 # quantile function for Mack-chain-ladder
 
-`quantile` methods for a `MackChainLadder` object
+`quantile` method for a `MackChainLadder` object
 
 ## Usage
 
@@ -42,7 +42,7 @@ quantile(x, probs=c(0.75, 0.95), na.rm = FALSE,
 Reserves at the desired quantile using the Cornish-Fisher expansion.
 
 The Cornish-Fisher expansion relies on the first three moments of the
-reserve risk distribution: The Best estimate resulting from the
+reserve risk distribution: the best estimate resulting from the
 Chain-Ladder projection, the Mack standard deviation and the skewness of
 the distribution (for skewness estimation, see references below).
 

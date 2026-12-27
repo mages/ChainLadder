@@ -21,7 +21,7 @@ print(x, ...)
 
 ## Details
 
-`print.checkTriangleInflation` show the print of a
+`print.checkTriangleInflation` shows the print of a
 `checkTriangleInflation` object.
 
 ## Value

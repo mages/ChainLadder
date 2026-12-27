@@ -1,6 +1,6 @@
-# Run off triangle of claims data.
+# Run-off triangle of claims data.
 
-Run off triangle of accumulated general insurance claims data.
+Run-off triangle of accumulated general insurance claims data.
 `GenInsLong` provides the same data in a 'long' format.
 
 ## Usage
@@ -69,7 +69,7 @@ head(GenInsLong)
 #> 6       6       1          396132
 
 ## Convert long format into triangle
-## Triangles are usually stored as 'long' tables in data bases
+## Triangles are usually stored as 'long' tables in databases
 as.triangle(GenInsLong, origin="accyear", dev="devyear", "incurred claims")
 #>        devyear
 #> accyear      1       2       3       4       5       6       7       8       9

@@ -71,7 +71,7 @@ framework. In the Bayesian PIC model they assume that the previous
 assumptions hold true with deterministic \\\sigma_0,...,\sigma_J\\ and
 \\\tau_0,...,\tau\_{J-1}\\ and \$\$\Phi_m \sim N(\phi_m,s^2_m),\$\$
 \$\$\Psi_n \sim N(\psi_n,t^2_n).\$\$ This is not a full Bayesian
-approach but has the advantage to give analytical expressions for the
+approach but has the advantage of giving analytical expressions for the
 posterior distributions and the prediction uncertainty.
 
 ## Note

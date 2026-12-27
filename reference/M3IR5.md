@@ -1,6 +1,6 @@
-# Run off triangle of claims data
+# Run-off triangle of claims data
 
-Run off triangle of simulated incremental claims data
+Run-off triangle of simulated incremental claims data
 
 ## Usage
 

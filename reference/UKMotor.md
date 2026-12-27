@@ -1,6 +1,6 @@
 # UK motor claims triangle
 
-Triangle of cumulative claims payments for four origin (accident) years
+Triangle of cumulative claims payments for seven origin (accident) years
 over time (development years).
 
 ## Usage

@@ -54,11 +54,11 @@ standard error by origin period; next right to it is a plot of the
 forecasted development patterns for all origin periods (numbered,
 starting with 1 for the oldest origin period), and 4 residual plots. The
 residual plots show the standardised residuals against fitted values,
-origin period, calendar period and development period. All residual plot
-should show no patterns or directions for Mack's method to be
-applicable. Pattern in any direction can be the result of trends and
+origin period, calendar period and development period. All residual
+plots should show no patterns or directions for Mack's method to be
+applicable. A pattern in any direction can be the result of trends and
 should be further investigated, see Barnett and Zehnwirth. Best
-estimates for reserves. Proceedings of the CAS, LXXXVI I(167), November
+estimates for reserves. Proceedings of the CAS, LXXXVII(167), November
 2000. for more details on trends.
 
 ## Author
@@ -67,7 +67,7 @@ Markus Gesmann
 
 ## See also
 
-See Also
+See also
 [`MackChainLadder`](http://mages.github.io/ChainLadder/reference/MackChainLadder.md),
 [`residuals.MackChainLadder`](http://mages.github.io/ChainLadder/reference/residuals.MackChainLadder.md)
 

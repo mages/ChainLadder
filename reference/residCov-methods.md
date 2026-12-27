@@ -1,6 +1,6 @@
 # Generic function for residCov and residCor
 
-`residCov` and `residCov` are a generic functions to extract residual
+`residCov` and `residCor` are generic functions to extract residual
 covariance and residual correlation from a system of fitted regressions
 respectively.
 

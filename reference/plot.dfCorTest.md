@@ -3,7 +3,7 @@
 `plot.dfCorTest`, a method to plot the output of
 [`dfCorTest`](http://mages.github.io/ChainLadder/reference/dfCorTest.md).
 It is designed to give a quick overview of a `dfCorTest` object and to
-check the assumption of independece between development factors.
+check the assumption of independence between development factors.
 
 ## Usage
 
@@ -26,7 +26,7 @@ plot(x, type = "l", xlab = "T", ylab = "Density",
 
 - xlab:
 
-  Default: "Z". X axis label
+  Default: "T". X axis label
 
 - ylab:
 
@@ -38,12 +38,12 @@ plot(x, type = "l", xlab = "T", ylab = "Density",
 
 - col.area:
 
-  Default: "gray". Color of the shaded area.
+  Default: "gray". Colour of the shaded area.
 
 - border:
 
-  Default: NULL, the color to draw the border. Use `border = NA` to omit
-  borders.
+  Default: NULL, the colour to draw the border. Use `border = NA` to
+  omit borders.
 
 - ...:
 
@@ -54,7 +54,7 @@ plot(x, type = "l", xlab = "T", ylab = "Density",
 ## Details
 
 `plot.dfCorTest` shows the underlying distribution, the test statistic
-\\Z\\ and the relative Confidence Interval. If the test statistic \\Z\\
+\\T\\ and the relative Confidence Interval. If the test statistic \\T\\
 is within the highlighted region the hypothesis of correlation between
 development factors could be rejected.
 

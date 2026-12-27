@@ -1,6 +1,6 @@
 # Berquist-Sherman Paid Claim Development Adjustment
 
-The B-S Paid Claim Development Adjustment methods adjusts paid claims
+The B-S Paid Claim Development Adjustment method adjusts paid claims
 based on the underlying relation between paid and closed claims.
 
 ## Usage
@@ -41,11 +41,11 @@ BS.paid.adj(Triangle.rep.counts = NULL, Triangle.closed, Triangle.paid,
 
 ## Details
 
-The importance of recognizing the impact of shifts in the rate of
+The importance of recognising the impact of shifts in the rate of
 settlement of claims upon historical paid loss data can materially
 affect the ultimate projections.
 
-This functions adjusts the paid claims based on the numerical method
+This function adjusts the paid claims based on the numerical method
 described in the B-S paper.
 
 Berquist and Sherman presented a technique to adjust the paid claim
@@ -53,19 +53,19 @@ development method for changes in settlement rates. The first step of
 the paid claims adjustment is to determine the disposal rates by
 accident year and maturity.
 
-The disposal rate is defined as as the cumulative closed claim counts
-for each accident year-maturity age cell divided by the selected
-ultimate claim count for the particular accident year.
+The disposal rate is defined as the cumulative closed claim counts for
+each accident year-maturity age cell divided by the selected ultimate
+claim count for the particular accident year.
 
 If ultimate claim counts have been provided, they will be used to
-calulate the disposal rates, otherwise ultimate claim counts will be
+calculate the disposal rates, otherwise ultimate claim counts will be
 estimated from the cumulative reported claim counts triangle with a
 standard development method.
 
 The disposal rates along the latest diagonal will be selected as the
-basis for adjusting the closed claim count triangle, The selected
-disposal rate for each maturity are multiplied by the ultimate number of
-claims to determine the adjusted triangle of closed claim counts.
+basis for adjusting the closed claim count triangle. The selected
+disposal rates for each maturity are multiplied by the ultimate number
+of claims to determine the adjusted triangle of closed claim counts.
 
 Berquist and Sherman then use regression analysis to identify a
 mathematical formula that approximates the relationship between the
@@ -99,7 +99,7 @@ See also
 [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
 dealing with non-square triangles,
 [`inflateTriangle`](http://mages.github.io/ChainLadder/reference/inflateTriangle.md)
-to inflate a triangle based on an inflation rate,
+to inflate a triangle based on an inflation rate.
 
 ## Examples
 

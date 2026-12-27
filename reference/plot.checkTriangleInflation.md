@@ -20,7 +20,7 @@ plot(x, col.line = "black", type = "b", xlab = "dev. period", ylab = NULL, ...)
 
 - col.line:
 
-  Default: "black". Line color
+  Default: "black". Line colour
 
 - type:
 
@@ -42,8 +42,8 @@ plot(x, col.line = "black", type = "b", xlab = "dev. period", ylab = NULL, ...)
 
 ## Details
 
-`plot.cyeff.test` plots all the columns of the triangle (Development
-Periods) against the regression curves.
+`plot.checkTriangleInflation` plots all the columns of the triangle
+(Development Periods) against the regression curves.
 
 ## Author
 

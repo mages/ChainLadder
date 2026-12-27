@@ -19,7 +19,7 @@ CDR(x, ...)
 
 - x:
 
-  otput of either
+  output of either
   [`MackChainLadder`](http://mages.github.io/ChainLadder/reference/MackChainLadder.md)
   or
   [`BootChainLadder`](http://mages.github.io/ChainLadder/reference/BootChainLadder.md)
@@ -27,12 +27,12 @@ CDR(x, ...)
 - dev:
 
   vector of development periods or `"all"`. Currently only applicable
-  for `MackChainLadder` output. Defines the years for which the run off
+  for `MackChainLadder` output. Defines the years for which the run-off
   claims development result should be returned.
 
 - probs:
 
-  only applicable for `BootChainLadder` output. Define quantiles to be
+  only applicable for `BootChainLadder` output. Defines quantiles to be
   returned.
 
 - ...:
@@ -205,7 +205,7 @@ CDR(W)
 #> 17     9596.552341  733.2222786 1295.6909824
 #> Total 24134.870088 1842.8507073 3233.6807352
 
-# Example with the BootChainLadder function, assuming overdispered Poisson model
+# Example with the BootChainLadder function, assuming over-dispersed Poisson model
 B <- BootChainLadder(MW2008, process.distr=c("od.pois"))
 B
 #> BootChainLadder(Triangle = MW2008, process.distr = c("od.pois"))

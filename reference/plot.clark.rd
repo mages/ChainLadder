@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,17 +57,17 @@
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>If Clark's model is appropriate for the actual data,
-then the standardized residuals should appear as
+then the standardised residuals should appear as
 independent standard normal random variables.
-This function creates four plots of standardized residuals on a single page:</p><ol><li><p>By origin</p></li>
+This function creates four plots of standardised residuals on a single page:</p><ol><li><p>By origin</p></li>
 <li><p>By age</p></li>
 <li><p>By fitted value</p></li>
 <li><p>Normal Q-Q plot with results of Shapiro-Wilk test</p></li>
 </ol><p>If the model is appropriate then there should not appear to be any trend in the
-standardized residuals or any systematic differences in the spread
+standardised residuals or any systematic differences in the spread
 about the line y = 0.
 The Shapiro-Wilk p-value shown in the fourth plot gives an indication
-of how closely the standardized residuals can be considered "draws"
+of how closely the standardised residuals can be considered "draws"
 from a standard normal random variable.</p>
     </div>
     <div class="section level2">

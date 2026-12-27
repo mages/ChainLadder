@@ -9,7 +9,7 @@ for the distribution-free chain-ladder model (Mack) and Bootstrap model."><meta 
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,16 +57,16 @@ for the distribution-free chain-ladder model (Mack) and Bootstrap model.</p>
 
 <p></p>
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>otput of either <code><a href="MackChainLadder.html">MackChainLadder</a></code> or <code><a href="BootChainLadder.html">BootChainLadder</a></code></p></dd>
+<dd><p>output of either <code><a href="MackChainLadder.html">MackChainLadder</a></code> or <code><a href="BootChainLadder.html">BootChainLadder</a></code></p></dd>
 
   <dt id="arg-dev">dev<a class="anchor" aria-label="anchor" href="#arg-dev"></a></dt>
 <dd><p>vector of development periods or <code>"all"</code>.
   Currently only applicable for <code>MackChainLadder</code> output.
-  Defines the years for which the run off claims development result should be returned.</p></dd>
+  Defines the years for which the run-off claims development result should be returned.</p></dd>
 
   <dt id="arg-probs">probs<a class="anchor" aria-label="anchor" href="#arg-probs"></a></dt>
 <dd><p>only applicable for <code>BootChainLadder</code> output.
-  Define quantiles to be returned.</p></dd>
+  Defines quantiles to be returned.</p></dd>
 
   <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>other arguments</p></dd>
@@ -229,7 +229,7 @@ Markus Gesmann for <code>CDR.BootChainLadder</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 17     9596.552341  733.2222786 1295.6909824</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Total 24134.870088 1842.8507073 3233.6807352</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Example with the BootChainLadder function, assuming overdispered Poisson model</span></span></span>
+<span class="r-in"><span><span class="co"># Example with the BootChainLadder function, assuming over-dispersed Poisson model</span></span></span>
 <span class="r-in"><span><span class="va">B</span> <span class="op">&lt;-</span> <span class="fu"><a href="BootChainLadder.html">BootChainLadder</a></span><span class="op">(</span><span class="va">MW2008</span>, process.distr<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"od.pois"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">B</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> BootChainLadder(Triangle = MW2008, process.distr = c("od.pois"))</span>

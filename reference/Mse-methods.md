@@ -28,7 +28,7 @@ Mse(ModelFit, FullTriangles, mse.method="Mack", ...)
 - mse.method:
 
   Character strings that specify the MSE estimation method. Only works
-  for "MCLFit". Use `"Mack"` for the generazliation of the Mack (1993)
+  for "MCLFit". Use `"Mack"` for the generalisation of the Mack (1993)
   approach, and `"Independence"` for the conditional resampling approach
   in Merz and Wuthrich (2008).
 
@@ -39,10 +39,10 @@ Mse(ModelFit, FullTriangles, mse.method="Mack", ...)
 ## Details
 
 These functions calculate the conditional mean square errors using the
-recursive formulas in Zhang (2010), which is a generalization of the
+recursive formulas in Zhang (2010), which is a generalisation of the
 Mack (1993, 1999) formulas. In the GMCL model, the conditional mean
-square error for single accident years and aggregated accident years are
-calcualted as:
+square errors for single accident years and aggregated accident years
+are calculated as:
 
 \$\$\hat{mse}(\hat{Y}\_{i,k+1}\|D)=\hat{B}\_k
 \hat{mse}(\hat{Y}\_{i,k}\|D) \hat{B}\_k + (\hat{Y}\_{i,k}' \otimes I)
@@ -57,7 +57,7 @@ calcualted as:
 
 In the MCL model, the conditional mean square error from Merz and
 Wüthrich (2008) is also available, which can be shown to be equivalent
-as the following:
+to the following:
 
 \$\$\hat{mse}(\hat{Y}\_{i,k+1}\|D)=(\hat{\beta}\_k \hat{\beta}\_k')
 \odot \hat{mse}(\hat{Y}\_{i,k}\|D) + \hat{\Sigma}\_{\beta_k} \odot
@@ -72,7 +72,7 @@ as the following:
 \odot \sum^I\_{i=a_k}\hat{mse}^E(\hat{Y}\_{i,k}\|D) .\$\$
 
 For the Mack approach in the MCL model, the cross-product term
-\\\hat{\Sigma}\_{\beta_k} \odot \hat{mse}^E(\hat{Y}\_{i,k}\|D) \\in the
+\\\hat{\Sigma}\_{\beta_k} \odot \hat{mse}^E(\hat{Y}\_{i,k}\|D) \\ in the
 above two formulas will drop out.
 
 ## Value
@@ -82,27 +82,27 @@ following elements:
 
 - mse.ay:
 
-  condtional mse for each accdient year
+  conditional mse for each accident year
 
 - mse.ay.est:
 
-  conditional estimation mse for each accdient year
+  conditional estimation mse for each accident year
 
 - mse.ay.proc:
 
-  conditional process mse for each accdient year
+  conditional process mse for each accident year
 
 - mse.total:
 
-  condtional mse for aggregated accdient years
+  conditional mse for aggregated accident years
 
 - mse.total.est:
 
-  conditional estimation mse for aggregated accdient years
+  conditional estimation mse for aggregated accident years
 
 - mse.total.proc:
 
-  conditional process mse for aggregated accdient years
+  conditional process mse for aggregated accident years
 
 - FullTriangles:
 
@@ -110,7 +110,7 @@ following elements:
 
 ## References
 
-Zhang Y (2010). A general multivariate chain ladder model.*Insurance:
+Zhang Y (2010). A general multivariate chain ladder model. *Insurance:
 Mathematics and Economics*, 46, pp. 588-599.
 
 Zhang Y (2010). Prediction error of the general multivariate chain

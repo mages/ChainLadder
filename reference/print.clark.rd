@@ -9,7 +9,7 @@ of the ClarkLDF and ClarkCapeCod methods."><meta property="og:image" content="ht
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,8 +91,8 @@ print(x, Amountdigits=0, ELRdigits=3, Gdigits=4, CVdigits=3,
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Display the default information in "pretty format" resulting from
 a run of the "LDF Method" or "Cape Cod Method" –
-a "Development-type" exhibit for Clark's "LDF Method,"
-a "Bornhuetter-Ferguson-type" exhibit for Clark's "Cape Cod Method."</p>
+a "Development-type" exhibit for Clark's "LDF Method",
+a "Bornhuetter-Ferguson-type" exhibit for Clark's "Cape Cod Method".</p>
 <p>As usual, typing the name of such an object at the console
 invokes its <code>print</code> method.</p>
     </div>

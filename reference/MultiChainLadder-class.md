@@ -126,7 +126,7 @@ directly.
 
   `signature(object = "MultiChainLadder")`: Method for function
   `fitted`, to calculate the fitted values in the original triangles.
-  Note that the return value is a list of fitted valued based on the
+  Note that the return value is a list of fitted values based on the
   original scale, not the model scale which is first divided by
   \\Y\_{i,k}^{\delta/2}\\.
 
@@ -168,7 +168,7 @@ directly.
 - rstandard:
 
   `signature(model = "MultiChainLadder")`: S4 generic function and
-  method to extract standardized residuals from a `"MultiChainLadder"`
+  method to extract standardised residuals from a `"MultiChainLadder"`
   object.
 
 - show:
@@ -185,7 +185,7 @@ directly.
   `signature(object = "MultiChainLadder")`: Method for function `vcov`,
   to extract the variance-covariance matrix of a `"MultiChainLadder"`
   object. Note that the result is a list of `Bcov`, that is the
-  variance-covariance matrix of the vectorized \\B\\.
+  variance-covariance matrix of the vectorised \\B\\.
 
 ## Author
 
@@ -194,7 +194,8 @@ Wayne Zhang <actuary_zhang@hotmail.com>
 ## See also
 
 See also
-[`MultiChainLadder`](http://mages.github.io/ChainLadder/reference/MultiChainLadder.md),[`summary,MultiChainLadder-method`](http://mages.github.io/ChainLadder/reference/summary-methods.md)
+[`MultiChainLadder`](http://mages.github.io/ChainLadder/reference/MultiChainLadder.md),
+[`summary,MultiChainLadder-method`](http://mages.github.io/ChainLadder/reference/summary-methods.md)
 and
 [`plot,MultiChainLadder,missing-method`](http://mages.github.io/ChainLadder/reference/plot-methods.md).
 

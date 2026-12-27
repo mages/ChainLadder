@@ -37,7 +37,7 @@ formatted version of the summary.
   (chain-ladder development to date), `Ultimate` (estimated ultimate
   claims cost), `IBNR` (estimated IBNR), `Mack.S.E` (Mack's estimation
   of the standard error of the IBNR), and `CV(IBNR)` (Coefficient of
-  Variance=Mack.S.E/IBNR)
+  Variation=Mack.S.E/IBNR)
 
 - Totals:
 

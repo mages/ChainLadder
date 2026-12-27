@@ -1,7 +1,7 @@
 # Methods for Function plot
 
-Methods for function `plot` to produce different diagonostic plots for
-an object of class "MultiChainLadder".
+Methods for function `plot` to produce different diagnostic plots for an
+object of class "MultiChainLadder".
 
 ## Usage
 
@@ -31,8 +31,8 @@ plot(x, y, which.plot=1:4,
   defaults to 1:4. "1" is the barplot of observed losses and predicted
   IBNR stacked and MSE predictions as error bars; "2" is a trajectory
   plot of the development pattern; "3" is the residual plot of
-  standardized residuals against the fitted values; "4" is the Normal-QQ
-  plot of the standardized residuals. "5" is the "xyplot" of development
+  standardised residuals against the fitted values; "4" is the Normal-QQ
+  plot of the standardised residuals. "5" is the "xyplot" of development
   with confidence intervals for each accident year. Note that "3" and
   "4" are not available for portfolio.
 
@@ -57,7 +57,7 @@ plot(x, y, which.plot=1:4,
 
 - legend.cex:
 
-  plotting parameter to be passes on to `cex` in `legend` if
+  plotting parameter to be passed on to `cex` in `legend` if
   `which.plot=1`.
 
 - ...:
@@ -76,7 +76,7 @@ if (FALSE) { # \dontrun{
 data(liab)
 fit.liab <- MultiChainLadder(liab)
 
-# generate diagonostic plots
+# generate diagnostic plots
 par(mfcol=(c(3,2)))
 plot(fit.liab,which.plot=1:2)
 

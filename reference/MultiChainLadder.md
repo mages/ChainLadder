@@ -48,7 +48,7 @@ MultiChainLadder2(Triangles, mse.method = "Mack", last = 3,
 
 - restrict.regMat:
 
-  a list of matrix specifying parameter restriction matrix for each
+  a list of matrices specifying a parameter restriction matrix for each
   period. This is only used for `model = "GMCL"`. The default value
   `NULL` means no restriction is imposed on the development matrix. For
   example, if there are 3 triangles, there will be 9 parameters in the
@@ -65,7 +65,7 @@ MultiChainLadder2(Triangles, mse.method = "Mack", last = 3,
 - mse.method:
 
   method to estimate the mean square error. It can be either `"Mack"` or
-  `"Independence"`, which are the multivariate generalization of Mack's
+  `"Independence"`, which are the multivariate generalisation of Mack's
   formulas and the conditional re-sampling approach, respectively.
 
 - model:
@@ -99,7 +99,7 @@ MultiChainLadder2(Triangles, mse.method = "Mack", last = 3,
 This function implements multivariate loss reserving models within the
 chain-ladder framework. Two major models are included. One is the
 Multivariate chain-ladder (MCL) model proposed by Prohl and Schmidt
-(2005). This is a direct multivariate generalization of the univariate
+(2005). This is a direct multivariate generalisation of the univariate
 chain-ladder model in that losses from different triangles are assumed
 to be correlated but the mean development in one triangle only depends
 on its past values, not on the observed values from other triangles. In
@@ -124,15 +124,16 @@ triangle. The GMCL model in development period k (from development year
 k to year k+1) is: \$\$Y\_{i,k+1}=A_k + B_k \cdot
 Y\_{i,k}+\epsilon\_{i,k},\$\$ where \\A_k\\ is a column of intercepts
 and \\B_k\\ is the \\N \times N\\ development matrix. By default,
-`MultiChainLadder` sets \\A_k\\ to be zero. This behavior can be changed
-by appropriately specifying the `int` argument. Assumptions for this
-model are: \$\$E(\epsilon\_{i,k}\|Y\_{i,1},\ldots,Y\_{i,I+1-k})=0.\$\$
+`MultiChainLadder` sets \\A_k\\ to be zero. This behaviour can be
+changed by appropriately specifying the `int` argument. Assumptions for
+this model are:
+\$\$E(\epsilon\_{i,k}\|Y\_{i,1},\ldots,Y\_{i,I+1-k})=0.\$\$
 \$\$cov(\epsilon\_{i,k}\|Y\_{i,1},\ldots,Y\_{i,I+1-k})=\Sigma\_{\epsilon\_{i,k}}=D(Y\_{i,k}^{\delta/2})\Sigma_k
 D(Y\_{i,k}^{\delta/2}).\$\$ \$\$\mbox{losses of different accident years
 are independent}.\$\$ \$\$\epsilon\_{i,k} \\ \mbox{are symmetrically
 distributed}.\$\$
 
-The GMCL model structure is generally over-parameterized. Parameter
+The GMCL model structure is generally over-parameterised. Parameter
 restrictions are usually necessary for the estimation to be feasible,
 which can be specified through the `restrict.regMat` argument. We refer
 the users to the documentation for
@@ -140,7 +141,7 @@ the users to the documentation for
 details and the demo of the present function for examples.
 
 In particular, if one restricts the development matrix to be diagonal,
-the GMCL model will reduce to the MCL model. When non-diagonal
+the GMCL model will reduce to the MCL model. When a non-diagonal
 development matrix is used and the GMCL model is applied to paid and
 incurred loss triangles, it can reflect the development relationship
 between the two triangles, as described in Quarg and Mack (2004). The
@@ -165,7 +166,7 @@ and the `restrict.regMat` argument, which imposes parameter restrictions
 on the development matrix.
 
 In using the multivariate methods, we often specify separate univariate
-chain-ladders for the tail periods to stabilize the estimation - there
+chain-ladders for the tail periods to stabilise the estimation - there
 are few data points in the tail and running a multivariate model often
 produces extremely volatile estimates or even fails. In this case, we
 can use the subset operator `"["` defined for class `triangles` to split
@@ -187,7 +188,7 @@ according to the structure indicated in the `type` argument. See the
 
 ## Note
 
-When `MultiChainLadder` or `MultiChainLadder2` fails, the most possible
+When `MultiChainLadder` or `MultiChainLadder2` fails, the most likely
 reason is that there is little or no development in the tail periods.
 That is, the development factor is `1` or almost equal to `1`. In this
 case, the `systemfit` function may fail even for `fit.method = "OLS"`,
@@ -199,9 +200,9 @@ Also, we recommend the use of `MultiChainLadder2` over
 `MultiChainLadder`. The function `MultiChainLadder2` meets the need for
 most applications, is relatively easy to use and produces more stable
 but very similar results to `MultiChainLadder`. Use `MultiChainLadder`
-only when non-standard situation arises, e.g., when different parameter
-restrictions are needed for different periods. See the demo for such
-examples.
+only when a non-standard situation arises, e.g., when different
+parameter restrictions are needed for different periods. See the demo
+for such examples.
 
 ## Value
 
@@ -295,7 +296,7 @@ Merz M, Wüthrich M (2008). Prediction error of the multivariate chain
 ladder reserving method, *North American Actuarial Journal*, 12, No.2,
 175-197.
 
-Zhang Y (2010). A general multivariate chain-ladder model.*Insurance:
+Zhang Y (2010). A general multivariate chain-ladder model. *Insurance:
 Mathematics and Economics*, 46, pp. 588-599.
 
 Zhang Y (2010). Prediction error of the general multivariate chain
@@ -460,14 +461,14 @@ for (i in 1:5){
 }
 
 # The following fits an MCL model with intercepts for years 1:7
-# and separate chain-ladder models for the rest periods
+# and separate chain-ladder models for the remaining periods
 f1 <- MultiChainLadder2(auto, type = "MCL+int")
 
 # compare with the model without intercepts through residual plots
 f0 <- MultiChainLadder2(auto, type = "MCL")
 
 parold <- par(mfrow = c(2, 3), mar = c(3, 3, 2, 1))
-mt <- list(c("Personal Paid", "Personal Incured", "Commercial Paid"))
+mt <- list(c("Personal Paid", "Personal Incurred", "Commercial Paid"))
 plot(f0, which.plot = 3, main = mt)
 plot(f1, which.plot = 3, main = mt)
 par(parold)

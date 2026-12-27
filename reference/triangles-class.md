@@ -1,6 +1,6 @@
 # S4 Class "triangles"
 
-This is a S4 class that has "list" in the data part. This class is
+This is an S4 class that has "list" in the data part. This class is
 created to facilitate validation and extraction of data.
 
 ## Objects from the Class
@@ -78,7 +78,7 @@ distance 2.
 
   `signature(x = "triangles")`: Method to get the dimensions. The return
   value is a vector of length 3, where the first element is the number
-  of triangles, the sencond is the number of accident years, and the
+  of triangles, the second is the number of accident years, and the
   third is the number of development years.
 
 - cbind2:

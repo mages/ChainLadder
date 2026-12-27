@@ -1,6 +1,6 @@
 # Clark LDF method
 
-Analyze loss triangle using Clark's LDF (loss development factor)
+Analyse loss triangle using Clark's LDF (loss development factor)
 method.
 
 ## Usage
@@ -61,7 +61,7 @@ ClarkLDF(Triangle, cumulative = TRUE, maxage = Inf,
 
 - G:
 
-  A `character` scalar identifying the "growth function." The two growth
+  A `character` scalar identifying the "growth function". The two growth
   functions defined at this time are "loglogistic" (the default) and
   "weibull".
 
@@ -72,16 +72,16 @@ development periods in a loss triangle are independent. He assumes that
 the expected value of an incremental loss is equal to the *theoretical*
 expected ultimate loss (**U**) (by origin year) times the change in the
 *theoretical* underlying growth function over the development period.
-Clark models the growth function, also called the percent of ultimate,
-by either the loglogistic function (a.k.a., "the inverse power curve")
-or the weibull function. Clark completes his incremental loss model by
-wrapping the expected values within an overdispersed poisson (ODP)
-process where the "scale factor" sigma^2 is assumed to be a known
+Clark models the growth function, also called the percentage of
+ultimate, by either the loglogistic function (a.k.a., "the inverse power
+curve") or the weibull function. Clark completes his incremental loss
+model by wrapping the expected values within an overdispersed poisson
+(ODP) process where the "scale factor" sigma^2 is assumed to be a known
 constant for all development periods.
 
 The parameters of Clark's "LDF method" are therefore: U, and omega and
 theta (the parameters of the **loglogistic** and **weibull** growth
-functions). Finally, Clark uses maximum likelihood to parameterize his
+functions). Finally, Clark uses maximum likelihood to parameterise his
 model, uses the ODP process to estimate process risk, and uses the
 Cramer-Rao theorem and the "delta method" to estimate parameter risk.
 
@@ -93,8 +93,8 @@ below).
 ## Value
 
 A `list` of class "ClarkLDF" with the components listed below. ("Key" to
-naming convention: all caps represent parameters; mixed case represent
-origin-level amounts; all-lower-case represent observation-level
+naming convention: all caps represent parameters; mixed case represents
+origin-level amounts; all-lower-case represents observation-level
 (origin, development age) results.)
 
 - method:
@@ -217,7 +217,7 @@ origin-level amounts; all-lower-case represent observation-level
 
 - stdresid:
 
-  the standardized residuals for each observed incremental loss (=
+  the standardised residuals for each observed incremental loss (=
   residuals/sqrt(sigma2\*fitted), referred to as "normalized residuals"
   in Clark's paper; see p. 62)
 
@@ -316,7 +316,7 @@ ClarkLDF(X, maxage=240)
 # a 4-5% increase of the overall CV.
 x <- ClarkLDF(GenIns, maxage=Inf)
 y <- ClarkLDF(X, maxage=Inf)
-# Percent change in the bottom line CV:
+# Percentage change in the bottom line CV:
 (tail(y$Table65$TotalCV, 1) - tail(x$Table65$TotalCV, 1)) / tail(x$Table65$TotalCV, 1)
 #> numeric(0)
 ```

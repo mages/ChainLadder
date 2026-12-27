@@ -11,7 +11,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,8 +58,8 @@
     A (mxn)-matrix \(C_{ik}\)
     which is filled for \(k \leq n+1-i; i=1,\ldots,m; m\geq n \), see
     <code><a href="qpaid.html">qpaid</a></code> for how to use (mxn)-development triangles with
-    m&lt;n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).</p></dd>
+    m&lt;n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).</p></dd>
 
   <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
 <dd><p>weights. Default: 1, which sets the weights for all
@@ -94,14 +94,14 @@
     If <code>tail=FALSE</code> no tail factor will be applied, if <code>tail=TRUE</code>
     a tail factor will be estimated via a linear extrapolation of
     \(log(chain-ladder factors - 1)\), if <code>tail</code> is a numeric
-    value than this value will be used instead.</p></dd>
+    value then this value will be used instead.</p></dd>
 
   <dt id="arg-tail-se">tail.se<a class="anchor" aria-label="anchor" href="#arg-tail-se"></a></dt>
 <dd><p>defines how the standard error of the tail factor is estimated. Only needed if
     a tail factor &gt; 1 is provided. Default is <code>NULL</code>. If
     <code>tail.se</code> is <code>NULL</code>, <code>tail.se</code> is estimated via
     "log-linear" regression, if <code>tail.se</code> is a numeric
-    value than this value will be used instead.</p></dd>
+    value then this value will be used instead.</p></dd>
 
   <dt id="arg-tail-sigma">tail.sigma<a class="anchor" aria-label="anchor" href="#arg-tail-sigma"></a></dt>
 <dd><p>defines how to estimate individual tail variability. Only needed if
@@ -109,7 +109,7 @@
     Default is <code>NULL</code>. If <code>tail.sigma</code> is <code>NULL</code>,
     <code>tail.sigma</code>
     is estimated via "log-linear" regression, if <code>tail.sigma</code> is a numeric
-    value than this value will be used instead</p></dd>
+    value then this value will be used instead.</p></dd>
 
   <dt id="arg-mse-method">mse.method<a class="anchor" aria-label="anchor" href="#arg-mse-method"></a></dt>
 <dd><p>method used for the recursive estimate of the parameter risk component
@@ -223,8 +223,7 @@
     <p><cite>Thomas Mack. Distribution-free calculation of the standard error of chain ladder reserve estimates. <em>Astin Bulletin</em>. Vol. 23. No 2. 1993. pp.213:225</cite></p>
 <p><cite>Thomas Mack. The standard error of chain ladder reserve estimates: Recursive calculation and inclusion of a tail factor. <em>Astin Bulletin</em>. Vol. 29. No 2. 1999. pp.361:366</cite></p>
 <p><cite>Murphy, Daniel M. Unbiased Loss Development
-Factors. <em>Proceedings of the Casualty Actuarial Society Casualty
-Actuarial Society</em> - Arlington, Virginia 1994: LXXXI 154-222</cite></p>
+Factors. <em>Proceedings of the Casualty Actuarial Society</em> - Arlington, Virginia 1994: LXXXI 154-222</cite></p>
 <p><cite>Buchwalder, Bühlmann, Merz, and Wüthrich.
   The Mean Square Error of Prediction in the Chain Ladder Reserving Method
   (Mack and Murphy Revisited).
@@ -242,20 +241,20 @@ Actuarial Society</em> - Arlington, Virginia 1994: LXXXI 154-222</cite></p>
   General Insurance (with discussion), <em>British Actuarial Journal</em>
   8, III. 2002</cite></p>
 <p><cite>Barnett and Zehnwirth. Best estimates for reserves. Proceedings
-    of the CAS, LXXXVI I(167), November 2000.</cite></p>
+    of the CAS, LXXXVII(167), November 2000.</cite></p>
 <p><!-- % ~Make other sections like Warning with \section{Warning }{....} ~ --></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>See also <code><a href="qpaid.html">qpaid</a></code> for dealing with non-square triangles,
   <code><a href="chainladder.html">chainladder</a></code> for the underlying chain-ladder method,
-  <code><a href="dfCorTest.html">dfCorTest</a></code> to check for Calendar Year Effect,
-  <code><a href="cyEffTest.html">cyEffTest</a></code> to check for Development Factor Correlation,
+  <code><a href="dfCorTest.html">dfCorTest</a></code> to check for Development Factor Correlation,
+  <code><a href="cyEffTest.html">cyEffTest</a></code> to check for Calendar Year Effect,
   <code><a href="summary.MackChainLadder.html">summary.MackChainLadder</a></code>,
   <code><a href="quantile.MackChainLadder.html">quantile.MackChainLadder</a></code>,
   <code><a href="plot.MackChainLadder.html">plot.MackChainLadder</a></code> and
   <code><a href="residuals.MackChainLadder.html">residuals.MackChainLadder</a></code> displaying results,
-  <code><a href="CDR.html">CDR.MackChainLadder</a></code> for the one year claims development result.</p></div>
+  <code><a href="CDR.html">CDR.MackChainLadder</a></code> for the one-year claims development result.</p></div>
     </div>
 
     <div class="section level2">

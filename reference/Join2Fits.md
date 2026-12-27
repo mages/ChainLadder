@@ -2,7 +2,8 @@
 
 This function is created to facilitate the fitting of the multivariate
 functions when specifying different models in two different development
-periods, especially when separate chain-ladder is used in later periods.
+periods, especially when separate chain-ladder models are used in later
+periods.
 
 ## Usage
 

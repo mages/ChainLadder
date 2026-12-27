@@ -1,6 +1,6 @@
 # Join Model Fit and Mse Estimation
 
-This function combines first momoent estimation from fitted regression
+This function combines first moment estimation from fitted regression
 models and second moment estimation from `Mse` method to construct an
 object of class "MultiChainLadder", for which a variety of methods are
 defined, such as `summary` and `plot`.

@@ -34,7 +34,7 @@ as.LongTriangle(Triangle, varnames = names(dimnames(Triangle)),
 
 ## Details
 
-Unlike the as.data.frame.triangle method, and Unlike the 'melt' method
+Unlike the as.data.frame.triangle method, and unlike the 'melt' method
 in the 'reshape2' package, this function returns a data.frame where the
 rownames and colnames of Triangle are stored as *factors*. This can be a
 critical feature when the order of the levels of the columns is

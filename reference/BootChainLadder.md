@@ -18,8 +18,8 @@ BootChainLadder(Triangle, R = 999, process.distr=c("gamma", "od.pois"), seed = N
   for \\k \le n+1-i; i=1,\ldots,m; m\ge n \\. See
   [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
   how to use (mxn)-development triangles with m\<n, say higher
-  development period frequency (e.g quarterly) than origin period
-  frequency (e.g accident years).
+  development period frequency (e.g. quarterly) than origin period
+  frequency (e.g. accident years).
 
 - R:
 
@@ -38,7 +38,7 @@ BootChainLadder(Triangle, R = 999, process.distr=c("gamma", "od.pois"), seed = N
 ## Details
 
 The `BootChainLadder` function uses a two-stage bootstrapping/simulation
-approach. In the first stage an ordinary chain-ladder methods is applied
+approach. In the first stage an ordinary chain-ladder method is applied
 to the cumulative claims triangle. From this we calculate the scaled
 Pearson residuals which we bootstrap R times to forecast future
 incremental claims payments via the standard chain-ladder method. In the
@@ -70,11 +70,11 @@ BootChainLadder gives a list with the following elements back:
 
 - IBNR.ByOrigin:
 
-  array of dimension `c(m,1,R)` with the modeled IBNRs by origin period
+  array of dimension `c(m,1,R)` with the modelled IBNRs by origin period
 
 - IBNR.Triangles:
 
-  array of dimension `c(m,n,R)` with the modeled IBNR development
+  array of dimension `c(m,n,R)` with the modelled IBNR development
   triangles
 
 - IBNR.Totals:
@@ -118,7 +118,7 @@ See also
 [`plot.BootChainLadder`](http://mages.github.io/ChainLadder/reference/plot.BootChainLadder.md)
 displaying results and finally
 [`CDR.BootChainLadder`](http://mages.github.io/ChainLadder/reference/CDR.md)
-for the one year claims development result.
+for the one-year claims development result.
 
 ## Examples
 

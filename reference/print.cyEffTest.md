@@ -21,7 +21,7 @@ print(x, ...)
 
 ## Details
 
-`print.cyEffTest` show the print of a `cyEffTest` object.
+`print.cyEffTest` shows the print of a `cyEffTest` object.
 
 ## Value
 

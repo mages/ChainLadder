@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,8 +51,8 @@
     A (mxn)-matrix \(C_{ik}\)
     which is filled for \(k \leq n+1-i; i=1,\ldots,m; m\geq n \), see
     <code><a href="qpaid.html">qpaid</a></code> for how to use (mxn)-development triangles with
-    m&lt;n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).</p></dd>
+    m&lt;n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).</p></dd>
 
   <dt id="arg-rate">rate<a class="anchor" aria-label="anchor" href="#arg-rate"></a></dt>
 <dd><p>Inflation rate to be applied to the triangle according to an exponential model</p></dd>
@@ -64,7 +64,7 @@
   development factors to changes in the adequacy level of case reserves increases
   significantly for the long-tail lines. In particular, if the adequacy of the case reserve
   is changing, the estimates of ultimate losses based on reported claims could be severely distorted.
-  The function deflates the amounts of latest diagonal to each diagonal of the triangle according to the inflation rate provided,
+  The function deflates the amounts of the latest diagonal to each diagonal of the triangle according to the inflation rate provided,
   considering an exponential model.
   The purpose of restating the amounts is to have each diagonal in the triangle at the same level as
   the latest diagonal (i.e. latest valuation).
@@ -86,7 +86,7 @@
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>See also <code><a href="qpaid.html">qpaid</a></code> for dealing with non-square triangles,
-  <code><a href="checkTriangleInflation.html">checkTriangleInflation</a></code> to check Y-o-Y Triangle Inflation Rates,</p></div>
+  <code><a href="checkTriangleInflation.html">checkTriangleInflation</a></code> to check Y-o-Y Triangle Inflation Rates.</p></div>
     </div>
 
     <div class="section level2">
@@ -95,11 +95,11 @@
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">avg</span> <span class="op">&lt;-</span> <span class="va">MedMal</span><span class="op">$</span><span class="va">MedMalOutstanding</span> <span class="op">/</span> <span class="va">MedMal</span><span class="op">$</span><span class="va">MedMalOpen</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Select a rate of 15% and inflate the average =/S Triangle</span></span></span>
+<span class="r-in"><span><span class="co"># Select a rate of 15% and inflate the average O/S Triangle</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">inflated_tr</span> <span class="op">&lt;-</span> <span class="fu">inflateTriangle</span><span class="op">(</span>Triangle <span class="op">=</span> <span class="va">avg</span>, rate <span class="op">=</span> <span class="fl">.15</span><span class="op">)</span> </span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Multiply it by open claims and add paymnets to calulate the adjusted Reported Claims Trinagle</span></span></span>
+<span class="r-in"><span><span class="co"># Multiply it by open claims and add payments to calculate the adjusted Reported Claims Triangle</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">adj_reported</span> <span class="op">&lt;-</span> <span class="va">inflated_tr</span> <span class="op">*</span> <span class="va">MedMal</span><span class="op">$</span><span class="va">MedMalOpen</span> <span class="op">+</span> <span class="va">MedMal</span><span class="op">$</span><span class="va">MedMalPaid</span></span></span>
 <span class="r-in"><span></span></span>

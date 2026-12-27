@@ -18,8 +18,8 @@ inflateTriangle(Triangle, rate)
   \\k \leq n+1-i; i=1,\ldots,m; m\geq n \\, see
   [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
   how to use (mxn)-development triangles with m\<n, say higher
-  development period frequency (e.g quarterly) than origin period
-  frequency (e.g accident years).
+  development period frequency (e.g. quarterly) than origin period
+  frequency (e.g. accident years).
 
 - rate:
 
@@ -33,8 +33,8 @@ development factors to changes in the adequacy level of case reserves
 increases significantly for the long-tail lines. In particular, if the
 adequacy of the case reserve is changing, the estimates of ultimate
 losses based on reported claims could be severely distorted. The
-function deflates the amounts of latest diagonal to each diagonal of the
-triangle according to the inflation rate provided, considering an
+function deflates the amounts of the latest diagonal to each diagonal of
+the triangle according to the inflation rate provided, considering an
 exponential model. The purpose of restating the amounts is to have each
 diagonal in the triangle at the same level as the latest diagonal (i.e.
 latest valuation). Ideally the metrics that should be restated are
@@ -61,7 +61,7 @@ See also
 [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
 dealing with non-square triangles,
 [`checkTriangleInflation`](http://mages.github.io/ChainLadder/reference/checkTriangleInflation.md)
-to check Y-o-Y Triangle Inflation Rates,
+to check Y-o-Y Triangle Inflation Rates.
 
 ## Examples
 
@@ -70,11 +70,11 @@ to check Y-o-Y Triangle Inflation Rates,
 
 avg <- MedMal$MedMalOutstanding / MedMal$MedMalOpen
 
-# Select a rate of 15% and inflate the average =/S Triangle
+# Select a rate of 15% and inflate the average O/S Triangle
 
 inflated_tr <- inflateTriangle(Triangle = avg, rate = .15) 
 
-# Multiply it by open claims and add paymnets to calulate the adjusted Reported Claims Trinagle
+# Multiply it by open claims and add payments to calculate the adjusted Reported Claims Triangle
 
 adj_reported <- inflated_tr * MedMal$MedMalOpen + MedMal$MedMalPaid
 

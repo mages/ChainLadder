@@ -1,4 +1,4 @@
-# Run off triangles of accumulated paid and incurred claims data.
+# Run-off triangles of accumulated paid and incurred claims data.
 
 Run-off triangles based on a fire portfolio
 

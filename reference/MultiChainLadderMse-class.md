@@ -1,6 +1,6 @@
 # Class "MultiChainLadderMse"
 
-This class is used to define the structure in storing the MSE results.
+This class is used to define the structure for storing the MSE results.
 
 ## Objects from the Class
 
@@ -47,7 +47,7 @@ Wayne Zhang <actuary_zhang@hotmail.com>
 
 ## See also
 
-See Also
+See also
 [`MultiChainLadder`](http://mages.github.io/ChainLadder/reference/MultiChainLadder-class.md)
 and
 [`Mse`](http://mages.github.io/ChainLadder/reference/Mse-methods.md).

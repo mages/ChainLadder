@@ -76,7 +76,7 @@ back.
 - Totals:
 
   data frame with total summary/mean/quantile statistics for all origin
-  period
+  periods
 
 ## Author
 

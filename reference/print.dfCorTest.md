@@ -21,7 +21,7 @@ print(x, ...)
 
 ## Details
 
-`print.dfCorTest` show the print of a `dfCorTest` object.
+`print.dfCorTest` shows the print of a `dfCorTest` object.
 
 ## Value
 

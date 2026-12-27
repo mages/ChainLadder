@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,8 +53,8 @@
 	period, use transpose otherwise.  A (mxn)-matrix \(C_{ik}\)
     which is filled for \(k \le n+1-i; i=1,\ldots,m; m\ge n \). See
     <code><a href="qpaid.html">qpaid</a></code> for how to use (mxn)-development triangles with
-    m&lt;n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).</p></dd>
+    m&lt;n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).</p></dd>
 
   <dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
 <dd><p>the number of bootstrap replicates.</p></dd>
@@ -72,7 +72,7 @@
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The <code>BootChainLadder</code> function uses a two-stage
   bootstrapping/simulation approach. In the first stage an ordinary
-  chain-ladder methods is applied to the cumulative claims triangle.
+  chain-ladder method is applied to the cumulative claims triangle.
   From this we calculate the scaled Pearson residuals which we bootstrap
   R times to forecast future incremental claims payments via the
   standard chain-ladder method.
@@ -98,11 +98,11 @@
 <dd><p>array of dimension <code>c(m,n,R)</code> with the simulated claims</p></dd>
 	
   <dt>IBNR.ByOrigin</dt>
-<dd><p>array of dimension <code>c(m,1,R)</code> with the modeled
+<dd><p>array of dimension <code>c(m,1,R)</code> with the modelled
     IBNRs by origin period</p></dd>
 
   <dt>IBNR.Triangles</dt>
-<dd><p>array of dimension <code>c(m,n,R)</code> with the modeled
+<dd><p>array of dimension <code>c(m,n,R)</code> with the modelled
     IBNR development triangles</p></dd>
 
   <dt>IBNR.Totals</dt>
@@ -141,7 +141,7 @@
     <div class="dont-index"><p>See also
 <code><a href="summary.BootChainLadder.html">summary.BootChainLadder</a></code>,
 <code><a href="plot.BootChainLadder.html">plot.BootChainLadder</a></code> displaying results and finally
-  <code><a href="CDR.html">CDR.BootChainLadder</a></code> for the one year claims development result.</p></div>
+  <code><a href="CDR.html">CDR.BootChainLadder</a></code> for the one-year claims development result.</p></div>
     </div>
 
     <div class="section level2">

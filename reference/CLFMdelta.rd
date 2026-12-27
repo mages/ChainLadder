@@ -15,7 +15,7 @@ with an input vector of 'selected' development age-to-age factors."><meta proper
 
     <a class="navbar-brand me-2" href="../index.html">ChainLadder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,15 +62,15 @@ CLFMdelta(Triangle, selected, tolerance = .0005, ...)</code></pre></div>
 <dd><p>cumulative claims triangle.  A (mxn)-matrix \(C_{ik}\)
     which is filled for \(k \leq n+1-i; i=1,\ldots,m; m\geq n \), see
     <code><a href="qpaid.html">qpaid</a></code> for how to use (mxn)-development triangles with
-    m&lt;n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).</p></dd>
+    m&lt;n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).</p></dd>
 
   <dt id="arg-selected">selected<a class="anchor" aria-label="anchor" href="#arg-selected"></a></dt>
 <dd><p>a vector of selected age-to-age factors or "link ratios",
     one for each development period of 'Triangle'</p></dd>
 
   <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
-<dd><p>a 'tolerance' parameters. Default: .0005;
+<dd><p>a 'tolerance' parameter. Default: .0005;
     for each element of 'selected'
     a solution 'delta' will be found – if possible –
     so that the chainladder model indexed by
@@ -102,7 +102,7 @@ volume weighted average and corresponds to <code>delta = 1</code> in the call
 to that function;
 <code>delta = 2</code> produces the simple average; and
 <code>delta = 0</code> produces the "regression average", i.e.,
-the slope of a regression line fit to the data
+the slope of a regression line fitted to the data
 and running through the origin.
 By convention, if the <code>selected</code> value corresponds to
 the volume-weighted average, the simple average, or the regression average,

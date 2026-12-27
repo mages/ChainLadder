@@ -27,7 +27,7 @@ summary(object, portfolio=NULL,...)
 
 ## Details
 
-`summary` calculations the summary statistics for each triangle and the
+`summary` calculates the summary statistics for each triangle and the
 whole portfolio from `portfolio`. `portfolio` defaults to the sum of all
 input triangles. It can also be specified as "i+j" format, which means
 the sum of the i-th and j-th triangle as portfolio. For example, `"1+3"`
@@ -104,7 +104,7 @@ The `summary` function returns an object of class
 
 - rstandard:
 
-  standardized residuals
+  standardised residuals
 
 - fitted.values:
 
@@ -116,7 +116,7 @@ The `summary` function returns an object of class
 
 - model.summary:
 
-  summary statistics for the cofficients including p-values
+  summary statistics for the coefficients including p-values
 
 - portfolio:
 
@@ -128,7 +128,7 @@ Wayne Zhang <actuary_zhang@hotmail.com>
 
 ## See also
 
-See Also
+See also
 [`MultiChainLadder`](http://mages.github.io/ChainLadder/reference/MultiChainLadder.md)
 
 ## Examples

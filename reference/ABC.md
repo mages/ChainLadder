@@ -1,6 +1,6 @@
-# Run off triangle of accumulated claims data
+# Run-off triangle of accumulated claims data
 
-Run-off triangle of a worker's compensation portfolio of a large company
+Run-off triangle of a workers' compensation portfolio of a large company
 
 ## Usage
 

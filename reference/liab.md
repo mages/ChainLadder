@@ -1,4 +1,4 @@
-# Run off triangle of accumulated claim data
+# Run-off triangle of accumulated claim data
 
 Run-off triangles of General Liability and Auto Liability.
 

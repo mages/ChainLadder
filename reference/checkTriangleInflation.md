@@ -18,8 +18,8 @@ checkTriangleInflation(Triangle)
   filled for \\k \leq n+1-i; i=1,\ldots,m; m\geq n \\, see
   [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
   how to use (mxn)-development triangles with m\<n, say higher
-  development period frequency (e.g quarterly) than origin period
-  frequency (e.g accident years).
+  development period frequency (e.g. quarterly) than origin period
+  frequency (e.g. accident years).
 
 ## Details
 
@@ -45,10 +45,10 @@ rather than an actual increase in the inflation level.
 
 If the level of inflation is material, it would be necessary to adjust
 each cell in the triangle.  
-This is to to have each diagonal in the triangle at the same level as
-the latest diagonal (i.e. latest valuation). This adjustment would
-prevent distortions in the estimates caused by inflation and not by
-actual variations in the claim experience.
+This is to have each diagonal in the triangle at the same level as the
+latest diagonal (i.e. latest valuation). This adjustment would prevent
+distortions in the estimates caused by inflation and not by actual
+variations in the claim experience.
 
 ## Value
 
@@ -79,7 +79,7 @@ See also
 [`qpaid`](http://mages.github.io/ChainLadder/reference/qpaid.md) for
 dealing with non-square triangles,
 [`inflateTriangle`](http://mages.github.io/ChainLadder/reference/inflateTriangle.md)
-to inflate a triangle based on an inflation rate,
+to inflate a triangle based on an inflation rate.
 
 ## Examples
 
@@ -113,5 +113,5 @@ print(test)
 #> R2     0.7995755 0.8946321 0.8578738 0.9405004 0.9887844 0.9831351 1.000000
 #> Points 8.0000000 7.0000000 6.0000000 5.0000000 4.0000000 3.0000000 2.000000
 # There is an inflation level equal to .15 at the first development period. It would be 
-# appropriate to adjust the triangle before proceeding with any estimate method.
+# appropriate to adjust the triangle before proceeding with any estimation method.
 ```
