@@ -2,7 +2,7 @@
 \alias{MCLpaid}
 \alias{MCLincurred}
 \docType{data}
-\title{Run off triangles of accumulated paid and incurred claims data.}
+\title{Run-off triangles of accumulated paid and incurred claims data.}
 \description{Run-off triangles based on a fire portfolio}
 \usage{data(MCLpaid)
 data(MCLincurred)}

@@ -4,7 +4,7 @@
 %- Also NEED an '\alias' for EACH other topic documented here.
 \title{ quantile function for Mack-chain-ladder }
 \description{
-  \code{quantile} methods for a \code{MackChainLadder} object
+  \code{quantile} method for a \code{MackChainLadder} object
 }
 \usage{
 
@@ -24,7 +24,7 @@
 \details{
 Reserves at the desired quantile using the Cornish-Fisher expansion. 
 
-The Cornish-Fisher expansion relies on the first three moments of the reserve risk distribution: The Best estimate resulting from the Chain-Ladder projection, the Mack standard deviation and the skewness of the distribution (for skewness estimation, see references below).
+The Cornish-Fisher expansion relies on the first three moments of the reserve risk distribution: the best estimate resulting from the Chain-Ladder projection, the Mack standard deviation and the skewness of the distribution (for skewness estimation, see references below).
 
 The quantile estimation requires only that the standard Mack assumptions are met.
 

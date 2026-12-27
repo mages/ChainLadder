@@ -4,7 +4,7 @@
 Clark Cape Cod method
 }
 \description{
-Analyze loss triangle using Clark's Cape Cod method.
+Analyse loss triangle using Clark's Cape Cod method.
 }
 \usage{
 ClarkCapeCod(Triangle, Premium, cumulative = TRUE, maxage = Inf, 
@@ -63,7 +63,7 @@ in the "ages" of the triangle,
 with a warning if not all differences are equal.
 }
   \item{G}{
-A \code{character} scalar identifying the "growth function."
+A \code{character} scalar identifying the "growth function".
 The two growth functions defined at this time are "loglogistic"
 (the default)
 and "weibull".
@@ -78,7 +78,7 @@ equal to the \emph{theoretical} expected loss ratio (\bold{ELR})
 times the on-level premium for the origin year
 times the change in the \emph{theoretical}
 underlying growth function over the development period.
-Clark models the growth function, also called the percent of ultimate,
+Clark models the growth function, also called the percentage of ultimate,
 by either the loglogistic function (a.k.a., "the inverse power curve") 
 or the weibull function.
 Clark completes his incremental loss model 
@@ -96,7 +96,7 @@ omega
 and 
 theta
 (the parameters of the \bold{loglogistic} and \bold{weibull} growth functions).
-Finally, Clark uses maximum likelihood to parameterize his model,
+Finally, Clark uses maximum likelihood to parameterise his model,
 uses the ODP process to estimate process risk, and
 uses the Cramer-Rao theorem and the "delta method" to estimate parameter risk.
 
@@ -108,8 +108,8 @@ reasonableness of the model relative to the actual data
 \value{
 A \code{list} of class "ClarkLDF" with the components listed below.
 ("Key" to naming convention: all caps represent parameters;
-mixed case represent origin-level amounts;
-all-lower-case represent observation-level (origin, development age) results.)
+mixed case represents origin-level amounts;
+all-lower-case represents observation-level (origin, development age) results.)
 
     \item{method}{"CapeCod"}
     \item{growthFunction}{name of the growth function}
@@ -138,7 +138,7 @@ all-lower-case represent observation-level (origin, development age) results.)
         CurrentAge.used}
     \item{GrowthFunctionMAXAGE}{value of the growth function as of the
         MAXAGE.used}
-    \item{FutureGrowthFactor}{the ("unreported" or "unpaid") percent of
+    \item{FutureGrowthFactor}{the ("unreported" or "unpaid") percentage of
         ultimate loss that has yet to be recorded}
     \item{SIGMA2}{the estimate of the sigma^2 parameter}
     \item{Ldf}{the "to-ultimate" loss development factor
@@ -156,7 +156,7 @@ all-lower-case represent observation-level (origin, development age) results.)
         (the "mu's" of Clark's paper)}
     \item{residuals}{the actual minus fitted value for 
         each observed incremental loss}
-    \item{stdresid}{ the standardized residuals for 
+    \item{stdresid}{ the standardised residuals for 
         each observed incremental loss
         (= residuals/sqrt(sigma2*fitted), 
         referred to as "normalized residuals" in Clark's paper; see p. 62)}
@@ -206,15 +206,15 @@ ClarkCapeCod(GenIns, Premium=1000000, maxage=20)
 # if it occurs with real data.
 Y <- ClarkCapeCod(qincurred, Premium=1250+150*0:11, G="weibull")
 
-# The plot of the standardized residuals by age indicates that the more
+# The plot of the standardised residuals by age indicates that the more
 # mature observations are more loosely grouped than the less mature, just
-# the opposite of the behavior under the loglogistic curve.
-# This suggests that the model might be improved by analyzing the Triangle 
+# the opposite of the behaviour under the loglogistic curve.
+# This suggests that the model might be improved by analysing the Triangle 
 # in two different "blocks": less mature vs. more mature. 
 # The QQ-plot shows that the tails of the empirical distribution of
-# standardized residuals are "fatter" than a standard normal. 
+# standardised residuals are "fatter" than a standard normal. 
 # The fact that the p-value is essentially zero says that there is 
-# virtually no chance that the standardized residuals could be 
+# virtually no chance that the standardised residuals could be 
 # considered draws from a standard normal random variable.
 # The overall conclusion is that Clark's ODP-based CapeCod model with 
 # the weibull growth function does not match up well with the qincurred 

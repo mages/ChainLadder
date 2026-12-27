@@ -40,8 +40,8 @@ further arguments passed to \code{print}
 \details{
 Display the default information in "pretty format" resulting from 
 a run of the "LDF Method" or "Cape Cod Method" --
-a "Development-type" exhibit for Clark's "LDF Method," 
-a "Bornhuetter-Ferguson-type" exhibit for Clark's "Cape Cod Method."
+a "Development-type" exhibit for Clark's "LDF Method", 
+a "Bornhuetter-Ferguson-type" exhibit for Clark's "Cape Cod Method".
 
 As usual, typing the name of such an object at the console
 invokes its \code{print} method.

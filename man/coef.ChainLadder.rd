@@ -1,10 +1,9 @@
 \name{coef.ChainLadder}
 \alias{coef.ChainLadder}
 %- Also NEED an '\alias' for EACH other topic documented here.
-\title{ Extract residuals of a ChainLadder model }
+\title{ Extract coefficients of a ChainLadder model }
 \description{
-  Extract residuals of a \code{\link{MackChainLadder}} model by 
-  origin-, calendar- and development period.
+  Extract age-to-age factor coefficients of a \code{\link{chainladder}} model.
 }
 \usage{
 \method{coef}{ChainLadder}(object, ...)
@@ -29,7 +28,7 @@
 %
 % ~Make other sections like Warning with \section{Warning }{....} ~
 %}
-\seealso{ See Also \code{\link{chainladder}} }
+\seealso{ See also \code{\link{chainladder}} }
 
 \examples{
 

@@ -38,8 +38,8 @@ Objects can be created by calls of the form \code{new("MultiChainLadderSummary",
 \section{Methods}{
   \describe{
     \item{$}{\code{signature(x = "MultiChainLadderSummary")}: Method for primitive function \code{"$"}. It extracts a slot of \code{x} with a specified slot name, just as in list. }
-    \item{[[}{\code{signature(x = "MultiChainLadderSummary", i = "numeric", j = "missing")}: Method for primitive function \code{"[["}. It extracts the i-th slot of a \code{"MultiChainLadder"} object, just as in list. \code{i} could be a vetor. }
-    \item{[[}{\code{signature(x = "MultiChainLadderSummary", i = "character", j = "missing")}: Method for primitive function \code{"[["}. It extracts the slots of a \code{"MultiChainLadder"} object with names in \code{i}, just as in list. \code{i} could be a vetor. }
+    \item{[[}{\code{signature(x = "MultiChainLadderSummary", i = "numeric", j = "missing")}: Method for primitive function \code{"[["}. It extracts the i-th slot of a \code{"MultiChainLadder"} object, just as in list. \code{i} could be a vector. }
+    \item{[[}{\code{signature(x = "MultiChainLadderSummary", i = "character", j = "missing")}: Method for primitive function \code{"[["}. It extracts the slots of a \code{"MultiChainLadder"} object with names in \code{i}, just as in list. \code{i} could be a vector. }
     \item{names}{\code{signature(x = "MultiChainLadderSummary")}:  Method for function \code{names}, which returns the slot names of a \code{"MultiChainLadder"} object. }
     \item{show}{\code{signature(object = "MultiChainLadderSummary")}: Method for \code{show}. }
 	 }

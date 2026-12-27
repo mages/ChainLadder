@@ -8,7 +8,7 @@
 \alias{residCor,MultiChainLadder-method}
 \title{ Generic function for residCov and residCor}
 \description{
- \code{residCov} and  \code{residCov} are a generic functions to extract residual covariance and residual correlation from a system of fitted regressions respectively. 
+ \code{residCov} and \code{residCor} are generic functions to extract residual covariance and residual correlation from a system of fitted regressions respectively. 
 
 }
 

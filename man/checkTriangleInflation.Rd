@@ -15,8 +15,8 @@ checkTriangleInflation(Triangle)
     A (mxn)-matrix \eqn{C_{ik}} 
     which is filled for \eqn{k \leq n+1-i; i=1,\ldots,m; m\geq n }, see
     \code{\link{qpaid}} for how to use (mxn)-development triangles with
-    m<n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).}
+    m<n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).}
 }
 \details{
   The sensitivity of projections of ultimate losses based on incurred loss
@@ -32,7 +32,7 @@ Fitting such a model on the average level of the case outstanding (or any other 
 It is necessary to check the inflation on average amounts, otherwise the estimates may be distorted due to an increase in the number of claims rather than an actual increase in the inflation level.
 
 If the level of inflation is material, it would be necessary to adjust each cell in the triangle.\cr 
-  This is to to have each diagonal in the triangle at the same level as the latest diagonal (i.e. latest valuation). This adjustment would prevent distortions in the estimates caused by inflation and not by actual variations in the claim experience.
+  This is to have each diagonal in the triangle at the same level as the latest diagonal (i.e. latest valuation). This adjustment would prevent distortions in the estimates caused by inflation and not by actual variations in the claim experience.
 }
 \value{
   checkTriangleInflation returns a list with the following elements
@@ -46,7 +46,7 @@ If the level of inflation is material, it would be necessary to adjust each cell
 \author{Marco De Virgilis \email{devirgilis.marco@gmail.com}}
 
 \seealso{ See also \code{\link{qpaid}} for dealing with non-square triangles,  
-  \code{\link{inflateTriangle}} to inflate a triangle based on an inflation rate,
+  \code{\link{inflateTriangle}} to inflate a triangle based on an inflation rate.
   }
 
 \examples{
@@ -68,6 +68,6 @@ summary(test)
 # Print the output
 print(test) 
 # There is an inflation level equal to .15 at the first development period. It would be 
-# appropriate to adjust the triangle before proceeding with any estimate method.
+# appropriate to adjust the triangle before proceeding with any estimation method.
 }
 \keyword{tests}

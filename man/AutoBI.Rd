@@ -1,7 +1,7 @@
 \name{AutoBI}
 \alias{AutoBI}
 \docType{data}
-\title{Run off triangles of accumulated claim data}
+\title{Run-off triangles of accumulated claim data}
 \description{Run-off triangles of Automobile Bodily Injury Liability.}
 
 \usage{data(AutoBI)}

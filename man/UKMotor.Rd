@@ -5,7 +5,7 @@
 UK motor claims triangle
 }
 \description{
-Triangle of cumulative claims payments for four origin (accident) 
+Triangle of cumulative claims payments for seven origin (accident) 
 years over time (development years).
 }
 \usage{data("UKMotor")}

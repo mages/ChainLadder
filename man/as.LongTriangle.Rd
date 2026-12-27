@@ -23,7 +23,7 @@ as.LongTriangle(Triangle, varnames = names(dimnames(Triangle)),
     }
 \details{
 Unlike the as.data.frame.triangle method,
-and Unlike the 'melt' method in the 'reshape2' package, 
+and unlike the 'melt' method in the 'reshape2' package, 
 this function returns a data.frame where the rownames and colnames of Triangle
 are stored as \emph{factors}.
 This can be a critical feature when the order of the levels of the columns

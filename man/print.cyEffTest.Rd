@@ -14,7 +14,7 @@
   \item{\dots}{ optional arguments for a \code{print} method }
 }
 \details{
-  \code{print.cyEffTest} show the print of a \code{cyEffTest} object.
+  \code{print.cyEffTest} shows the print of a \code{cyEffTest} object.
 }
 \value{
   \code{print.cyEffTest} displays the default information resulting from 

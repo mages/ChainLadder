@@ -2,14 +2,14 @@
 \alias{qpaid}
 \alias{qincurred}
 \docType{data}
-\title{Quarterly run off triangle of accumulated claims data}
+\title{Quarterly run-off triangle of accumulated claims data}
 \description{Sample data to demonstrate how to work with triangles with a higher development period frequency than origin period frequency}
   
 \usage{data(qpaid); data(qincurred)}
 \format{
   A matrix with 12 accident years and 45 development quarters of claims costs.
 }
-\source{Made up data for testing purpose}
+\source{Made up data for testing purposes}
 \examples{
 dim(qpaid)
 dim(qincurred)

@@ -3,7 +3,7 @@
 \alias{MultiChainLadderMse-class}
 
 \title{Class "MultiChainLadderMse" }
-\description{ This class is used to define the structure in storing the MSE results.}
+\description{ This class is used to define the structure for storing the MSE results.}
 \section{Objects from the Class}{
 Objects can be created by calls of the form \code{new("MultiChainLadderMse", ...)}, or as a result of a call to \code{Mse}.
 }
@@ -24,7 +24,7 @@ No methods defined with class "MultiChainLadderMse" in the signature.
 
 \author{ Wayne Zhang \email{actuary_zhang@hotmail.com} }
 \seealso{
-See Also  \code{\linkS4class{MultiChainLadder}} and \code{\link{Mse}}. 
+See also \code{\linkS4class{MultiChainLadder}} and \code{\link{Mse}}. 
 }
 
 \examples{

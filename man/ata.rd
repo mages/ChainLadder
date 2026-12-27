@@ -20,7 +20,7 @@ ata(Triangle, NArow.rm = TRUE, colname.sep = "-",
         of a loss triangle.}
     \item{colname.sep}{a \code{character} indicating the separator
         character to place between the column names of \code{Triangle}
-        that will be used to lable the columns of the resulting 
+        that will be used to label the columns of the resulting 
         matrix of ata factors}
     \item{colname.order}{"ascending" indicates that the less mature
         age comes first in the column labels of the ata matrix}

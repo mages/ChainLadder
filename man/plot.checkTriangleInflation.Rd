@@ -13,7 +13,7 @@
 
 \arguments{
   \item{x}{output from \code{checkTriangleInflation}}
-  \item{col.line}{Default: "black". Line color}
+  \item{col.line}{Default: "black". Line colour}
   \item{type}{Default: "b". What type of plot should be drawn}
   \item{xlab}{Default: "dev. period". X axis label}
   \item{ylab}{Default: NULL. Y axis label}
@@ -21,7 +21,7 @@
     more details.} 
 }
 \details{
- \code{plot.cyeff.test} plots all the columns of the triangle (Development Periods) against the regression curves.
+ \code{plot.checkTriangleInflation} plots all the columns of the triangle (Development Periods) against the regression curves.
  }
 \author{Marco De Virgilis \email{devirgilis.marco@gmail.com}}
 \seealso{ See Also \code{\link{checkTriangleInflation}},

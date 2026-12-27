@@ -17,9 +17,9 @@ not used.
 }
 \details{
 If Clark's model is appropriate for the actual data,
-then the standardized residuals should appear as
+then the standardised residuals should appear as
 independent standard normal random variables.
-This function creates four plots of standardized residuals on a single page:
+This function creates four plots of standardised residuals on a single page:
 \enumerate{
     \item By origin
     \item By age
@@ -27,10 +27,10 @@ This function creates four plots of standardized residuals on a single page:
     \item Normal Q-Q plot with results of Shapiro-Wilk test
 }
 If the model is appropriate then there should not appear to be any trend in the
-standardized residuals or any systematic differences in the spread 
+standardised residuals or any systematic differences in the spread 
 about the line y = 0. 
 The Shapiro-Wilk p-value shown in the fourth plot gives an indication 
-of how closely the standardized residuals can be considered "draws"
+of how closely the standardised residuals can be considered "draws"
 from a standard normal random variable.
 
 }

@@ -52,7 +52,7 @@
   \item{ByOrigin}{data frame with summary/mean/quantile statistics by
     origin period}
   \item{Totals}{data frame with total summary/mean/quantile statistics
-    for all origin period}
+    for all origin periods}
 }
 
 \author{ Markus Gesmann }

@@ -9,7 +9,7 @@
 GLM-based Reserving Model 
 }
 \description{
-This function implements loss reserving models within the generalized linear model framework. It takes accident year and development lag as mean predictors in estimating the ultimate loss reserves, and provides both analytical  and bootstrapping methods to compute the associated prediction errors. The bootstrapping approach also generates the full predictive distribution for loss reserves.
+This function implements loss reserving models within the generalised linear model framework. It takes accident year and development lag as mean predictors in estimating the ultimate loss reserves, and provides both analytical and bootstrapping methods to compute the associated prediction errors. The bootstrapping approach also generates the full predictive distribution for loss reserves.
 }
 \usage{
 glmReserve(triangle, var.power = 1, link.power = 0, cum = TRUE, 
@@ -21,7 +21,7 @@ glmReserve(triangle, var.power = 1, link.power = 0, cum = TRUE,
     An object of  class \code{\link{triangle}}. 
 }
   \item{var.power}{
-    The index (p) of the power variance function \eqn{V(\mu)=\mu^p}. Default to \code{p = 1}, which is the over-dispersed Poisson model. If \code{NULL}, it will be assumed to be in \code{(1, 2)} and estimated using the \code{cplm} package.  See \code{\link[statmod]{tweedie}}.
+    The index (p) of the power variance function \eqn{V(\mu)=\mu^p}. Defaults to \code{p = 1}, which is the over-dispersed Poisson model. If \code{NULL}, it will be assumed to be in \code{(1, 2)} and estimated using the \code{cplm} package.  See \code{\link[statmod]{tweedie}}.
 }
   \item{link.power}{
   The index of power link function. The default \code{link.power = 0} produces a log link. See \code{\link[statmod]{tweedie}}.
@@ -39,14 +39,14 @@ glmReserve(triangle, var.power = 1, link.power = 0, cum = TRUE,
   Number of simulations to be performed in the bootstrapping, with a default value of 1000.
 }
   \item{nb}{
-  Whether the negative binomial distribution is used. If \code{true}, the arguments \code{var.power} and \code{link.power} are ignored and a negative binomial GLM is fitted using \code{glm.nb}. 
+  Whether the negative binomial distribution is used. If \code{TRUE}, the arguments \code{var.power} and \code{link.power} are ignored and a negative binomial GLM is fitted using \code{glm.nb}. 
 }
   \item{\dots}{
   Arguments to be passed onto the function \code{\link[stats]{glm}} or \code{\link[cplm]{cpglm}} such as \code{contrasts} or \code{control}. It is important that \code{offset} and \code{weight} should not be specified. Otherwise, an error will be reported and the program will quit. 
 }
 }
 \details{
-This function takes an insurance loss triangle, converts it to incremental losses internally if necessary, transforms it to the long format (see \code{as.data.frame}) and fits the resulting loss data with a generalized linear model where the mean structure includes both the accident year and the development lag effects.
+This function takes an insurance loss triangle, converts it to incremental losses internally if necessary, transforms it to the long format (see \code{as.data.frame}) and fits the resulting loss data with a generalised linear model where the mean structure includes both the accident year and the development lag effects.
 The distributions allowed are the exponential family that admits a power variance function, that is, \eqn{V(\mu)=\mu^p}.
 This subclass of distributions is usually called the Tweedie distribution and includes many commonly used distributions as special cases.
 
@@ -70,8 +70,8 @@ Moreover, the user MUST NOT supply the typical \code{offset} or \code{weight} as
 Two methods are available to assess the prediction error of the estimated loss reserves.
 One is using the analytical formula (\code{mse.method = "formula"}) derived from the first-order Taylor approximation.
 The other is using bootstrapping (\code{mse.method = "bootstrap"}) that reconstructs the triangle \code{nsim} times by sampling with replacement from the GLM (Pearson) residuals.
-Each time a new triangle is formed, GLM is fitted and corresponding loss reserves are generated.
-Based on these predicted mean loss reserves, and the model assumption about the distribution forms, realizations of the predicted values are generated via the \code{rtweedie} function.
+Each time a new triangle is formed, a GLM is fitted and corresponding loss reserves are generated.
+Based on these predicted mean loss reserves, and the model assumption about the distribution forms, realisations of the predicted values are generated via the \code{rtweedie} function.
 Prediction errors as well as other uncertainty measures such as quantiles and predictive intervals can be calculated based on these samples. 
 
 }
@@ -79,8 +79,8 @@ Prediction errors as well as other uncertainty measures such as quantiles and pr
 \note{
 The use of GLM in insurance loss reserving has many compelling aspects, e.g.,
 \itemize{
-  \item when over-dispersed Poisson model is used, it reproduces the estimates from Chain Ladder;
-  \item it provides a more coherent modeling framework than the Mack method;
+  \item when the over-dispersed Poisson model is used, it reproduces the estimates from Chain Ladder;
+  \item it provides a more coherent modelling framework than the Mack method;
   \item all the relevant established statistical theory can be directly applied to perform hypothesis testing and diagnostic checking;
 }
 However,  the user should be cautious of some of the key assumptions that underlie the GLM model, in order to determine whether this model is appropriate for the problem considered:
@@ -88,12 +88,12 @@ However,  the user should be cautious of some of the key assumptions that underl
   \item the GLM model assumes no tail development, and it only projects losses to the latest time point of the observed data. To use a model that enables tail extrapolation, please consider the growth curve model \code{\link{ClarkLDF}} or \code{\link{ClarkCapeCod}};
   \item the model assumes that each incremental loss is independent of all the others.
   This assumption may not be valid in that cells from the same calendar year are usually correlated due to inflation or business operating factors;
-  \item the model tends to be over-parameterized, which may lead to inferior predictive performance. 
+  \item the model tends to be over-parameterised, which may lead to inferior predictive performance. 
 }
 To solve these potential problems, many variants of the current basic GLM model have been proposed in the actuarial literature.
-Some of these may be included in the future release.
+Some of these may be included in a future release.
 
-Support of the negative binomial GLM was added since version 0.2.3.  
+Support for the negative binomial GLM was added in version 0.2.3.  
 }
 
 \value{The output is an object of class \code{"glmReserve"} that has the following components:
@@ -104,7 +104,7 @@ Support of the negative binomial GLM was added since version 0.2.3.
 \item{model}{The fitted GLM, a class of \code{"glm"} or \code{"cpglm"}. It is most convenient to work with this component when model fit information is wanted. }
 \item{sims.par}{a matrix of the simulated parameter values in the bootstrapping. }
 \item{sims.reserve.mean}{a matrix of the simulated mean loss reserves (without the process variance) for each year in the bootstrapping. }
-\item{sims.par}{a matrix of the simulated realizations of the loss reserves (with the process variance) for each year in the bootstrapping. This can be used to summarize the predictive uncertainty of the loss reserves.}
+\item{sims.reserve.pred}{a matrix of the simulated realisations of the loss reserves (with the process variance) for each year in the bootstrapping. This can be used to summarise the predictive uncertainty of the loss reserves.}
 }
 
 \references{

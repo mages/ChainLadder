@@ -3,7 +3,7 @@
 
 \title{  Plot method for a MunichChainLadder object }
 \description{
-  \code{plot.MunichChainLadder}, a method to plot the output of
+  \code{plot.MunichChainLadder}, a method to plot the output of a
   \code{\link{MunichChainLadder}} object. It is designed to give a quick
   overview of a \code{MunichChainLadder} object and to check the
   correlation between the paid and incurred residuals.

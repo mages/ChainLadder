@@ -1,7 +1,7 @@
 \name{Mortgage}
 \alias{Mortgage}
 \docType{data}
-\title{Run off triangle of accumulated claims data}
+\title{Run-off triangle of accumulated claims data}
 \description{Development triangle of a mortgage guarantee
   business}
   

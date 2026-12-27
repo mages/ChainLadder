@@ -3,7 +3,7 @@
 \title{ Summary method for object of class 'ata' }
 
 \description{
-  Summarize the age-to-age factors resulting from a 
+  Summarise the age-to-age factors resulting from a 
   call to the \code{\link{ata}} function.
 }
 \usage{
@@ -16,7 +16,7 @@
     \item{digits}{integer indicating the number of decimal places
         for rounding the factors.
         The default is 3.
-        \code{NULL} indicates that rounding should take place.
+        \code{NULL} indicates that no rounding should take place.
         }
     \item{\dots}{not used}
 

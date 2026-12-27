@@ -17,7 +17,7 @@ LRfunction(x, y, delta)
 
 \details{
  
-Calculated the link ratios resulting from a chainladder model
+Calculates the link ratios resulting from a chainladder model
 over a development period indexed by (possibly vector valued) real number delta.
 See formula (5) in the References.
  }

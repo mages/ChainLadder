@@ -19,7 +19,7 @@
 \value{
   \code{summary.cyEffTest} gives a list of three elements back
   \item{Table}{data frame containing the statistics for each calendar year}
-  \item{Totals}{data frame of totals of the main statistics from the dataframe \code{Table}}
+  \item{Totals}{data frame of totals of the main statistics from the data frame \code{Table}}
   \item{Range}{data frame containing the upper and lower limits of the confidence interval range}
 }
 

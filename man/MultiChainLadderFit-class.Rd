@@ -7,7 +7,7 @@
 \alias{predict,GMCLFit-method}
 
 \title{Class "MultiChainLadderFit", "MCLFit" and "GMCLFit"  }
-\description{"MultiChainLadderFit" is a virtual class for the fitted models in the multivariate chain ladder reserving framework, "MCLFit" is a result from the interal call \code{.FitMCL} to store results in model \code{MCL} and "GMCLFit" is a result from the interal call \code{.FitGMCL} to store results in model \code{GMCL}. The two classes "MCLFit" and "GMCLFit" differ only in the presentation of \eqn{B_k} and \eqn{\Sigma_{B_k}}, and different methods of \code{Mse} and \code{predict} will be dispatched according to these classes.  }
+\description{"MultiChainLadderFit" is a virtual class for the fitted models in the multivariate chain ladder reserving framework, "MCLFit" is a result from the internal call \code{.FitMCL} to store results in model \code{MCL} and "GMCLFit" is a result from the internal call \code{.FitGMCL} to store results in model \code{GMCL}. The two classes "MCLFit" and "GMCLFit" differ only in the presentation of \eqn{B_k} and \eqn{\Sigma_{B_k}}, and different methods of \code{Mse} and \code{predict} will be dispatched according to these classes.  }
 \section{Objects from the Class}{"MultiChainLadderFit" is a virtual Class: No objects may be created from it. For "MCLFit" and "GMCLFit", objects can be created by calls of the form \code{new("MCLFit", ...)} and \code{new("GMCLFit", ...)} respectively. }
 \section{Slots}{
 	 \describe{
@@ -24,7 +24,7 @@
 }
 
 \section{Extends}{
-"MCLFit" and "GMCLFit" extends class \code{"\linkS4class{MultiChainLadderFit}"}, directly.
+"MCLFit" and "GMCLFit" extend class \code{"\linkS4class{MultiChainLadderFit}"}, directly.
 }
 
 \section{Methods}{

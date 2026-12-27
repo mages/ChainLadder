@@ -14,7 +14,7 @@
   \item{\dots}{ optional arguments for a \code{print} method }
 }
 \details{
-  \code{print.dfCorTest} show the print of a \code{dfCorTest} object.
+  \code{print.dfCorTest} shows the print of a \code{dfCorTest} object.
 }
 \value{
   \code{print.dfCorTest} displays the default information resulting from 

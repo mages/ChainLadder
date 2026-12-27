@@ -3,10 +3,10 @@
 \alias{M3IR5}
 \docType{data}
 \title{
-Run off triangle of claims data
+Run-off triangle of claims data
 }
 \description{
-Run off triangle of simulated incremental claims data
+Run-off triangle of simulated incremental claims data
 }
 \usage{data(M3IR5)}
 \format{

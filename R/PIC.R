@@ -36,7 +36,7 @@
 #'     \deqn{\zeta_{k,l} \sim N(\Psi_l,\tau^2_l);}{\zeta[k,l] distributed as N(\Psi[l],\tau^2[l]);}
 #'     \item cumulative payments are given by the recursion
 #'     \deqn{P_{i,j} = P_{i,j-1} \exp(\xi_{i,j}),}{P[i,j] = P[i,j-1] * exp(\xi[i,j]),}
-#'     with initial value \eqn{P_{i,0} = \exp (\xi_{i,0})}{P[i,0] = * exp (\xi[i,0])};
+#'     with initial value \eqn{P_{i,0} = \exp (\xi_{i,0})}{P[i,0] = exp(\xi[i,0])};
 #'     \item incurred losses \eqn{I_{i,j}}{I[i,j]} are given by the backwards
 #'     recursion
 #'     \deqn{I_{i,j-1} = I_{i,j} \exp(-\zeta_{i,j-1}),}{I[i,j-1] = I[i,j] * exp(-\zeta[i,j-1]),}
@@ -54,7 +54,7 @@
 #' \eqn{\tau_0,...,\tau_{J-1}}{\tau[0],...,\tau[J-1]} and
 #' \deqn{\Phi_m \sim N(\phi_m,s^2_m),}{\Phi[m] distributed as N(\phi[m],s^2[m]),}
 #' \deqn{\Psi_n \sim N(\psi_n,t^2_n).}{\Psi[n] distributed as N(\psi[n],t^2[n]).}
-#' This is not a full Bayesian approach but has the advantage to give
+#' This is not a full Bayesian approach but has the advantage of giving
 #' analytical expressions for the posterior distributions and the prediction
 #' uncertainty.
 #' 

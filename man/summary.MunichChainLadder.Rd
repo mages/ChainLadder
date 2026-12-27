@@ -27,9 +27,9 @@
   \item{ByOrigin}{data frame with \emph{Latest Paid} (latest actual paid
     claims costs), \emph{Latest Incurred} (latest actual incurred
     claims position), \emph{Latest P/I Ratio} (ratio of latest
-    paid/incurred claims), \emph{Ult. Paid} (estimate ultimate claims
-    cost based on the paid triangle), \emph{Ult. Incurred} (estimate
-    ultimate claims cost based on the incurred triangle),\emph{Ult. P/I
+    paid/incurred claims), \emph{Ult. Paid} (estimated ultimate claims
+    cost based on the paid triangle), \emph{Ult. Incurred} (estimated
+    ultimate claims cost based on the incurred triangle), \emph{Ult. P/I
       Ratio} (ratio of ultimate paid forecast / ultimate incurred forecast)
   }
   \item{Totals}{data frame of totals over all origin periods. The items

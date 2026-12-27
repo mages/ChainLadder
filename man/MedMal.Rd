@@ -1,8 +1,8 @@
 \name{MedMal}
 \alias{MedMal}
 \docType{data}
-\title{Run off triangles of accumulated claim data}
-\description{Run-off triangles of Medical Malpractice Data insurance.}
+\title{Run-off triangles of accumulated claim data}
+\description{Run-off triangles of Medical Malpractice insurance.}
 
 \usage{data(MedMal)}
 \format{

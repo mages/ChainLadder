@@ -32,19 +32,19 @@ lattice=FALSE, which=1:6, \dots)
  (numbered, starting with 1 for the oldest origin period),
  and 4 residual plots. The residual plots
  show the standardised residuals against fitted values, origin period,
- calendar period and development period. All residual plot should show
+ calendar period and development period. All residual plots should show
  no patterns or directions for Mack's method to be applicable.
- Pattern in any direction can be the result of trends and should be
+ A pattern in any direction can be the result of trends and should be
   further investigated, see
  \cite{Barnett and Zehnwirth. Best estimates for reserves. Proceedings
-   of the CAS, LXXXVI I(167), November 2000.} for more details on trends.
+   of the CAS, LXXXVII(167), November 2000.} for more details on trends.
 }
 \author{Markus Gesmann}
 %\note{ ~~further notes~~ 
 %
 % ~Make other sections like Warning with \section{Warning }{....} ~
 %}
-\seealso{ See Also \code{\link{MackChainLadder}}, 
+\seealso{ See also \code{\link{MackChainLadder}}, 
   \code{\link{residuals.MackChainLadder}}}
 \examples{
 plot(MackChainLadder(RAA))

@@ -3,10 +3,10 @@
 \alias{GenInsLong}
 \docType{data}
 \title{
-  Run off triangle of claims data.
+  Run-off triangle of claims data.
 }
 \description{
-  Run off triangle of accumulated general insurance claims
+  Run-off triangle of accumulated general insurance claims
   data. \code{GenInsLong} provides the same data in a 'long' format.
 }
 \usage{GenIns}
@@ -31,7 +31,7 @@ plot(GenIns, lattice=TRUE)
 head(GenInsLong)
 
 ## Convert long format into triangle
-## Triangles are usually stored as 'long' tables in data bases
+## Triangles are usually stored as 'long' tables in databases
 as.triangle(GenInsLong, origin="accyear", dev="devyear", "incurred claims")
 
 }

@@ -14,7 +14,7 @@
   \item{\dots}{ optional arguments for a \code{print} method }
 }
 \details{
-  \code{print.checkTriangleInflation} show the print of a \code{checkTriangleInflation} object.
+  \code{print.checkTriangleInflation} shows the print of a \code{checkTriangleInflation} object.
 }
 \value{
   \code{print.checkTriangleInflation} displays the default information resulting from 

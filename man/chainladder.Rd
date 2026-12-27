@@ -14,8 +14,8 @@ chainladder(Triangle, weights = 1, delta = 1)
    \item{Triangle}{cumulative claims triangle.  A (mxn)-matrix \eqn{C_{ik}} 
     which is filled for \eqn{k \leq n+1-i; i=1,\ldots,m; m\geq n }, see
     \code{\link{qpaid}} for how to use (mxn)-development triangles with
-    m<n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g annual).
+    m<n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. annual).
     }
   \item{weights}{weights. Default: 1, which sets the weights for all
     triangle entries to 1. Otherwise specify weights as a matrix of the same
@@ -90,9 +90,9 @@ Thomas Mack uses the notation \code{alpha = 2 - delta} to achieve the same resul
 %% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See also
-\code{\link{ata}},	
- \code{\link{predict.ChainLadder}}
- \code{\link{MackChainLadder}},  
+ \code{\link{ata}},
+ \code{\link{predict.ChainLadder}},
+ \code{\link{MackChainLadder}}.
 }
 \examples{
 ## Concept of different chain-ladder age-to-age factors.

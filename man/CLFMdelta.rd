@@ -18,11 +18,11 @@ CLFMdelta(Triangle, selected, tolerance = .0005, ...)
    \item{Triangle}{cumulative claims triangle.  A (mxn)-matrix \eqn{C_{ik}} 
     which is filled for \eqn{k \leq n+1-i; i=1,\ldots,m; m\geq n }, see
     \code{\link{qpaid}} for how to use (mxn)-development triangles with
-    m<n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).}
+    m<n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).}
   \item{selected}{ a vector of selected age-to-age factors or "link ratios",
     one for each development period of 'Triangle'}
-  \item{tolerance}{a 'tolerance' parameters. Default: .0005;
+  \item{tolerance}{a 'tolerance' parameter. Default: .0005;
     for each element of 'selected' 
     a solution 'delta' will be found -- if possible --
     so that the chainladder model indexed by
@@ -51,7 +51,7 @@ volume weighted average and corresponds to \code{delta = 1} in the call
 to that function;
 \code{delta = 2} produces the simple average; and
 \code{delta = 0} produces the "regression average", i.e., 
-the slope of a regression line fit to the data 
+the slope of a regression line fitted to the data 
 and running through the origin.
 By convention, if the \code{selected} value corresponds to 
 the volume-weighted average, the simple average, or the regression average,

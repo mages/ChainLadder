@@ -4,7 +4,7 @@
 \title{ Testing for Correlations between Subsequent Development Factors }
 \description{
   One of the main assumptions underlying the chain ladder
-  method is the uncorrelation of subsequest development factor. 
+  method is the uncorrelatedness of subsequent development factors. 
   The function tests this assumption.
 }
 \usage{
@@ -17,27 +17,27 @@ dfCorTest(Triangle, ci = .5)
     A (mxn)-matrix \eqn{C_{ik}} 
     which is filled for \eqn{k \leq n+1-i; i=1,\ldots,m; m\geq n }, see
     \code{\link{qpaid}} for how to use (mxn)-development triangles with
-    m<n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).}
+    m<n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).}
   \item{ci}{confidence interval. Default: .5. A confidence interval is 
-  a type of interval estimate, computed from the statis tics of the observed data, 
+  a type of interval estimate, computed from the statistics of the observed data, 
   that might contain the true value of an unknown population parameter. 
   The interval has an associated confidence level that quantifies 
   the level of confidence that the parameter lies in the interval. 
   }
 }
 \details{
-As described by the Mack's 1994 paper a procedure is designed to test for calendar year influences.
+As described in Mack's 1994 paper, a procedure is designed to test for correlations between subsequent development factors.
   
-The usual test for uncorrelatedness requires that we have identically distributed pairs of observations which come from a  Normal distribution. Both conditions are usually not fulfilled for adjacent columns of development factors. Spearman's correlation coefficient is therefore used.
+The usual test for uncorrelatedness requires that we have identically distributed pairs of observations which come from a Normal distribution. Both conditions are usually not fulfilled for adjacent columns of development factors. Spearman's correlation coefficient is therefore used.
   
-The metric calulated by the procudeure described return a statistic \eqn{T} that it is assumed to be Normally Distributed. It is therefore possible to define a confidence interval threshold in order to evaluate the outcome of the test.
+The metric calculated by the procedure described returns a statistic \eqn{T} that is assumed to be Normally Distributed. It is therefore possible to define a confidence interval threshold in order to evaluate the outcome of the test.
 }
 \value{
   dfCorTest returns a list with the following elements
   \item{T_stat}{summary statistic}
   \item{Var}{variance of the resulting distribution}
-  \item{Range}{vector of the range corresponding the confidence interval threshold selected}
+  \item{Range}{vector of the range corresponding to the confidence interval threshold selected}
   \item{ci}{confidence interval}
   }
 \references{
@@ -71,7 +71,7 @@ test <- dfCorTest(RAA)
 # Plot the confidence interval and the test metric
 plot(test)
 
-# The metric is within the confidence interval, therefore the Development Factors are nor correlated
+# The metric is within the confidence interval, therefore the Development Factors are not correlated
 
 # Print the summary table
 summary(test)

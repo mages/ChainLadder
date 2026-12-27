@@ -50,23 +50,23 @@ Class \code{"\linkS4class{MultiChainLadderMse}"}, directly.
     \item{[[}{\code{signature(x = "MultiChainLadder", i = "numeric", j = "missing")}:  Method for primitive function \code{"[["}. It extracts the i-th slot of a \code{"MultiChainLadder"} object, just as in list. \code{i} could be a vector. }
     \item{[[}{\code{signature(x = "MultiChainLadder", i = "character", j = "missing")}: Method for primitive function \code{"[["}. It extracts the slots of a \code{"MultiChainLadder"} object with names in \code{i}, just as in list. \code{i} could be a vector. }
     \item{coef}{\code{signature(object = "MultiChainLadder")}: Method for function \code{coef},  to extract the estimated development matrix. The output is a list.  }
-    \item{fitted}{\code{signature(object = "MultiChainLadder")}:  Method for function \code{fitted},  to calculate the fitted values in the original triangles. Note that the return value is a list of fitted valued based on the original scale, not the model scale which is first divided by \eqn{Y_{i,k}^{\delta/2}}.  }
+    \item{fitted}{\code{signature(object = "MultiChainLadder")}:  Method for function \code{fitted},  to calculate the fitted values in the original triangles. Note that the return value is a list of fitted values based on the original scale, not the model scale which is first divided by \eqn{Y_{i,k}^{\delta/2}}.  }
     \item{names}{\code{signature(x = "MultiChainLadder")}: Method for function \code{names}, which returns the slot names of a \code{"MultiChainLadder"} object. }
     \item{plot}{\code{signature(x = "MultiChainLadder", y = "missing")}: See \code{\link{plot,MultiChainLadder,missing-method}}.  }
     \item{residCov}{\code{signature(object = "MultiChainLadder")}: S4 generic function and method to extract residual covariance from a \code{"MultiChainLadder"} object. }
     \item{residCor}{\code{signature(object = "MultiChainLadder")}: S4 generic function and method to extract residual correlation from a \code{"MultiChainLadder"} object. }
     \item{residuals}{\code{signature(object = "MultiChainLadder")}: Method for function \code{residuals}, to extract residuals  from a system of regression equations. These residuals are based on model scale, and will not be equivalent to those on the original scale if \eqn{\delta} is not set to be 0. One should use \code{rstandard} instead, which is independent of the scale.  }
     \item{resid}{\code{signature(object = "MultiChainLadder")}: Same as \code{residuals}.  }
-    \item{rstandard}{\code{signature(model = "MultiChainLadder")}: S4 generic function and method to extract standardized residuals from a \code{"MultiChainLadder"} object.  }
+    \item{rstandard}{\code{signature(model = "MultiChainLadder")}: S4 generic function and method to extract standardised residuals from a \code{"MultiChainLadder"} object.  }
     \item{show}{\code{signature(object = "MultiChainLadder")}: Method for \code{show}. }
     \item{summary}{\code{signature(object = "MultiChainLadder")}: See \code{\link{summary,MultiChainLadder-method}}. }
-    \item{vcov}{\code{signature(object = "MultiChainLadder")}: Method for function \code{vcov}, to extract the variance-covariance matrix of a \code{"MultiChainLadder"} object. Note that the result is a list of \code{Bcov}, that is the variance-covariance matrix of the vectorized \eqn{B}. }
+    \item{vcov}{\code{signature(object = "MultiChainLadder")}: Method for function \code{vcov}, to extract the variance-covariance matrix of a \code{"MultiChainLadder"} object. Note that the result is a list of \code{Bcov}, that is the variance-covariance matrix of the vectorised \eqn{B}. }
 	 }
 }
 
 \author{ Wayne Zhang \email{actuary_zhang@hotmail.com} }
 \seealso{
-	See also \code{\link{MultiChainLadder}},\code{\link{summary,MultiChainLadder-method}} and  \code{\link{plot,MultiChainLadder,missing-method}}.   
+	See also \code{\link{MultiChainLadder}}, \code{\link{summary,MultiChainLadder-method}} and  \code{\link{plot,MultiChainLadder,missing-method}}.   
 }
 \examples{
 # example for class "MultiChainLadder"

@@ -1,18 +1,18 @@
 \name{RAA}
 \alias{RAA}
 \docType{data}
-\title{Run off triangle of accumulated claims data}
-\description{Run-off triangle of Automatic Factultative business in General Liability}
+\title{Run-off triangle of accumulated claims data}
+\description{Run-off triangle of Automatic Facultative business in General Liability}
   
 \usage{data(RAA)}
 \format{
   A matrix with 10 accident years and 10 development years.
 }
 \source{
-	\cite{Historical Loss Development, \emph{Reinsurance Association of Ammerica
+	\cite{Historical Loss Development, \emph{Reinsurance Association of America
     (RAA)}, \bold{1991}, p.96}
 }
-\references{See Also: 
+\references{See also: 
 		\cite{Which Stochastic Model is Underlying
   the Chain Ladder Method?, Thomas Mack, \emph{Insurance	
     Mathematics and Economics},  \bold{15, 2/3}, pp133-138, 1994	}

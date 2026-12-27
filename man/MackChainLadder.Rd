@@ -18,8 +18,8 @@ tail=FALSE, tail.se=NULL, tail.sigma=NULL, mse.method="Mack")
     A (mxn)-matrix \eqn{C_{ik}} 
     which is filled for \eqn{k \leq n+1-i; i=1,\ldots,m; m\geq n }, see
     \code{\link{qpaid}} for how to use (mxn)-development triangles with
-    m<n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).}
+    m<n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).}
   \item{weights}{ weights. Default: 1, which sets the weights for all
     triangle entries to 1. Otherwise specify weights as a matrix of the same
     dimension as \code{Triangle} with all weight entries in [0; 1].
@@ -47,18 +47,18 @@ tail=FALSE, tail.se=NULL, tail.sigma=NULL, mse.method="Mack")
     If \code{tail=FALSE} no tail factor will be applied, if \code{tail=TRUE} 
     a tail factor will be estimated via a linear extrapolation of
     \eqn{log(chain-ladder factors - 1)}, if \code{tail} is a numeric
-    value than this value will be used instead.}
+    value then this value will be used instead.}
   \item{tail.se}{defines how the standard error of the tail factor is estimated. Only needed if
     a tail factor > 1 is provided. Default is \code{NULL}. If
     \code{tail.se} is \code{NULL}, \code{tail.se} is estimated via
     "log-linear" regression, if \code{tail.se} is a numeric
-    value than this value will be used instead.}  
+    value then this value will be used instead.}  
   \item{tail.sigma}{defines how to estimate individual tail variability. Only needed if
       a tail factor > 1 is provided.
     Default is \code{NULL}. If \code{tail.sigma} is \code{NULL},
     \code{tail.sigma} 
     is estimated via "log-linear" regression, if \code{tail.sigma} is a numeric
-    value than this value will be used instead}  
+    value then this value will be used instead.}  
   \item{mse.method}{
     method used for the recursive estimate of the parameter risk component 
     of the mean square error.
@@ -145,8 +145,7 @@ It is necessary, before actually applying the model, to check if the main assump
 \cite{Thomas Mack. The standard error of chain ladder reserve estimates: Recursive calculation and inclusion of a tail factor. \emph{Astin Bulletin}. Vol. 29. No 2. 1999. pp.361:366}
 
 \cite{Murphy, Daniel M. Unbiased Loss Development
-Factors. \emph{Proceedings of the Casualty Actuarial Society Casualty
-Actuarial Society} - Arlington, Virginia 1994: LXXXI 154-222}
+Factors. \emph{Proceedings of the Casualty Actuarial Society} - Arlington, Virginia 1994: LXXXI 154-222}
 
 \cite{Buchwalder, Bühlmann, Merz, and Wüthrich.
   The Mean Square Error of Prediction in the Chain Ladder Reserving Method
@@ -164,19 +163,19 @@ Actuarial Society} - Arlington, Virginia 1994: LXXXI 154-222}
   8, III. 2002}
 
   \cite{Barnett and Zehnwirth. Best estimates for reserves. Proceedings
-    of the CAS, LXXXVI I(167), November 2000.}  
+    of the CAS, LXXXVII(167), November 2000.}  
   
 % ~Make other sections like Warning with \section{Warning }{....} ~
 }
 \seealso{ See also \code{\link{qpaid}} for dealing with non-square triangles,  
   \code{\link{chainladder}} for the underlying chain-ladder method,  
-  \code{\link{dfCorTest}} to check for Calendar Year Effect,
-  \code{\link{cyEffTest}} to check for Development Factor Correlation,
+  \code{\link{dfCorTest}} to check for Development Factor Correlation,
+  \code{\link{cyEffTest}} to check for Calendar Year Effect,
   \code{\link{summary.MackChainLadder}},  
   \code{\link{quantile.MackChainLadder}},  
   \code{\link{plot.MackChainLadder}} and 
   \code{\link{residuals.MackChainLadder}} displaying results, 
-  \code{\link{CDR.MackChainLadder}} for the one year claims development result.
+  \code{\link{CDR.MackChainLadder}} for the one-year claims development result.
 }
 
 \examples{

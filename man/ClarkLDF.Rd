@@ -4,7 +4,7 @@
 Clark LDF method
 }
 \description{
-Analyze loss triangle using Clark's LDF (loss development factor) method.
+Analyse loss triangle using Clark's LDF (loss development factor) method.
 }
 \usage{
 ClarkLDF(Triangle, cumulative = TRUE, maxage = Inf, 
@@ -61,7 +61,7 @@ in the "ages" of the triangle,
 with a warning if not all differences are equal.
 }
   \item{G}{
-A \code{character} scalar identifying the "growth function."
+A \code{character} scalar identifying the "growth function".
 The two growth functions defined at this time are "loglogistic"
 (the default)
 and "weibull".
@@ -76,7 +76,7 @@ equal to the \emph{theoretical} expected ultimate loss (\bold{U})
 (by origin year)
 times the change in the \emph{theoretical}
 underlying growth function over the development period.
-Clark models the growth function, also called the percent of ultimate,
+Clark models the growth function, also called the percentage of ultimate,
 by either the loglogistic function (a.k.a., "the inverse power curve") 
 or the weibull function.
 Clark completes his incremental loss model 
@@ -94,7 +94,7 @@ omega
 and 
 theta
 (the parameters of the \bold{loglogistic} and \bold{weibull} growth functions).
-Finally, Clark uses maximum likelihood to parameterize his model,
+Finally, Clark uses maximum likelihood to parameterise his model,
 uses the ODP process to estimate process risk, and
 uses the Cramer-Rao theorem and the "delta method" to estimate parameter risk.
 
@@ -106,8 +106,8 @@ reasonableness of the model relative to the actual data
 \value{
 A \code{list} of class "ClarkLDF" with the components listed below.
 ("Key" to naming convention: all caps represent parameters;
-mixed case represent origin-level amounts;
-all-lower-case represent observation-level (origin, development age) results.)
+mixed case represents origin-level amounts;
+all-lower-case represents observation-level (origin, development age) results.)
 
     \item{method}{"LDF"}
     \item{growthFunction}{name of the growth function}
@@ -152,7 +152,7 @@ all-lower-case represent observation-level (origin, development age) results.)
         (the "mu's" of Clark's paper)}
     \item{residuals}{the actual minus fitted value for 
         each observed incremental loss}
-    \item{stdresid}{ the standardized residuals for 
+    \item{stdresid}{ the standardised residuals for 
         each observed incremental loss
         (= residuals/sqrt(sigma2*fitted), 
         referred to as "normalized residuals" in Clark's paper; see p. 62)}
@@ -199,7 +199,7 @@ ClarkLDF(X, maxage=240)
 # a 4-5% increase of the overall CV.
 x <- ClarkLDF(GenIns, maxage=Inf)
 y <- ClarkLDF(X, maxage=Inf)
-# Percent change in the bottom line CV:
+# Percentage change in the bottom line CV:
 (tail(y$Table65$TotalCV, 1) - tail(x$Table65$TotalCV, 1)) / tail(x$Table65$TotalCV, 1)
 
 }

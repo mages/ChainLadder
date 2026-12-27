@@ -11,14 +11,14 @@
   Generic functions for triangles
 }
 \description{
-  Functions to ease the work with triangle shaped matrix data. A
+  Functions to ease the work with triangle-shaped matrix data. A
   'triangle' is a matrix with some generic functions.
 
   \code{triangle} creates a triangle from the given set of vectors of
   observed data.
 
   \code{as.triangle} attempts to turn its argument into a triangle.
-  Triangles are usually stored in a \dQuote{long} format in data bases. The
+  Triangles are usually stored in a \dQuote{long} format in databases. The
   function can transform a \code{data.frame} into a triangle shape.
 
   \code{as.data.frame} turns a triangle into a data frame.
@@ -64,7 +64,7 @@ as.triangle(Triangle, origin="origin", dev="dev", value="value", \dots)
 \details{
   Function \code{triangle} builds a triangle matrix from the vectors of
   \emph{known} data provided in \code{\dots}. Normally, each of these
-  vectors should be one shorter than the preceeding one. The length of
+  vectors should be one shorter than the preceding one. The length of
   the first vector dictates the number of development periods or origin
   periods (respectively when \code{bycol} is \code{FALSE} or
   \code{TRUE}). As a special case, the function will build an \eqn{n
@@ -72,7 +72,7 @@ as.triangle(Triangle, origin="origin", dev="dev", value="value", \dots)
   points.
 
   The names of the arguments in \code{\dots} for function
-  \code{triangle} (when there are more than one) are retained for
+  \code{triangle} (when there is more than one) are retained for
   row/column names. Similarly, the names of the elements of the
   \emph{first} argument are used as column/row names.
 }
@@ -95,7 +95,7 @@ plot(GenIns, lattice=TRUE)
 
 
 ## Convert long format into triangle
-## Triangles are usually stored as 'long' tables in data bases
+## Triangles are usually stored as 'long' tables in databases
 head(GenInsLong)
 as.triangle(GenInsLong, origin="accyear", dev="devyear", "incurred claims")
 

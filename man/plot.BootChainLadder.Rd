@@ -36,7 +36,7 @@
 \author{Markus Gesmann}
 \note{
   The box-whisker plot of latest actual incremental claims against simulated
-  claims follows is based on ideas from Barnett and Zehnwirth in:
+  claims is based on ideas from Barnett and Zehnwirth in:
   \cite{Barnett and Zehnwirth. The need for diagnostic assessment of
     bootstrap predictive models, \emph{Insureware technical report}. 2007}
 }

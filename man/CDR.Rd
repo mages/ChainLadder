@@ -25,13 +25,13 @@ CDR(x, ...)
 %- maybe also 'usage' for other objects documented here.
 \arguments{
 
-  \item{x}{otput of either \code{\link{MackChainLadder}} or \code{\link{BootChainLadder}}}
+  \item{x}{output of either \code{\link{MackChainLadder}} or \code{\link{BootChainLadder}}}
   \item{dev}{vector of development periods or \code{"all"}. 
   Currently only applicable for \code{MackChainLadder} output. 
-  Defines the years for which the run off claims development result should be returned.
+  Defines the years for which the run-off claims development result should be returned.
   }
   \item{probs}{only applicable for \code{BootChainLadder} output.
-  Define quantiles to be returned.}
+  Defines quantiles to be returned.}
   \item{...}{other arguments}
 }
 \details{
@@ -92,7 +92,7 @@ W <- MackChainLadder(MW2014, est.sigma="Mack")
 plot(W)
 CDR(W)
 
-# Example with the BootChainLadder function, assuming overdispered Poisson model
+# Example with the BootChainLadder function, assuming over-dispersed Poisson model
 B <- BootChainLadder(MW2008, process.distr=c("od.pois"))
 B
 CDR(B)

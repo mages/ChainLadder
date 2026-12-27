@@ -14,8 +14,8 @@ BootChainLadder(Triangle, R = 999, process.distr=c("gamma", "od.pois"), seed = N
 	period, use transpose otherwise.  A (mxn)-matrix \eqn{C_{ik}} 
     which is filled for \eqn{k \le n+1-i; i=1,\ldots,m; m\ge n }. See
     \code{\link{qpaid}} for how to use (mxn)-development triangles with
-    m<n, say higher development period frequency (e.g quarterly) than
-    origin period frequency (e.g accident years).}
+    m<n, say higher development period frequency (e.g. quarterly) than
+    origin period frequency (e.g. accident years).}
   \item{R}{the number of bootstrap replicates.}
   \item{process.distr}{ character string indicating which process
     distribution to be assumed. One of "gamma" (default), 
@@ -25,7 +25,7 @@ BootChainLadder(Triangle, R = 999, process.distr=c("gamma", "od.pois"), seed = N
 \details{
   The \code{BootChainLadder} function uses a two-stage
   bootstrapping/simulation approach. In the first stage an ordinary
-  chain-ladder methods is applied to the cumulative claims triangle.
+  chain-ladder method is applied to the cumulative claims triangle.
   From this we calculate the scaled Pearson residuals which we bootstrap
   R times to forecast future incremental claims payments via the
   standard chain-ladder method. 
@@ -42,9 +42,9 @@ BootChainLadder(Triangle, R = 999, process.distr=c("gamma", "od.pois"), seed = N
   \item{Triangle}{input triangle}
   \item{f}{chain-ladder factors}
   \item{simClaims}{array of dimension \code{c(m,n,R)} with the simulated claims}	      
-  \item{IBNR.ByOrigin}{array of dimension \code{c(m,1,R)} with the modeled
+  \item{IBNR.ByOrigin}{array of dimension \code{c(m,1,R)} with the modelled
     IBNRs by origin period}
-  \item{IBNR.Triangles}{array of dimension \code{c(m,n,R)} with the modeled
+  \item{IBNR.Triangles}{array of dimension \code{c(m,n,R)} with the modelled
     IBNR development triangles}
   \item{IBNR.Totals}{vector of R samples of the total IBNRs}
   \item{ChainLadder.Residuals}{adjusted Pearson chain-ladder residuals}
@@ -67,7 +67,7 @@ BootChainLadder(Triangle, R = 999, process.distr=c("gamma", "od.pois"), seed = N
 \seealso{ See also  
 \code{\link{summary.BootChainLadder}}, 
 \code{\link{plot.BootChainLadder}} displaying results and finally 
-  \code{\link{CDR.BootChainLadder}} for the one year claims development result. 
+  \code{\link{CDR.BootChainLadder}} for the one-year claims development result. 
 }
 
 \examples{

@@ -3,7 +3,7 @@
 %- Also NEED an '\alias' for EACH other topic documented here.
 \title{ Join Model Fit and Mse Estimation }
 \description{
-  This function combines first momoent estimation from fitted regression models and second moment estimation from \code{Mse} method to construct an object of class "MultiChainLadder", for which a variety of methods are defined, such as \code{summary} and \code{plot}. 
+  This function combines first moment estimation from fitted regression models and second moment estimation from \code{Mse} method to construct an object of class "MultiChainLadder", for which a variety of methods are defined, such as \code{summary} and \code{plot}. 
 }
 \usage{
 JoinFitMse(models, mse.models)

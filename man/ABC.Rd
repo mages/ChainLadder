@@ -1,8 +1,8 @@
 \name{ABC}
 \alias{ABC}
 \docType{data}
-\title{Run off triangle of accumulated claims data}
-\description{Run-off triangle of a worker's compensation portfolio of a large company}
+\title{Run-off triangle of accumulated claims data}
+\description{Run-off triangle of a workers' compensation portfolio of a large company}
   
 \usage{data(ABC)}
 \format{

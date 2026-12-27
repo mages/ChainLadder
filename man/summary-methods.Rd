@@ -21,7 +21,7 @@
 }
 \details{
 
- \code{summary} calculations the summary statistics for each triangle and the whole portfolio from \code{portfolio}. \code{portfolio} defaults to the sum of all input triangles. It can also be specified as "i+j" format, which means the sum of the i-th and j-th triangle as portfolio. For example, \code{"1+3"} means the sum of the first and third triangle as portfolio.
+ \code{summary} calculates the summary statistics for each triangle and the whole portfolio from \code{portfolio}. \code{portfolio} defaults to the sum of all input triangles. It can also be specified as "i+j" format, which means the sum of the i-th and j-th triangle as portfolio. For example, \code{"1+3"} means the sum of the first and third triangle as portfolio.
   
 }
 \value{ The \code{summary} function returns an object of class "MultiChainLadderSummary" that has the following slots:
@@ -40,16 +40,16 @@
   \item{coefficients}{estimated coefficients from \code{systemfit}. They are put into the matrix format for GMCL}
   \item{coefCov}{estimated variance-covariance matrix returned by \code{systemfit}}
   \item{residCov}{estimated residual covariance matrix returned by \code{systemfit}}
-  \item{rstandard}{ standardized residuals  }
+  \item{rstandard}{ standardised residuals  }
   \item{fitted.values}{ fitted.values  }
   \item{residCor}{ residual correlation  }
-  \item{model.summary}{ summary statistics for the cofficients including p-values }
+  \item{model.summary}{ summary statistics for the coefficients including p-values }
   \item{portfolio}{how portfolio is calculated}
 }
 
 \author{ Wayne Zhang \email{actuary_zhang@hotmail.com} }
 
-\seealso{ See Also \code{\link{MultiChainLadder}} }
+\seealso{ See also \code{\link{MultiChainLadder}} }
 \examples{
 data(GenIns)
 fit.bbmw=MultiChainLadder(list(GenIns),fit.method="OLS", mse.method="Independence")
