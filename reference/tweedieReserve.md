@@ -30,9 +30,11 @@ tweedieReserve(triangle, var.power = 1,
 - var.power:
 
   The index (p) of the power variance function \\V(\mu)=\mu^p\\. Default
-  to `p = 1`, which is the over-dispersed Poisson model. If `NULL`, it
-  will be assumed to be in `(1, 2)` and estimated using the `cplm`
-  package. See
+  to `p = 1`, which is the over-dispersed Poisson model. `NULL` is not
+  supported; use `p.optim = TRUE` to inspect candidate values of `p`, or
+  use
+  [`glmReserve`](http://mages.github.io/ChainLadder/reference/glmReserve.md)
+  to estimate `p` in `(1, 2)` with the `cplm` package. See
   [`tweedie`](https://rdrr.io/pkg/statmod/man/tweedie.html).
 
 - link.power:
@@ -124,10 +126,10 @@ tweedieReserve(triangle, var.power = 1,
 - ...:
 
   Arguments to be passed onto the function
-  [`glm`](https://rdrr.io/r/stats/glm.html) or `cpglm` such as
-  `contrasts` or `control`. It is important that `offset` and `weight`
-  should not be specified. Otherwise, an error will be reported and the
-  program will quit.
+  [`glm`](https://rdrr.io/r/stats/glm.html) such as `contrasts` or
+  `control`. It is important that `offset` and `weight` should not be
+  specified. Otherwise, an error will be reported and the program will
+  quit.
 
 ## Value
 
@@ -193,8 +195,8 @@ components:
 
 - model:
 
-  The fitted GLM, a class of `glm` or `cpglm`. It is most convenient to
-  work with this component when model fit information is wanted.
+  The fitted GLM, a class of `glm`. It is most convenient to work with
+  this component when model fit information is wanted.
 
 - scale:
 

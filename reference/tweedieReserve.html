@@ -69,8 +69,9 @@ framework. Finally, it allows the user to validate the model error while changin
   <dt id="arg-var-power">var.power<a class="anchor" aria-label="anchor" href="#arg-var-power"></a></dt>
 <dd><p>The index (p) of the power variance function \(V(\mu)=\mu^p\).
     Default to <code>p = 1</code>, which is the over-dispersed Poisson model.
-    If <code>NULL</code>, it will be assumed to be in <code>(1, 2)</code> and
-    estimated using the <code>cplm</code> package.
+    <code>NULL</code> is not supported; use <code>p.optim = TRUE</code> to inspect
+    candidate values of <code>p</code>, or use <code><a href="glmReserve.html">glmReserve</a></code> to
+    estimate <code>p</code> in <code>(1, 2)</code> with the <code>cplm</code> package.
     See <code><a href="https://rdrr.io/pkg/statmod/man/tweedie.html" class="external-link">tweedie</a></code>.</p></dd>
 
   <dt id="arg-link-power">link.power<a class="anchor" aria-label="anchor" href="#arg-link-power"></a></dt>
@@ -138,8 +139,8 @@ framework. Finally, it allows the user to validate the model error while changin
   give an indication of bootstrap progress.</p></dd>
 
   <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments to be passed onto the function <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code> or
-  <code>cpglm</code> such as <code>contrasts</code> or <code>control</code>. It is
+<dd><p>Arguments to be passed onto the function <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code>
+  such as <code>contrasts</code> or <code>control</code>. It is
   important that <code>offset</code> and <code>weight</code> should not be specified.
   Otherwise, an error will be reported and the program will quit.</p></dd>
 
@@ -190,7 +191,7 @@ framework. Finally, it allows the user to validate the model error while changin
   original triangle are filled with model predictions.</p></dd>
 
   <dt>model</dt>
-<dd><p>The fitted GLM, a class of <code>glm</code> or <code>cpglm</code>.
+<dd><p>The fitted GLM, a class of <code>glm</code>.
   It is most convenient to work with this component when model fit
   information is wanted.</p></dd>
 
