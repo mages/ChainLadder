@@ -378,7 +378,7 @@ Fixed tail extrapolation in Vignette. (Thanks to Mark Lee.)
   MackChainLadder.R, fixing notation for alpha which is now consistent
   with the documentation and Mack’s original paper.
 
-## ChainLadder 0.2.2 \[2015-08-31\]
+## ChainLadder 0.2.2
 
 CRAN release: 2015-08-31
 
