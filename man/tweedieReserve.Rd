@@ -28,8 +28,9 @@ tweedieReserve(triangle, var.power = 1,
   \item{var.power}{
     The index (p) of the power variance function \eqn{V(\mu)=\mu^p}. 
     Default to \code{p = 1}, which is the over-dispersed Poisson model. 
-    If \code{NULL}, it will be assumed to be in \code{(1, 2)} and 
-    estimated using the \code{cplm} package.  
+    \code{NULL} is not supported; use \code{p.optim = TRUE} to inspect 
+    candidate values of \code{p}, or use \code{\link{glmReserve}} to 
+    estimate \code{p} in \code{(1, 2)} with the \code{cplm} package.
     See \code{\link[statmod]{tweedie}}.
 }
   \item{link.power}{
@@ -97,8 +98,8 @@ tweedieReserve(triangle, var.power = 1,
   give an indication of bootstrap progress.
 }
   \item{\dots}{
-  Arguments to be passed onto the function \code{\link[stats]{glm}} or 
-  \code{cpglm} such as \code{contrasts} or \code{control}. It is 
+  Arguments to be passed onto the function \code{\link[stats]{glm}} 
+  such as \code{contrasts} or \code{control}. It is 
   important that \code{offset} and \code{weight} should not be specified. 
   Otherwise, an error will be reported and the program will quit.
 }
@@ -150,7 +151,7 @@ tweedieReserve(triangle, var.power = 1,
   \item{Triangle}{The input triangle.}
   \item{FullTriangle}{The completed triangle, where empty cells in the 
   original triangle are filled with model predictions.}
-  \item{model}{The fitted GLM, a class of \code{glm} or \code{cpglm}. 
+  \item{model}{The fitted GLM, a class of \code{glm}. 
   It is most convenient to work with this component when model fit 
   information is wanted. }
   

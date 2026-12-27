@@ -73,6 +73,8 @@ tweedieReserve <- function(triangle, var.power=1, link.power=0,
          'exposure' attribute of the triangle!")
   if ("weigth" %in% names(list(...)))
     stop("'weight' should not be used")  
+  if (is.null(var.power))
+    stop("'var.power = NULL' is not supported in tweedieReserve(); use p.optim = TRUE to inspect candidate values of p, or glmReserve() to estimate p via cplm")
   # convert to incremental losses if needed
   # tr.incr <- cum2incr(triangleC)   ## giusto per far prima in debug!!
   tr.incr <- if (cum) cum2incr(triangle) else triangle
